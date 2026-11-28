@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<title>NeoBank</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#121820; --card:#1a212b; --card2:#212b38;
+    --border:rgba(255,255,255,0.07); --accent:#21A038; --accent-light:#2ecc4a;
+    --text:#f0f4f8; --muted:#7a8ba3; --ok:#21A038; --bad:#ef4444;
+    --nav-h:70px; --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:var(--bg);min-height:100vh;color:var(--text);overflow-x:hidden}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px)}
+
+  /* header */
+  .header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 16px) 20px 12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,var(--bg) 60%,transparent);backdrop-filter:blur(16px)}
+  .logo{font-size:19px;font-weight:800;letter-spacing:.5px;cursor:pointer;user-select:none;color:var(--accent-light)}
+  .hdr-user{font-size:13px;color:var(--muted)}
+  .hdr-user b{color:var(--text);font-weight:600}
+
+  /* screens */
+  .screen{display:none;padding:8px 16px 12px;animation:fade .3s cubic-bezier(.4,0,.2,1)}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* cards — Sber style */
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  h1{font-size:18px;margin-bottom:16px;font-weight:700;color:var(--text)}
+  h2{font-size:13px;margin-bottom:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+
+  input,select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:15px;margin-bottom:10px;outline:none;transition:.2s}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #21A03822}
+  input::placeholder{color:var(--muted)}
+
+  button{width:100%;padding:14px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;transition:transform .1s,opacity .2s}
+  button:active{transform:scale(.98);opacity:.9}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.secondary{background:var(--card2);border:1px solid var(--border)}
+  button.danger{background:var(--bad)}
+  button.success{background:var(--ok)}
+  button.small{width:auto;padding:7px 12px;font-size:12px;margin:0;border-radius:10px}
+
+  /* balance — Sber style */
+  .balance{font-size:42px;font-weight:700;text-align:center;margin:4px 0 2px;color:var(--text)}
+  .cardnum{font-size:16px;letter-spacing:2px;font-weight:500;text-align:center;margin-top:8px;color:var(--muted)}
+  .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .muted{color:var(--muted);font-size:12px}
+  .center{text-align:center}
+  .hidden{display:none!important}
+  .error{color:var(--bad);font-size:13px;margin-bottom:8px;min-height:16px}
+  .okmsg{color:var(--ok);font-size:13px;margin-bottom:8px;min-height:16px}
+
+  /* bank card visual — Sber green */
+  .bankcard{position:relative;border-radius:22px;padding:24px;background:linear-gradient(135deg,#0d3d1a,#21A038 70%,#0a5c20);overflow:hidden;box-shadow:0 16px 40px -16px #21A03866;margin-bottom:12px}
+  .bankcard:before{content:"";position:absolute;inset:-30% -15% auto auto;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%);border-radius:50%}
+  .bankcard .chip{width:40px;height:28px;border-radius:5px;background:linear-gradient(135deg,#e8e8e8,#b0b0b0);margin-bottom:20px;position:relative;opacity:.9}
+  .bankcard .num{font-size:18px;letter-spacing:2.5px;font-weight:500;color:#fff}
+  .bankcard .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
+  .bankcard .who{font-size:13px;opacity:.75;color:#fff}
+
+  /* bottom nav — Sber style */
+  .nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;align-items:center;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(10,14,20,.94);backdrop-filter:blur(20px);border-top:1px solid var(--border);max-width:560px;margin:0 auto}
+  .nav button{background:none;border:none;color:var(--muted);flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;font-size:10px;font-weight:600;margin:0;cursor:pointer;transition:color .2s}
+  .nav button .ic{font-size:22px;line-height:1}
+  .nav button.active{color:var(--accent-light)}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tabs button{margin:0;background:var(--card2);font-size:13px;padding:10px}
+  .tabs button.active{background:var(--accent)}
+
+  .user-item{padding:14px;border-bottom:1px solid var(--border);font-size:14px}
+  .user-item:last-child{border-bottom:none}
+  .user-item .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .user-item .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .badge{font-size:11px;padding:3px 9px;border-radius:8px;font-weight:600}
+  .badge.ok{background:#21A03822;color:var(--accent-light)}
+  .badge.blocked{background:#ef444422;color:var(--bad)}
+  .scroll{max-height:360px;overflow-y:auto}
+
+  .spinner{width:44px;height:44px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--accent-light);border-radius:50%;margin:0 auto 10px;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .checkmark{width:56px;height:56px;border-radius:50%;background:var(--ok);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 10px;animation:pop .35s cubic-bezier(.4,0,.2,1)}
+  @keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+  #qrCanvas{background:#fff;padding:12px;border-radius:16px;margin:12px auto;display:block;width:200px;height:200px}
+  .code-big{font-size:26px;letter-spacing:4px;font-weight:700;color:var(--accent-light);text-align:center;margin:8px 0}
+
+  .toast{position:fixed;bottom:calc(var(--nav-h) + 20px);left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--border);padding:12px 18px;border-radius:14px;font-size:14px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:up .3s ease;max-width:90%}
+  @keyframes up{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  /* scanner */
+  #scannerWrap{margin-top:12px;border-radius:16px;overflow:hidden;background:#000}
+  #reader{width:100%!important}
+  #reader video{width:100%!important;border-radius:16px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="logo" id="logo">NeoBank</div>
+    <div class="hdr-user" id="hdrUser"></div>
+  </div>
+
+  <!-- АВТОРИЗАЦИЯ -->
+  <div class="screen active" id="screen-auth">
+    <div class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="active">Вход</button>
+        <button id="tabRegister">Регистрация</button>
+      </div>
+      <input id="authLogin" placeholder="Логин" autocomplete="username">
+      <input id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+      <div id="authError" class="error"></div>
+      <button id="authBtn">Войти</button>
+    </div>
+  </div>
+
+  <!-- ГЛАВНАЯ -->
+  <div class="screen" id="screen-home">
+    <div class="bankcard">
+      <div class="chip"></div>
+      <div class="num" id="cardNumber">---- ---- ---- ----</div>
+      <div class="row">
+        <div class="who" id="cardHolder">—</div>
+        <div class="who">NEO BANK</div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="label">Баланс</div>
+      <div class="balance" id="balance">0 ₽</div>
+    </div>
+    <div class="card">
+      <h2>Быстрые действия</h2>
+      <button class="secondary" data-goto="transfer">💸 Перевести</button>
+      <button class="secondary" data-goto="pay">💳 Оплатить по коду</button>
+      <button class="secondary" data-goto="shop">🏪 Мой магазин</button>
+    </div>
+  </div>
+
+  <!-- ПЕРЕВОДЫ -->
+  <div class="screen" id="screen-transfer">
+    <div class="card">
+      <h1>Перевод по карте</h1>
+      <input id="transferCard" placeholder="Номер карты получателя" inputmode="numeric">
+      <input id="transferAmount" type="number" placeholder="Сумма" inputmode="numeric">
+      <input id="transferComment" placeholder="Комментарий">
+      <div id="transferMsg" class="error"></div>
+      <button id="transferBtn">Перевести</button>
+    </div>
+  </div>
+
+  <!-- МАГАЗИН -->
+  <div class="screen" id="screen-shop">
+    <div class="card">
+      <h1>🏪 Магазин / Терминал</h1>
+      <div id="shopNotOpened">
+        <div class="label">У вас ещё нет магазина</div>
+        <input id="shopNameInput" placeholder="Название магазина">
+        <div id="shopOpenMsg" class="error"></div>
+        <button id="shopOpenBtn" class="success">Открыть магазин</button>
+      </div>
+      <div id="shopOpened" class="hidden">
+        <div class="label">Ваш магазин</div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:14px" id="shopNameDisplay">—</div>
+        <input id="terminalAmount" type="number" placeholder="Сумма счёта (₽)" inputmode="numeric">
+        <button id="terminalCreateBtn">Выставить счёт</button>
+
+        <div id="terminalInvoice" class="hidden" style="margin-top:16px">
+          <div class="label center">Счёт на <b id="invoiceAmount">0</b> ₽</div>
+          <canvas id="qrCanvas"></canvas>
+          <div class="code-big" id="invoiceCode">----</div>
+          <div class="center muted" id="invoiceTimer">10:00</div>
+          <div id="invoiceStatus" class="label center" style="margin-top:10px">Ожидание оплаты…</div>
+          <div id="payAnim" class="hidden" style="margin-top:12px"></div>
+          <button class="secondary" id="terminalCancelBtn" style="margin-top:12px">Отменить счёт</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОПЛАТА + СКАНЕР -->
+  <div class="screen" id="screen-pay">
+    <div class="card">
+      <h1>💳 Оплатить по коду</h1>
+      <input id="payCodeInput" placeholder="Введите код или отсканируйте QR">
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button id="scanQrBtn" class="secondary" style="margin:0;flex:1">📷 Сканировать QR</button>
+      </div>
+      <div id="scannerWrap" class="hidden">
+        <div id="reader"></div>
+        <button id="stopScanBtn" class="danger small" style="margin:8px auto;display:block">Остановить камеру</button>
+      </div>
+      <div id="payLookupMsg" class="error"></div>
+      <div id="payLookupResult" class="hidden">
+        <div class="label">Магазин</div>
+        <div style="font-weight:700;margin-bottom:8px" id="payShopName">—</div>
+        <div class="label">Сумма</div>
+        <div style="font-weight:700;margin-bottom:8px" id="payAmount">—</div>
+        <div class="label">Выставлен</div>
+        <div class="muted" style="margin-bottom:12px" id="payCreatedAt">—</div>
+        <button id="payConfirmBtn" class="success">Подтвердить оплату</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПРОМОКОД -->
+  <div class="screen" id="screen-promo">
+    <div class="card">
+      <h1>🎁 Активировать промокод</h1>
+      <input id="promoInput" placeholder="Введите промокод">
+      <div id="promoMsg" class="error"></div>
+      <button id="promoBtn" class="success">Активировать</button>
+    </div>
+  </div>
+
+  <!-- ПРОФИЛЬ -->
+  <div class="screen" id="screen-profile">
+    <div class="card">
+      <h1>Профиль</h1>
+      <div class="label">Логин</div>
+      <div style="font-weight:700;margin-bottom:14px" id="profLogin">—</div>
+      <div class="label">Карта</div>
+      <div class="cardnum" style="text-align:left;margin-bottom:16px" id="profCard">—</div>
+      <button class="secondary" id="logoutBtn">Выйти</button>
+    </div>
+  </div>
+
+  <!-- АДМИН ВХОД -->
+  <div class="screen" id="screen-admin-login">
+    <div class="card">
+      <h1>🔐 Админ-панель</h1>
+      <input id="adminPassword" type="password" placeholder="Пароль">
+      <div id="adminError" class="error"></div>
+      <button id="adminLoginBtn">Войти</button>
+      <button class="secondary" id="adminCancelBtn">Отмена</button>
+    </div>
+  </div>
+
+  <!-- АДМИН ПАНЕЛЬ -->
+  <div class="screen" id="screen-admin">
+    <div class="card">
+      <h1>👑 Админ</h1>
+      <div class="tabs">
+        <button class="adminTab active" data-tab="users">Пользователи</button>
+        <button class="adminTab" data-tab="promo">Промокоды</button>
+        <button class="adminTab" data-tab="transfers">Переводы</button>
+      </div>
+      <div id="tabUsers">
+        <input id="userSearch" placeholder="Поиск по логину...">
+        <div id="userList" class="scroll"></div>
+      </div>
+      <div id="tabPromo" class="hidden">
+        <input id="promoCodeInput" placeholder="Код (например HELLO100)">
+        <input id="promoAmountInput" type="number" placeholder="Сумма бонуса">
+        <div id="promoAdminMsg" class="error"></div>
+        <button id="promoCreateBtn" class="success">Создать промокод</button>
+        <div class="label" style="margin-top:14px">Активные промокоды</div>
+        <div id="promoList" class="scroll"></div>
+      </div>
+      <div id="tabTransfers" class="hidden">
+        <div class="label">Последние переводы</div>
+        <div id="transferList" class="scroll"></div>
+      </div>
+      <button class="secondary" id="adminBackBtn" style="margin-top:14px">Выйти из админки</button>
+    </div>
+  </div>
+</div>
+
+<!-- НАВИГАЦИЯ -->
+<div class="nav hidden" id="bottomNav">
+  <button data-nav="home" class="active"><span class="ic">🏠</span>Главная</button>
+  <button data-nav="transfer"><span class="ic">💸</span>Перевод</button>
+  <button data-nav="shop"><span class="ic">🏪</span>Магазин</button>
+  <button data-nav="pay"><span class="ic">💳</span>Оплата</button>
+  <button data-nav="profile"><span class="ic">👤</span>Профиль</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getDatabase, ref, set, get, update, remove, onValue, runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAyzXUbPvnS-4_9Zm8k7mQRQctKwqySUc4",
+  authDomain: "bank-ed55d.firebaseapp.com",
+  databaseURL: "https://bank-ed55d-default-rtdb.firebaseio.com",
+  projectId: "bank-ed55d",
+  storageBucket: "bank-ed55d.firebasestorage.app",
+  messagingSenderId: "1014013360833",
+  appId: "1:1014013360833:web:660b0ea7f1d304268ab240"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const ADMIN_PASSWORD = "2012";
+const SESSION_KEY = "neobank_session";
+
+const $ = id => document.getElementById(id);
+const show = el => el.classList.remove('hidden');
+const hide = el => el.classList.add('hidden');
+const fmtCard = n => (n||"").replace(/(\d{4})(?=\d)/g,"$1 ");
+const fmtDate = ts => new Date(ts).toLocaleString("ru-RU");
+
+function toast(msg, kind="ok"){
+  const t = document.createElement("div");
+  t.className="toast"; t.textContent=msg;
+  if(kind==="bad") t.style.borderColor="#ef4444";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2600);
+}
+async function sha256(str){
+  const buf = new TextEncoder().encode(str);
+  const h = await crypto.subtle.digest("SHA-256",buf);
+  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+const genCard = () => {
+  let s="4000";
+  for(let i=0;i<12;i++) s+=Math.floor(Math.random()*10);
+  return s;
+};
+
+let currentUser=null, unsubBalance=null;
+let currentScreen="auth";
+let html5QrCode=null; // scanner instance
+
+// ============ НАВИГАЦИЯ ============
+function go(screen){
+  currentScreen = screen;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  const el = $("screen-"+screen);
+  if(el) el.classList.add("active");
+  const nav = $("bottomNav");
+  const bankScreens = ["home","transfer","shop","pay","profile"];
+  if(bankScreens.includes(screen)){
+    show(nav);
+    document.querySelectorAll(".nav button").forEach(b=>{
+      b.classList.toggle("active", b.dataset.nav===screen);
+    });
+  } else {
+    hide(nav);
+  }
+  $("hdrUser").innerHTML = currentUser ? `Вы: <b>${currentUser.login}</b>` : "";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=> b.onclick=()=>go(b.dataset.nav));
+document.querySelectorAll("[data-goto]").forEach(b=> b.onclick=()=>go(b.dataset.goto));
+
+// ============ АВТОРИЗАЦИЯ ============
+let authMode="login";
+$("tabLogin").onclick=()=>{authMode="login";$("tabLogin").classList.add("active");$("tabRegister").classList.remove("active");$("authBtn").textContent="Войти";};
+$("tabRegister").onclick=()=>{authMode="register";$("tabRegister").classList.add("active");$("tabLogin").classList.remove("active");$("authBtn").textContent="Зарегистрироваться";};
+
+$("authBtn").onclick = async () => {
+  const login = $("authLogin").value.trim();
+  const password = $("authPassword").value;
+  $("authError").textContent="";
+  if(!login||!password) return $("authError").textContent="Заполни все поля";
+  if(login.length<3) return $("authError").textContent="Логин ≥ 3 символа";
+  if(password.length<4) return $("authError").textContent="Пароль ≥ 4 символа";
+  if(/[.#$\[\]\/]/.test(login)) return $("authError").textContent="Логин без . # $ [ ] /";
+
+  const pHash = await sha256(password);
+  const userRef = ref(db, `users/${login}`);
+  try {
+    const snap = await get(userRef);
+    if(authMode==="register"){
+      if(snap.exists()) return $("authError").textContent="Логин занят";
+      const u = {login,passwordHash:pHash,balance:0,card:genCard(),blocked:false,createdAt:Date.now()};
+      await set(userRef,u);
+      localStorage.setItem(SESSION_KEY,JSON.stringify({login,token:pHash}));
+      enterBank(u);
+      toast("Аккаунт создан");
+    } else {
+      if(!snap.exists()) return $("authError").textContent="Пользователь не найден";
+      const u = snap.val();
+      if(u.passwordHash!==pHash) return $("authError").textContent="Неверный пароль";
+      if(u.blocked) return $("authError").textContent="Карта заблокирована";
+      localStorage.setItem(SESSION_KEY,JSON.stringify({login,token:pHash}));
+      enterBank(u);
+    }
+  } catch(e){ $("authError").textContent="Ошибка: "+e.message; }
+};
+
+(async () => {
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return;
+    const {login,token} = JSON.parse(raw);
+    const snap = await get(ref(db,`users/${login}`));
+    if(!snap.exists()) return;
+    const u = snap.val();
+    if(u.passwordHash!==token||u.blocked) return;
+    enterBank(u);
+  }catch{}
+})();
+
+function enterBank(user){
+  currentUser = user;
+  $("cardNumber").textContent = fmtCard(user.card);
+  $("cardHolder").textContent = user.login;
+  $("profLogin").textContent = user.login;
+  $("profCard").textContent = fmtCard(user.card);
+  if(unsubBalance) unsubBalance();
+  unsubBalance = onValue(ref(db,`users/${user.login}/balance`), s=>{
+    const v = s.val()??0;
+    currentUser.balance = v;
+    $("balance").textContent = v+" ₽";
+  });
+  loadShopForUser(user);
+  go("home");
+}
+
+$("logoutBtn").onclick = () => {
+  stopScanner();
+  if(unsubBalance) unsubBalance();
+  if(unsubInvoice) unsubInvoice();
+  if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+  localStorage.removeItem(SESSION_KEY);
+  currentUser = null;
+  $("hdrUser").innerHTML = "";
+  go("auth");
+};
+
+// ============ ПЕРЕВОДЫ ============
+$("transferBtn").onclick = async () => {
+  $("transferMsg").textContent=""; $("transferMsg").className="error";
+  const cardTo = $("transferCard").value.replace(/\s/g,"");
+  const amount = parseInt($("transferAmount").value);
+  const comment = $("transferComment").value.trim();
+  if(!cardTo||!amount||amount<=0) return $("transferMsg").textContent="Проверь карту и сумму";
+
+  try{
+    const usersSnap = await get(ref(db,"users"));
+    if(!usersSnap.exists()) return $("transferMsg").textContent="Нет получателей";
+    const users = usersSnap.val();
+    let rec=null;
+    for(const l in users) if(users[l].card===cardTo){rec={login:l,...users[l]};break;}
+    if(!rec) return $("transferMsg").textContent="Карта не найдена";
+    if(rec.login===currentUser.login) return $("transferMsg").textContent="Нельзя себе";
+    if(rec.blocked) return $("transferMsg").textContent="Карта заблокирована";
+
+    const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
+      const v = c??0;
+      if(v<amount) return;
+      return v-amount;
+    });
+    if(!tx.committed) return $("transferMsg").textContent="Недостаточно средств";
+
+    await runTransaction(ref(db,`users/${rec.login}/balance`), c=>(c??0)+amount);
+    await set(ref(db,`transfers/${Date.now()}_${currentUser.login}`),{
+      from:currentUser.login,to:rec.login,amount,comment,ts:Date.now()
+    });
+    $("transferMsg").className="okmsg";
+    $("transferMsg").textContent=`Переведено ${amount} ₽ → ${rec.login}`;
+    $("transferAmount").value="";$("transferComment").value="";
+    toast("Перевод выполнен");
+  }catch(e){ $("transferMsg").textContent="Ошибка: "+e.message; }
+};
+
+// ============ ПРОМОКОД ============
+$("promoBtn").onclick = async () => {
+  $("promoMsg").textContent=""; $("promoMsg").className="error";
+  const code = $("promoInput").value.trim().toUpperCase();
+  if(!code) return $("promoMsg").textContent="Введи код";
+  try{
+    const snap = await get(ref(db,`promocodes/${code}`));
+    if(!snap.exists()) return $("promoMsg").textContent="Код не найден";
+    const p = snap.val();
+    if(p.usedBy&&p.usedBy[currentUser.login]) return $("promoMsg").textContent="Уже активирован";
+    await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>(c??0)+p.amount);
+    await update(ref(db,`promocodes/${code}/usedBy`),{[currentUser.login]:true});
+    $("promoMsg").className="okmsg";
+    $("promoMsg").textContent=`+${p.amount} ₽ зачислено`;
+    $("promoInput").value="";
+    toast("Промокод активирован");
+  }catch(e){ $("promoMsg").textContent="Ошибка: "+e.message; }
+};
+
+// ============ МАГАЗИН / QR ============
+let currentShop=null, activeInvoice=null, invoiceTimerInterval=null, unsubInvoice=null;
+
+async function loadShopForUser(user){
+  if(unsubInvoice) unsubInvoice();
+  if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+  const s = await get(ref(db,`shops/${user.login}`));
+  if(s.exists()){
+    currentShop = s.val();
+    hide($("shopNotOpened")); show($("shopOpened"));
+    $("shopNameDisplay").textContent = currentShop.name;
+    hide($("terminalInvoice"));
+  } else {
+    currentShop=null;
+    show($("shopNotOpened")); hide($("shopOpened"));
+  }
+}
+$("shopOpenBtn").onclick = async () => {
+  $("shopOpenMsg").textContent="";
+  const name = $("shopNameInput").value.trim();
+  if(!name) return $("shopOpenMsg").textContent="Введи название";
+  await set(ref(db,`shops/${currentUser.login}`),{name,owner:currentUser.login,createdAt:Date.now()});
+  await loadShopForUser(currentUser);
+  toast("Магазин открыт");
+};
+function genPayCode(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s="";
+  for(let i=0;i<8;i++){if(i===4)s+="-";s+=chars[Math.floor(Math.random()*chars.length)];}
+  return s;
+}
+$("terminalCreateBtn").onclick = async () => {
+  const amount = parseInt($("terminalAmount").value);
+  if(!amount||amount<=0) return;
+  if(!currentShop) return;
+  const code = genPayCode();
+  const inv = {code,amount,shop:currentUser.login,shopName:currentShop.name,
+    createdAt:Date.now(),expiresAt:Date.now()+10*60*1000,status:"pending"};
+  await set(ref(db,`invoices/${code}`),inv);
+  activeInvoice=inv;
+  renderInvoice(inv);
+  listenInvoice(code);
+};
+function renderInvoice(inv){
+  show($("terminalInvoice"));
+  $("payAnim").classList.add("hidden");
+  $("invoiceStatus").textContent="Ожидание оплаты…";
+  $("invoiceAmount").textContent=inv.amount;
+  $("invoiceCode").textContent=inv.code;
+  const canvas=$("qrCanvas");
+  if(window.QRCode) QRCode.toCanvas(canvas,inv.code,{width:200,margin:1},e=>e&&console.error(e));
+  if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+  const tick=()=>{
+    const left = Math.max(0,inv.expiresAt-Date.now());
+    const m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    $("invoiceTimer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    if(left<=0){
+      clearInterval(invoiceTimerInterval);
+      $("invoiceStatus").textContent="Счёт истёк";
+      update(ref(db,`invoices/${inv.code}`),{status:"expired"});
+    }
+  };
+  tick(); invoiceTimerInterval=setInterval(tick,1000);
+}
+function listenInvoice(code){
+  if(unsubInvoice) unsubInvoice();
+  unsubInvoice = onValue(ref(db,`invoices/${code}`), snap=>{
+    if(!snap.exists()) return;
+    const inv = snap.val();
+    if(inv.status==="paid"){
+      if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+      $("invoiceStatus").textContent="Оплачено ✅";
+      const anim=$("payAnim");
+      anim.classList.remove("hidden");
+      anim.innerHTML=`<div class="checkmark">✓</div><div class="muted center">Оплачено ${inv.amount} ₽</div>`;
+      toast("Платёж получен");
+    }
+  });
+}
+$("terminalCancelBtn").onclick = async () => {
+  if(!activeInvoice) return;
+  await update(ref(db,`invoices/${activeInvoice.code}`),{status:"cancelled"});
+  if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+  if(unsubInvoice) unsubInvoice();
+  hide($("terminalInvoice"));
+  activeInvoice=null;
+};
+
+// ============ ОПЛАТА ПО КОДУ + СКАНЕР ============
+let pendingInvoice=null;
+
+$("payCodeInput").oninput = async () => {
+  const code = $("payCodeInput").value.trim().toUpperCase();
+  $("payLookupMsg").textContent="";
+  hide($("payLookupResult"));
+  pendingInvoice=null;
+  if(code.length<4) return;
+  await lookupInvoice(code);
+};
+
+async function lookupInvoice(code){
+  const snap = await get(ref(db,`invoices/${code}`));
+  if(!snap.exists()) return $("payLookupMsg").textContent="Код не найден";
+  const inv = snap.val();
+  if(inv.status!=="pending") return $("payLookupMsg").textContent="Счёт неактивен";
+  if(Date.now()>inv.expiresAt) return $("payLookupMsg").textContent="Срок истёк";
+  if(inv.shop===currentUser.login) return $("payLookupMsg").textContent="Это ваш счёт";
+  pendingInvoice=inv;
+  $("payShopName").textContent=inv.shopName;
+  $("payAmount").textContent=inv.amount+" ₽";
+  $("payCreatedAt").textContent=fmtDate(inv.createdAt);
+  show($("payLookupResult"));
+}
+
+$("payConfirmBtn").onclick = async () => {
+  if(!pendingInvoice) return;
+  const inv = pendingInvoice;
+  $("payLookupMsg").textContent="";
+  try{
+    const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
+      const v=c??0;
+      if(v<inv.amount) return;
+      return v-inv.amount;
+    });
+    if(!tx.committed) return $("payLookupMsg").textContent="Недостаточно средств";
+
+    await runTransaction(ref(db,`users/${inv.shop}/balance`), c=>(c??0)+inv.amount);
+    await update(ref(db,`invoices/${inv.code}`),{status:"paid",paidAt:Date.now(),paidBy:currentUser.login});
+    await set(ref(db,`transfers/${Date.now()}_shop_${currentUser.login}`),{
+      from:currentUser.login,to:inv.shop,amount:inv.amount,comment:"Оплата в "+inv.shopName,ts:Date.now()
+    });
+    $("payLookupMsg").className="okmsg";
+    $("payLookupMsg").textContent=`Оплачено ${inv.amount} ₽ → ${inv.shopName}`;
+    hide($("payLookupResult"));
+    $("payCodeInput").value="";
+    pendingInvoice=null;
+    toast("Оплата прошла");
+  }catch(e){ $("payLookupMsg").textContent="Ошибка: "+e.message; }
+};
+
+// --- СКАНЕР QR ---
+$("scanQrBtn").onclick = () => startScanner();
+$("stopScanBtn").onclick = () => stopScanner();
+
+async function startScanner(){
+  show($("scannerWrap"));
+  if(html5QrCode) { await stopScanner(); }
+  try{
+    html5QrCode = new Html5Qrcode("reader");
+    const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+    await html5QrCode.start(
+      { facingMode: "environment" },
+      config,
+      decodedText => {
+        stopScanner();
+        const code = decodedText.trim().toUpperCase();
+        $("payCodeInput").value = code;
+        lookupInvoice(code);
+        toast("QR распознан");
+      },
+      () => {}
+    );
+  }catch(e){
+    hide($("scannerWrap"));
+    $("payLookupMsg").textContent = "Не удалось открыть камеру. Нужен HTTPS и разрешение.";
+    console.error(e);
+  }
+}
+
+async function stopScanner(){
+  if(html5QrCode){
+    try{ await html5QrCode.stop(); html5QrCode.clear(); }catch{}
+    html5QrCode = null;
+  }
+  hide($("scannerWrap"));
+}
+
+// ============ АДМИНКА ============
+let logoClicks=0, logoTimer=null;
+$("logo").onclick = () => {
+  logoClicks++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(()=>logoClicks=0,1500);
+  if(logoClicks>=5){ logoClicks=0; go("admin-login"); }
+};
+$("adminLoginBtn").onclick = () => {
+  $("adminError").textContent="";
+  if($("adminPassword").value===ADMIN_PASSWORD){
+    $("adminPassword").value="";
+    go("admin");
+    startAdminListeners();
+  } else $("adminError").textContent="Неверный пароль";
+};
+$("adminCancelBtn").onclick = () => go(currentUser?"home":"auth");
+$("adminBackBtn").onclick = () => { stopAdminListeners(); go(currentUser?"home":"auth"); };
+
+document.querySelectorAll(".adminTab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".adminTab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    ["Users","Promo","Transfers"].forEach(t=>hide($("tab"+t)));
+    const map={users:"tabUsers",promo:"tabPromo",transfers:"tabTransfers"};
+    show($(map[btn.dataset.tab]));
+  };
+});
+
+let unsubUsers=null,unsubPromo=null,unsubTransfers=null;
+function startAdminListeners(){
+  if(unsubUsers) unsubUsers(); if(unsubPromo) unsubPromo(); if(unsubTransfers) unsubTransfers();
+  unsubUsers = onValue(ref(db,"users"),s=>renderUsers(s.val()||{}));
+  unsubPromo = onValue(ref(db,"promocodes"),s=>renderPromos(s.val()||{}));
+  unsubTransfers = onValue(ref(db,"transfers"),s=>renderTransfers(s.val()||{}));
+}
+function stopAdminListeners(){
+  if(unsubUsers) unsubUsers(); if(unsubPromo) unsubPromo(); if(unsubTransfers) unsubTransfers();
+  unsubUsers=unsubPromo=unsubTransfers=null;
+}
+
+let allUsers={};
+$("userSearch").oninput=()=>renderUsers(allUsers);
+function renderUsers(users){
+  allUsers=users;
+  const q=$("userSearch").value.trim().toLowerCase();
+  const list=$("userList"); list.innerHTML="";
+  const logins=Object.keys(users).sort();
+  if(!logins.length) return list.innerHTML="<div class='muted'>Пусто</div>";
+  logins.forEach(login=>{
+    if(q&&!login.toLowerCase().includes(q)) return;
+    const u=users[login];
+    const row=document.createElement("div");
+    row.className="user-item";
+    row.innerHTML=`
+      <div class="top">
+        <div><b>${login}</b> <span class="badge ${u.blocked?'blocked':'ok'}">${u.blocked?'ЗАБЛОК':'АКТИВ'}</span></div>
+        <div><b>${u.balance??0} ₽</b></div>
+      </div>
+      <div class="muted">${fmtCard(u.card||"")}</div>
+      <div class="actions">
+        <button class="small success" data-act="add" data-login="${login}">+ Начислить</button>
+        <button class="small danger" data-act="sub" data-login="${login}">− Списать</button>
+        <button class="small secondary" data-act="block" data-login="${login}">${u.blocked?'Разблок':'Блок'}</button>
+        <button class="small danger" data-act="delete" data-login="${login}">Удалить</button>
+      </div>`;
+    list.appendChild(row);
+  });
+  list.querySelectorAll("button").forEach(b=>b.onclick=()=>adminUserAction(b.dataset.act,b.dataset.login));
+}
+async function adminUserAction(act,login){
+  const snap = await get(ref(db,`users/${login}`));
+  if(!snap.exists()) return;
+  const u = snap.val();
+  if(act==="block") await update(ref(db,`users/${login}`),{blocked:!u.blocked});
+  else if(act==="add"||act==="sub"){
+    const amt=parseInt(prompt(act==="add"?"Сколько начислить?":"Сколько списать?"));
+    if(!amt||amt<=0) return;
+    await runTransaction(ref(db,`users/${login}/balance`), c=>{
+      const v=c??0;
+      return act==="add"?v+amt:Math.max(0,v-amt);
+    });
+    toast(`Баланс ${login} обновлён`);
+  } else if(act==="delete"){
+    if(!confirm(`Удалить ${login}?`)) return;
+    await remove(ref(db,`users/${login}`));
+    toast("Пользователь удалён");
+  }
+}
+
+$("promoCreateBtn").onclick = async () => {
+  $("promoAdminMsg").textContent="";
+  const code=$("promoCodeInput").value.trim().toUpperCase();
+  const amount=parseInt($("promoAmountInput").value);
+  if(!code) return $("promoAdminMsg").textContent="Введи код";
+  if(/[.#$\[\]\/]/.test(code)) return $("promoAdminMsg").textContent="Код без . # $ [ ] /";
+  if(!amount||amount<=0) return $("promoAdminMsg").textContent="Сумма > 0";
+  const snap = await get(ref(db,`promocodes/${code}`));
+  if(snap.exists()) return $("promoAdminMsg").textContent="Код уже есть";
+  await set(ref(db,`promocodes/${code}`),{amount,createdAt:Date.now()});
+  $("promoCodeInput").value=""; $("promoAmountInput").value="";
+  $("promoAdminMsg").className="okmsg";
+  $("promoAdminMsg").textContent=`Промокод ${code} на ${amount} ₽ создан`;
+  toast("Промокод создан");
+};
+function renderPromos(promos){
+  const list=$("promoList"); list.innerHTML="";
+  const codes=Object.keys(promos).sort();
+  if(!codes.length) return list.innerHTML="<div class='muted'>Нет промокодов</div>";
+  codes.forEach(code=>{
+    const p=promos[code];
+    const used=p.usedBy?Object.keys(p.usedBy).length:0;
+    const row=document.createElement("div");
+    row.className="user-item";
+    row.innerHTML=`<div class="top"><div><b>${code}</b></div><div><b>${p.amount} ₽</b></div></div>
+      <div class="muted" style="margin-bottom:6px">Активировали: ${used}</div>
+      <button class="small danger" data-code="${code}">Удалить</button>`;
+    list.appendChild(row);
+  });
+  list.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+    if(!confirm(`Удалить ${b.dataset.code}?`)) return;
+    await remove(ref(db,`promocodes/${b.dataset.code}`));
+  });
+}
+function renderTransfers(transfers){
+  const list=$("transferList"); list.innerHTML="";
+  const keys=Object.keys(transfers).sort().reverse();
+  if(!keys.length) return list.innerHTML="<div class='muted'>Нет переводов</div>";
+  keys.forEach(k=>{
+    const t=transfers[k];
+    const row=document.createElement("div");
+    row.className="user-item";
+    row.innerHTML=`<div class="top"><div><b>${t.from}</b> → <b>${t.to}</b></div><div><b>${t.amount} ₽</b></div></div>
+      <div class="muted">${fmtDate(t.ts)}${t.comment?" · "+t.comment:""}</div>`;
+    list.appendChild(row);
+  });
+}
+
+// старт
+go("auth");
+</script>
+</body>
+</html>
