@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="NeoBank">
-<title>NeoBank</title>
+<title>NeoBank v2.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
     --border:#e2e8f0; --border-strong:#cbd5e1;
     --accent:#16a34a; --accent2:#22c55e; --accent-soft:#dcfce7;
     --text:#0f172a; --text2:#334155; --muted:#64748b; --muted2:#94a3b8;
-    --ok:#16a34a; --bad:#dc2626; --warn:#d97706;
+    --ok:#16a34a; --bad:#dc2626; --warn:#d97706; --blue:#2563eb;
     --radius:20px; --radius-sm:14px; --radius-xs:10px;
     --nav-h:64px; --header-h:56px;
     --safe-top:env(safe-area-inset-top,0px);
@@ -44,16 +44,13 @@
     padding-bottom:calc(var(--nav-h) + var(--safe-bottom));
     position:relative;overflow:hidden;
   }
-
-  /* HEADER */
   .header{
-    flex-shrink:0;display:flex;align-items:center;gap:10px;
+    flex-shrink:0;display:flex;align-items:center;gap:8px;
     height:calc(var(--header-h) + var(--safe-top));
     padding:var(--safe-top) 14px 0;
     background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);
     -webkit-backdrop-filter:blur(20px) saturate(180%);
-    border-bottom:1px solid transparent;transition:border-color .2s;
-    z-index:20;
+    border-bottom:1px solid transparent;transition:border-color .2s;z-index:20;
   }
   .header.scrolled{border-bottom-color:var(--border)}
   .back-btn{
@@ -66,21 +63,20 @@
   .back-btn.hidden{display:none}
   .logo{
     font-size:19px;font-weight:800;letter-spacing:-.3px;cursor:pointer;user-select:none;
-    flex:1;text-align:center;
+    flex:1;text-align:center;position:relative;
     background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
+  .logo .ver{font-size:10px;font-weight:700;color:var(--muted);-webkit-text-fill-color:var(--muted);vertical-align:super;letter-spacing:0;margin-left:2px}
   .hdr-user{
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
     width:38px;height:38px;border-radius:50%;
     background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
-    color:#fff;font-weight:700;font-size:14px;user-select:none;
-    box-shadow:var(--shadow-sm);
+    color:#fff;font-weight:700;font-size:14px;user-select:none;box-shadow:var(--shadow-sm);
   }
   .hdr-user:empty{display:none}
   .header-spacer{width:38px;flex-shrink:0}
 
-  /* SCREENS */
   .screens{flex:1;position:relative;overflow:hidden}
   .screen{
     position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
@@ -88,22 +84,19 @@
     padding:14px 14px 20px;overscroll-behavior:contain;
   }
   .screen.active{display:block;animation:fade .28s var(--ease)}
+  .screen.no-pad{padding:0;display:none;flex-direction:column}
+  .screen.no-pad.active{display:flex}
   @keyframes fade{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 
-  /* CARDS */
   .card{
     background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:12px;
     box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.7);
     animation:cardIn .35s var(--ease) both;
   }
   @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .card:nth-child(2){animation-delay:.04s}
-  .card:nth-child(3){animation-delay:.08s}
-  .card:nth-child(4){animation-delay:.12s}
-  h1{font-size:19px;margin-bottom:14px;font-weight:800;letter-spacing:-.3px;color:var(--text)}
+  h1{font-size:19px;margin-bottom:14px;font-weight:800;letter-spacing:-.3px;color:var(--text);display:flex;align-items:center;gap:8px}
   h2{font-size:11px;margin-bottom:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px}
 
-  /* INPUTS */
   input,select,textarea{
     width:100%;padding:14px 16px;border-radius:var(--radius-sm);
     border:1.5px solid var(--border);background:var(--card2);
@@ -117,7 +110,6 @@
   }
   input::placeholder,textarea::placeholder{color:var(--muted2);font-weight:400}
 
-  /* BUTTONS */
   button{
     width:100%;padding:14px;border-radius:var(--radius-sm);border:none;
     background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
@@ -129,38 +121,34 @@
   }
   button:active{transform:scale(.97);opacity:.94;box-shadow:0 2px 6px -2px rgba(22,163,74,.3)}
   button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-  button.secondary{
-    background:var(--card);border:1.5px solid var(--border);color:var(--text2);
-    box-shadow:var(--shadow-sm);
-  }
+  button.secondary{background:var(--card);border:1.5px solid var(--border);color:var(--text2);box-shadow:var(--shadow-sm)}
   button.secondary:active{background:var(--card3);border-color:var(--border-strong)}
   button.danger{background:linear-gradient(135deg,#dc2626,#ef4444);box-shadow:0 4px 12px -2px rgba(220,38,38,.3)}
   button.success{background:linear-gradient(135deg,var(--accent),var(--accent2))}
-  button.warn{background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 4px 12px -2px rgba(217,119,6,.3)}
   button.small{width:auto;padding:8px 14px;font-size:13px;margin:0;border-radius:var(--radius-xs);box-shadow:none}
   button.icon-btn{
     width:38px;height:38px;padding:0;border-radius:50%;
     background:var(--card);border:1px solid var(--border);color:var(--text2);
     box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;
-    margin:0;flex-shrink:0;
+    margin:0;flex-shrink:0;position:relative;
   }
   button.icon-btn:active{background:var(--card3);transform:scale(.94)}
 
   .balance{font-size:42px;font-weight:800;text-align:center;margin:2px 0;color:var(--text);letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
-  .cardnum{font-size:15px;letter-spacing:2px;font-weight:600;text-align:center;margin-top:6px;color:var(--muted);font-variant-numeric:tabular-nums}
   .label{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
   .muted{color:var(--muted);font-size:12px}
   .center{text-align:center}
   .hidden{display:none!important}
   .error{color:var(--bad);font-size:13px;margin-bottom:8px;min-height:16px;font-weight:500}
   .okmsg{color:var(--ok);font-size:13px;margin-bottom:8px;min-height:16px;font-weight:500}
-  .empty{
-    text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;
-    display:flex;flex-direction:column;align-items:center;gap:10px;
-  }
-  .empty svg{opacity:.4}
+  .empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:10px}
 
-  /* BANK CARD */
+  .ver-badge{
+    font-size:10px;font-weight:800;padding:2px 8px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;letter-spacing:.5px;vertical-align:middle;
+  }
+
   .bankcard{
     position:relative;border-radius:22px;padding:22px;
     background:
@@ -168,8 +156,7 @@
       radial-gradient(140% 120% at 100% 100%, #065f46 0%, transparent 50%),
       linear-gradient(135deg,#166534 0%,#16a34a 50%,#15803d 100%);
     overflow:hidden;box-shadow:0 20px 40px -16px rgba(22,101,52,.5);
-    margin-bottom:12px;cursor:pointer;color:#fff;
-    transition:transform .15s var(--ease);
+    margin-bottom:12px;cursor:pointer;color:#fff;transition:transform .15s var(--ease);
   }
   .bankcard:active{transform:scale(.99)}
   .bankcard:before{
@@ -183,16 +170,11 @@
     background:linear-gradient(135deg,#fde68a 0%,#d4a017 50%,#fde68a 100%);
     margin-bottom:18px;opacity:.95;position:relative;overflow:hidden;
   }
-  .bankcard .chip:after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,transparent 45%,rgba(255,255,255,.4) 50%,transparent 55%);
-  }
   .bankcard .num{font-size:17px;letter-spacing:2.5px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
   .bankcard .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
   .bankcard .who{font-size:12px;opacity:.85;color:#fff;font-weight:500}
   .bankcard .brand{font-weight:800;font-size:13px;letter-spacing:.5px;opacity:.95}
 
-  /* NAV */
   .nav{
     position:fixed;bottom:0;left:0;right:0;
     height:calc(var(--nav-h) + var(--safe-bottom));
@@ -208,57 +190,41 @@
     flex:1;background:none;border:none;color:var(--muted);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     padding:6px 2px;font-size:10px;font-weight:600;margin:0;cursor:pointer;
-    transition:color .2s var(--ease);border-radius:0;position:relative;min-width:0;
-    box-shadow:none;
+    transition:color .2s var(--ease);border-radius:0;position:relative;min-width:0;box-shadow:none;
   }
-  .nav button .ic{display:flex;align-items:center;justify-content:center;width:26px;height:26px;transition:transform .2s var(--ease)}
+  .nav button .ic{display:flex;align-items:center;justify-content:center;width:26px;height:26px;transition:transform .2s var(--ease);position:relative}
   .nav button .ic svg{width:22px;height:22px;stroke-width:2}
   .nav button.active{color:var(--accent)}
   .nav button.active .ic{transform:translateY(-1px)}
-  .nav button.active:before{
-    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-    width:28px;height:3px;background:var(--accent);border-radius:0 0 3px 3px;
+  .nav button.active:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:3px;background:var(--accent);border-radius:0 0 3px 3px}
+  .nav-badge{
+    position:absolute;top:-3px;right:-5px;min-width:16px;height:16px;padding:0 4px;
+    background:var(--bad);color:#fff;border-radius:8px;font-size:10px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;border:2px solid #fff;
+    animation:pop .2s var(--ease);z-index:2;
   }
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .header .nav-badge{position:absolute;top:-2px;right:-2px;border-color:#fff}
 
-  /* TABS */
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;background:var(--card3);padding:4px;border-radius:var(--radius-sm)}
-  .tabs button{
-    margin:0;background:transparent;font-size:12px;padding:9px;flex:1;min-width:70px;
-    border-radius:var(--radius-xs);color:var(--muted);font-weight:600;box-shadow:none;
-  }
+  .tabs button{margin:0;background:transparent;font-size:12px;padding:9px;flex:1;min-width:70px;border-radius:var(--radius-xs);color:var(--muted);font-weight:600;box-shadow:none}
   .tabs button.active{background:var(--card);color:var(--accent);box-shadow:var(--shadow-sm)}
 
-  /* LISTS */
-  .user-item{padding:14px;border-bottom:1px solid var(--border);font-size:13px}
-  .user-item:last-child{border-bottom:none}
-  .user-item .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px}
-  .user-item .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .badge{font-size:10px;padding:3px 9px;border-radius:7px;font-weight:700;white-space:nowrap;letter-spacing:.3px}
-  .badge.ok{background:var(--accent-soft);color:var(--accent)}
-  .badge.blocked{background:#fee2e2;color:var(--bad)}
-
-  /* HISTORY */
   .hist-group{margin-bottom:16px}
-  .hist-group-title{
-    font-size:11px;font-weight:700;color:var(--muted);
-    text-transform:uppercase;letter-spacing:.9px;margin-bottom:8px;padding-left:4px;
-  }
+  .hist-group-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:8px;padding-left:4px}
   .op-row{
     display:flex;justify-content:space-between;align-items:center;
     padding:12px;border-radius:var(--radius-sm);font-size:13px;gap:10px;
     background:var(--card2);margin-bottom:6px;cursor:pointer;
-    transition:background .15s var(--ease),transform .1s;
-    border:1px solid transparent;
+    transition:background .15s var(--ease),transform .1s;border:1px solid transparent;
   }
   .op-row:active{background:var(--card3);transform:scale(.99)}
-  .op-row .op-ic{
-    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
-  }
+  .op-row .op-ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .op-row .op-ic svg{width:18px;height:18px;stroke-width:2.2}
   .op-row.in .op-ic{background:var(--accent-soft);color:var(--accent)}
   .op-row.out .op-ic{background:#fee2e2;color:var(--bad)}
   .op-row.refund .op-ic{background:#fef3c7;color:var(--warn)}
+  .op-row.bank .op-ic{background:#dbeafe;color:var(--blue)}
   .op-row .left{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
   .op-row .title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;color:var(--text)}
   .op-row .sub{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -267,27 +233,21 @@
   .op-row .amount.out{color:var(--bad)}
   .op-row .amount.refund{color:var(--warn)}
 
-  /* SAVINGS */
   .savings-card{background:var(--card2);border-radius:var(--radius-sm);padding:15px;margin-bottom:10px;border:1px solid var(--border)}
   .savings-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
   .savings-card .name{font-weight:700;font-size:14px}
   .savings-card .goal{font-size:11px;color:var(--muted);margin-top:2px}
   .savings-card .bar{height:8px;background:var(--card3);border-radius:5px;overflow:hidden;margin:8px 0}
-  .savings-card .bar-fill{
-    height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
-    transition:width .4s var(--ease);border-radius:5px;
-  }
+  .savings-card .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s var(--ease);border-radius:5px}
   .savings-card .amounts{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:500}
   .savings-actions{display:flex;gap:6px;margin-top:10px}
   .savings-actions button{margin:0;padding:9px;font-size:13px;flex:1}
 
-  /* SCANNER */
   .scanner-wrap{margin-top:10px;border-radius:var(--radius-sm);overflow:hidden;background:#000}
   .scanner-wrap.hidden{display:none}
   .scanner-wrap #reader,.scanner-wrap #cardReader{width:100%!important}
   .scanner-wrap video{width:100%!important;border-radius:var(--radius-sm)}
 
-  /* TOAST */
   #toastRoot{position:fixed;bottom:calc(var(--nav-h) + var(--safe-bottom) + 14px);left:0;right:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 14px}
   .toast{
     display:flex;align-items:center;gap:10px;
@@ -304,7 +264,6 @@
   @keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
   @keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.95)}}
 
-  /* MODAL */
   #modalRoot{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
   #modalRoot.open{display:flex}
   #modalRoot:before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .2s}
@@ -320,96 +279,242 @@
   .modal .modal-actions{display:flex;gap:8px;margin-top:16px}
   .modal .modal-actions button{flex:1;margin:0}
 
-  /* RECEIPT */
-  .receipt{
-    background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;
-    border:1px dashed var(--border-strong);position:relative;
+  /* ===== NOTIFICATION DETAIL MODAL (v2.1) ===== */
+  .notif-modal{max-width:460px}
+  .notif-modal .notif-detail-hero{text-align:center;padding:4px 0 18px;border-bottom:1px solid var(--border);margin-bottom:18px}
+  .notif-modal .notif-ic{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
   }
-  .receipt:before,.receipt:after{
-    content:"";position:absolute;width:16px;height:16px;background:var(--card);
-    border-radius:50%;top:50%;transform:translateY(-50%);
+  .notif-modal .notif-ic svg{width:30px;height:30px;stroke-width:2.2}
+  .notif-modal .notif-ic.payment{background:var(--accent-soft);color:var(--accent)}
+  .notif-modal .notif-ic.transfer{background:#dbeafe;color:var(--blue)}
+  .notif-modal .notif-ic.refund{background:#fef3c7;color:var(--warn)}
+  .notif-modal .notif-ic.promo{background:#fce7f3;color:#db2777}
+  .notif-modal .notif-ic.bank{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .notif-modal .notif-ic.savings{background:#e0e7ff;color:#4f46e5}
+  .notif-modal .notif-ic.info{background:var(--card3);color:var(--muted)}
+  .notif-detail-title{font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.25;margin-bottom:6px}
+  .notif-detail-meta{font-size:11.5px;color:var(--muted);font-weight:500}
+  .notif-detail-body{
+    font-size:14.5px;line-height:1.55;color:var(--text2);
+    background:var(--card2);border-radius:var(--radius-sm);padding:14px 16px;
+    margin-bottom:14px;white-space:pre-wrap;word-break:break-word;
   }
-  .receipt:before{left:-9px;border-right:1px dashed var(--border-strong)}
-  .receipt:after{right:-9px;border-left:1px dashed var(--border-strong)}
-  .receipt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)}
-  .receipt-head .shop{font-weight:700;font-size:14px}
-  .receipt-head .date{font-size:11px;color:var(--muted)}
-  .receipt-item{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px}
-  .receipt-item .n{flex:1;color:var(--text2)}
-  .receipt-item .q{color:var(--muted);font-size:11px;white-space:nowrap}
-  .receipt-item .p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .receipt-total{display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)}
-  .receipt-total .p{color:var(--accent);font-variant-numeric:tabular-nums}
+  .notif-detail-body:empty{display:none}
+  .notif-detail-info{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .notif-detail-info .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}
+  .notif-detail-info .row .k{color:var(--muted);font-weight:500;flex-shrink:0}
+  .notif-detail-info .row .v{font-weight:600;text-align:right;word-break:break-word;color:var(--text)}
+  .notif-detail-amount{
+    text-align:center;font-size:30px;font-weight:800;letter-spacing:-.8px;
+    margin:6px 0 16px;font-variant-numeric:tabular-nums;
+  }
+  .notif-detail-amount.in{color:var(--accent)}
+  .notif-detail-amount.out{color:var(--bad)}
+  .notif-detail-amount.neutral{color:var(--text)}
+  .notif-detail-sender{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;
+    background:var(--card2);border-radius:var(--radius-sm);margin-bottom:14px;
+    border:1px solid var(--border);
+  }
+  .notif-detail-sender .av{
+    width:36px;height:36px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;
+  }
+  .notif-detail-sender .nm{font-weight:700;font-size:13.5px;line-height:1.2}
+  .notif-detail-sender .rl{font-size:11px;color:var(--muted);margin-top:2px}
+  .notif-detail-actions{display:flex;flex-direction:column;gap:8px}
+  .notif-detail-actions button{width:100%;margin:0}
 
-  /* TERMINAL */
-  .term-item{display:flex;gap:6px;align-items:center;margin-bottom:8px}
-  .term-item input{margin:0;padding:10px 12px;font-size:14px}
-  .term-item .iname{flex:2;min-width:0}
-  .term-item .iqty{flex:0 0 56px;text-align:center}
-  .term-item .iprice{flex:1;min-width:0}
-  .term-item .del{
-    width:34px;height:34px;padding:0;border-radius:var(--radius-xs);flex-shrink:0;
-    background:#fee2e2;color:var(--bad);box-shadow:none;font-size:16px;
+  /* ===== NOTIFICATIONS LIST (v2.1) ===== */
+  .notif-toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+  .notif-toolbar input{
+    margin:0;padding:10px 14px;font-size:14px;flex:1;
   }
-  .term-total{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:15px;font-weight:700;border-top:1.5px solid var(--border);margin-top:8px}
-  .term-total .v{color:var(--accent);font-size:20px;font-variant-numeric:tabular-nums}
-
-  /* QR / INVOICE */
-  .qr-img{background:#fff;padding:12px;border-radius:var(--radius-sm);margin:12px auto;display:block;width:200px;height:200px;object-fit:contain;box-shadow:var(--shadow)}
-  .code-big{
-    font-size:24px;letter-spacing:3px;font-weight:800;color:var(--accent);
-    text-align:center;margin:8px 0;font-variant-numeric:tabular-nums;
-    cursor:pointer;padding:8px;border-radius:var(--radius-xs);transition:background .15s;
+  .notif-toolbar button{margin:0;flex-shrink:0}
+  .notif-filters{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .notif-filters::-webkit-scrollbar{display:none}
+  .notif-filters button{
+    width:auto;flex-shrink:0;margin:0;padding:7px 14px;font-size:12px;font-weight:600;
+    border-radius:20px;background:var(--card2);color:var(--muted);border:1px solid var(--border);
+    box-shadow:none;
   }
-  .code-big:active{background:var(--accent-soft)}
-
-  /* RING TIMER */
-  .ring-wrap{position:relative;width:80px;height:80px;margin:8px auto}
-  .ring-wrap svg{transform:rotate(-90deg);width:100%;height:100%}
-  .ring-bg{fill:none;stroke:var(--card3);stroke-width:6}
-  .ring-fg{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
-  .ring-text{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:15px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;
+  .notif-filters button.active{
+    background:var(--accent);color:#fff;border-color:var(--accent);
+    box-shadow:0 4px 10px -3px rgba(22,163,74,.4);
   }
-
-  /* CONFETTI */
-  #confetti{position:fixed;inset:0;pointer-events:none;z-index:99999;display:none}
-
-  /* PULL TO REFRESH */
-  #pullIndicator{
-    position:absolute;top:0;left:50%;transform:translate(-50%,-40px);
-    width:36px;height:36px;border-radius:50%;background:var(--card);
-    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;
-    transition:transform .2s var(--ease),opacity .2s;opacity:0;z-index:5;
+  .notif-filters button .cnt{
+    display:inline-block;margin-left:5px;padding:1px 6px;border-radius:8px;
+    background:rgba(255,255,255,.25);font-size:10.5px;font-weight:700;
   }
-  #pullIndicator.show{transform:translate(-50%,8px);opacity:1}
-  #pullIndicator.spin svg{animation:spin .8s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .notif-filters button:not(.active) .cnt{background:var(--card3);color:var(--muted2)}
 
-  /* FAB */
-  .fab{
-    position:fixed;bottom:calc(var(--nav-h) + var(--safe-bottom) + 16px);right:calc(50% - 280px + 16px);
-    width:48px;height:48px;border-radius:50%;padding:0;margin:0;
-    background:var(--card);border:1px solid var(--border);color:var(--text2);
-    box-shadow:var(--shadow-lg);display:none;align-items:center;justify-content:center;
-    z-index:25;font-size:18px;
+  .notif-day-sep{
+    font-size:11px;font-weight:700;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.9px;
+    margin:14px 4px 8px;
   }
-  @media(max-width:560px){.fab{right:16px}}
-  .fab.show{display:flex}
-  .fab:active{transform:scale(.92)}
+  .notif-day-sep:first-child{margin-top:0}
 
-  /* AUTH */
-  #screen-auth{display:none;padding-top:36px}
-  #screen-auth.active{display:block}
-  .auth-hero{text-align:center;margin-bottom:24px}
-  .auth-hero .logo-big{
-    font-size:36px;font-weight:800;letter-spacing:-1px;
-    background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:6px;
+  .notif-row{
+    display:flex;gap:12px;padding:14px;border-radius:var(--radius-sm);
+    background:var(--card2);margin-bottom:6px;cursor:pointer;
+    transition:background .15s,transform .1s,border-color .15s;
+    border:1px solid transparent;position:relative;
   }
-  .auth-hero p{color:var(--muted);font-size:14px}
+  .notif-row:active{background:var(--card3);transform:scale(.99)}
+  .notif-row.unread{background:#f0fdf4;border-color:var(--accent-soft)}
+  .notif-row.unread:after{
+    content:"";position:absolute;top:16px;right:16px;
+    width:9px;height:9px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 3px rgba(34,197,94,.15);
+  }
+  .notif-row .notif-ic{
+    width:40px;height:40px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .notif-row .notif-ic svg{width:20px;height:20px;stroke-width:2.2}
+  .notif-ic.payment{background:var(--accent-soft);color:var(--accent)}
+  .notif-ic.transfer{background:#dbeafe;color:var(--blue)}
+  .notif-ic.refund{background:#fef3c7;color:var(--warn)}
+  .notif-ic.promo{background:#fce7f3;color:#db2777}
+  .notif-ic.bank{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .notif-ic.savings{background:#e0e7ff;color:#4f46e5}
+  .notif-ic.info{background:var(--card3);color:var(--muted)}
+  .notif-content{flex:1;min-width:0;padding-right:14px}
+  .notif-title{font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:3px;line-height:1.3}
+  .notif-text{
+    font-size:12px;color:var(--muted);line-height:1.4;
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  .notif-time{font-size:10.5px;color:var(--muted2);margin-top:5px;font-weight:500;display:flex;align-items:center;gap:6px}
+  .notif-time .from{color:var(--accent);font-weight:600}
+  .notif-row.read{opacity:.78}
+
+  /* ===== CHAT ===== */
+  .chat-search-box{display:flex;gap:8px;align-items:flex-start}
+  .chat-search-box input{margin:0;flex:1}
+  .chat-user-card{
+    display:flex;align-items:center;gap:12px;padding:14px;
+    background:var(--card2);border-radius:var(--radius-sm);border:1px solid var(--border);
+    cursor:pointer;transition:background .15s;
+  }
+  .chat-user-card:active{background:var(--card3)}
+  .chat-avatar{
+    width:44px;height:44px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:700;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chat-avatar.peer{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
+  .chat-user-info{flex:1;min-width:0}
+  .chat-user-name{font-weight:700;font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chat-user-sub{font-size:11px;color:var(--muted)}
+
+  .dialog-row{
+    display:flex;align-items:center;gap:12px;padding:12px;
+    background:var(--card2);border-radius:var(--radius-sm);margin-bottom:6px;
+    cursor:pointer;transition:background .15s;border:1px solid transparent;
+  }
+  .dialog-row:active{background:var(--card3)}
+  .dialog-row .chat-avatar{width:42px;height:42px;font-size:15px}
+  .dialog-content{flex:1;min-width:0}
+  .dialog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+  .dialog-name{font-weight:700;font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dialog-time{font-size:10.5px;color:var(--muted2);white-space:nowrap;flex-shrink:0}
+  .dialog-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .dialog-preview{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .dialog-unread{
+    min-width:18px;height:18px;padding:0 5px;background:var(--accent);color:#fff;
+    border-radius:9px;font-size:10.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .dialog-unread.zero{display:none}
+
+  #screen-chat{background:var(--bg)}
+  .chat-header{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(20px) saturate(180%);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);
+    border-bottom:1px solid var(--border);flex-shrink:0;
+    padding-top:calc(10px + var(--safe-top));
+    position:sticky;top:0;z-index:10;
+  }
+  .chat-header .back-btn{width:34px;height:34px}
+  .chat-header-info{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+  .chat-header-avatar{
+    width:38px;height:38px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,#3b82f6,#60a5fa);color:#fff;
+    font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;
+  }
+  .chat-header-text{min-width:0}
+  .chat-header-name{font-weight:700;font-size:14.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chat-header-status{font-size:11px;color:var(--accent);font-weight:500}
+
+  .chat-messages{
+    flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 12px;
+    -webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:4px;
+    background:
+      radial-gradient(600px 300px at 50% 0%, #f0fdf4 0%, transparent 70%),
+      var(--bg);
+  }
+  .msg-row{display:flex;margin-bottom:2px;animation:msgIn .2s var(--ease)}
+  @keyframes msgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .msg-row.mine{justify-content:flex-end}
+  .msg-row.theirs{justify-content:flex-start}
+  .msg-bubble{
+    max-width:78%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.4;
+    word-wrap:break-word;word-break:break-word;position:relative;
+    box-shadow:0 1px 2px rgba(15,23,42,.06);
+  }
+  .msg-row.mine .msg-bubble{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    border-bottom-right-radius:4px;
+  }
+  .msg-row.theirs .msg-bubble{
+    background:var(--card);color:var(--text);border-bottom-left-radius:4px;
+    border:1px solid var(--border);
+  }
+  .msg-meta{
+    display:flex;align-items:center;gap:4px;justify-content:flex-end;
+    font-size:10px;margin-top:3px;opacity:.75;
+  }
+  .msg-row.mine .msg-meta{color:rgba(255,255,255,.9)}
+  .msg-row.theirs .msg-meta{color:var(--muted)}
+  .msg-meta .ticks{font-weight:700;letter-spacing:-1px}
+  .msg-meta .ticks.read{color:#bbf7d0}
+  .msg-row.theirs .msg-meta .ticks.read{color:var(--accent)}
+
+  .chat-day-sep{
+    text-align:center;font-size:10.5px;color:var(--muted2);font-weight:600;
+    margin:12px 0 6px;text-transform:uppercase;letter-spacing:.6px;
+  }
+  .chat-day-sep span{background:var(--card3);padding:3px 10px;border-radius:10px}
+
+  .chat-input-bar{
+    display:flex;gap:8px;align-items:flex-end;padding:10px 12px;
+    padding-bottom:calc(10px + var(--safe-bottom));
+    background:rgba(255,255,255,.95);backdrop-filter:blur(20px) saturate(180%);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);
+    border-top:1px solid var(--border);flex-shrink:0;
+  }
+  .chat-input-bar textarea{
+    flex:1;margin:0;padding:11px 14px;font-size:15px;resize:none;
+    max-height:120px;min-height:44px;line-height:1.4;border-radius:22px;
+    background:var(--card2);border:1.5px solid var(--border);
+  }
+  .chat-input-bar textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+  .chat-send-btn{
+    width:44px;height:44px;padding:0;margin:0;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 4px 12px -2px rgba(22,163,74,.4);
+  }
+  .chat-send-btn:active{transform:scale(.9)}
+  .chat-send-btn svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -420,38 +525,40 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <div class="header-spacer" id="headerSpacer"></div>
-    <div class="logo" id="logo">NeoBank</div>
+    <div class="logo" id="logo">NeoBank<span class="ver">v2.1</span></div>
+    <button class="icon-btn hidden" id="notifBtn" aria-label="Уведомления" style="margin-right:6px">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span class="nav-badge hidden" id="notifBadge">0</span>
+    </button>
     <div class="hdr-user" id="hdrUser"></div>
   </div>
 
   <div class="screens" id="screens">
 
-    <!-- АВТОРИЗАЦИЯ -->
     <div class="screen active" id="screen-auth">
-      <div class="auth-hero">
-        <div class="logo-big">NeoBank</div>
-        <p>Банк нового поколения</p>
+      <div class="auth-hero" style="text-align:center;margin-bottom:24px">
+        <div class="logo-big" style="font-size:36px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px">NeoBank</div>
+        <p style="color:var(--muted);font-size:14px">Банк нового поколения · <b>v2.1</b></p>
       </div>
       <div class="card">
         <div class="tabs">
           <button id="tabLogin" class="active">Вход</button>
           <button id="tabRegister">Регистрация</button>
         </div>
-        <input id="authLogin" placeholder="Логин" autocomplete="username">
+        <input id="authLogin" placeholder="Логин (ваш ID)" autocomplete="username">
         <input id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
         <div id="authError" class="error"></div>
         <button id="authBtn">Войти</button>
       </div>
     </div>
 
-    <!-- ГЛАВНАЯ -->
     <div class="screen" id="screen-home">
       <div class="bankcard" id="bankCardTap">
         <div class="chip"></div>
         <div class="num" id="cardNumber">---- ---- ---- ----</div>
         <div class="row">
           <div class="who" id="cardHolder">—</div>
-          <div class="brand">NEO BANK</div>
+          <div class="brand">NEO BANK v2.1</div>
         </div>
       </div>
       <div class="card" style="text-align:center">
@@ -465,46 +572,15 @@
       </div>
       <div class="card">
         <h2>Быстрые действия</h2>
-        <button class="secondary" data-goto="transfer">
-          <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            Перевести
-          </span>
-        </button>
-        <button class="secondary" data-goto="pay">
-          <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
-            Оплатить по коду
-          </span>
-        </button>
-        <button class="secondary" data-goto="shop">
-          <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M3 9v11h18V9M3 9h18"/></svg>
-            Мой терминал
-          </span>
-        </button>
-        <button class="secondary" data-goto="history">
-          <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            История операций
-          </span>
-        </button>
-        <button class="secondary" data-goto="savings">
-          <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h1v-4h-1c0-1-.5-1.5-1-2V5z"/></svg>
-            Копилки
-          </span>
-        </button>
-        <button class="secondary" data-goto="promo">
-          <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
-            Промокод
-          </span>
-        </button>
+        <button class="secondary" data-goto="transfer">Перевести</button>
+        <button class="secondary" data-goto="pay">Оплатить по коду</button>
+        <button class="secondary" data-goto="shop">Мой терминал</button>
+        <button class="secondary" data-goto="history">История операций</button>
+        <button class="secondary" data-goto="savings">Копилки</button>
+        <button class="secondary" data-goto="promo">Промокод</button>
       </div>
     </div>
 
-    <!-- ИСТОРИЯ -->
     <div class="screen" id="screen-history">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -520,12 +596,11 @@
         </div>
         <div id="historyList"></div>
       </div>
-      <button class="fab" id="scrollTopBtn" aria-label="Наверх">
+      <button class="fab" id="scrollTopBtn" aria-label="Наверх" style="position:fixed;bottom:calc(var(--nav-h) + var(--safe-bottom) + 16px);right:calc(50% - 280px + 16px);width:48px;height:48px;border-radius:50%;padding:0;margin:0;background:var(--card);border:1px solid var(--border);color:var(--text2);box-shadow:var(--shadow-lg);display:none;align-items:center;justify-content:center;z-index:25;font-size:18px">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
       </button>
     </div>
 
-    <!-- ПЕРЕВОД -->
     <div class="screen" id="screen-transfer">
       <div class="card">
         <h1>Перевод по карте</h1>
@@ -542,7 +617,6 @@
       </div>
     </div>
 
-    <!-- ТЕРМИНАЛ -->
     <div class="screen" id="screen-shop">
       <div id="shopNotOpened">
         <div class="card">
@@ -567,9 +641,9 @@
           <h2>Новый чек</h2>
           <div id="termItems"></div>
           <button class="secondary" id="termAddItem">+ Добавить позицию</button>
-          <div class="term-total">
+          <div class="term-total" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:15px;font-weight:700;border-top:1.5px solid var(--border);margin-top:8px">
             <span>Итого</span>
-            <span class="v" id="termTotal">0 ₽</span>
+            <span class="v" id="termTotal" style="color:var(--accent);font-size:20px;font-variant-numeric:tabular-nums">0 ₽</span>
           </div>
           <input id="termComment" placeholder="Комментарий (необязательно)" style="margin-top:12px">
           <button id="terminalCreateBtn" class="success" style="margin-top:8px">Выставить счёт</button>
@@ -578,13 +652,13 @@
         <div class="card hidden" id="terminalInvoice">
           <div class="label center">Счёт на <b id="invoiceAmount">0</b> ₽</div>
           <div id="qrContainer" class="center"></div>
-          <div class="code-big" id="invoiceCode" title="Нажмите, чтобы скопировать">----</div>
-          <div class="ring-wrap">
-            <svg viewBox="0 0 80 80">
-              <circle class="ring-bg" cx="40" cy="40" r="34"/>
-              <circle class="ring-fg" id="ringFg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="0"/>
+          <div class="code-big" id="invoiceCode" title="Нажмите, чтобы скопировать" style="font-size:24px;letter-spacing:3px;font-weight:800;color:var(--accent);text-align:center;margin:8px 0;font-variant-numeric:tabular-nums;cursor:pointer;padding:8px;border-radius:var(--radius-xs)">----</div>
+          <div class="ring-wrap" style="position:relative;width:80px;height:80px;margin:8px auto">
+            <svg viewBox="0 0 80 80" style="transform:rotate(-90deg);width:100%;height:100%">
+              <circle class="ring-bg" cx="40" cy="40" r="34" style="fill:none;stroke:var(--card3);stroke-width:6"/>
+              <circle class="ring-fg" id="ringFg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="0" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s linear"/>
             </svg>
-            <div class="ring-text" id="invoiceTimer">10:00</div>
+            <div class="ring-text" id="invoiceTimer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums">10:00</div>
           </div>
           <div id="invoiceStatus" class="label center" style="margin-top:8px">Ожидание оплаты…</div>
           <div id="payAnim" class="hidden" style="margin-top:10px"></div>
@@ -598,7 +672,6 @@
       </div>
     </div>
 
-    <!-- ОПЛАТА -->
     <div class="screen" id="screen-pay">
       <div class="card">
         <h1>Оплатить</h1>
@@ -622,7 +695,6 @@
       </div>
     </div>
 
-    <!-- КОПИЛКИ -->
     <div class="screen" id="screen-savings">
       <div class="card">
         <h1>Копилки</h1>
@@ -637,7 +709,74 @@
       </div>
     </div>
 
-    <!-- ПРОМОКОД -->
+    <div class="screen" id="screen-chats">
+      <div class="card">
+        <h1>Сообщения <span class="ver-badge">v2.1</span></h1>
+        <div class="chat-search-box">
+          <input id="chatSearchInput" placeholder="ID пользователя (логин)" autocomplete="off">
+          <button class="icon-btn" id="chatSearchBtn" aria-label="Найти">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+        </div>
+        <div id="chatSearchMsg" class="error"></div>
+        <div id="chatSearchResult" class="hidden">
+          <div class="chat-user-card" id="chatFoundUser"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Диалоги</h2>
+        <div id="dialogsList"><div class="empty">Пока нет переписок</div></div>
+      </div>
+    </div>
+
+    <div class="screen no-pad" id="screen-chat">
+      <div class="chat-header">
+        <button class="back-btn" id="chatBackBtn" aria-label="Назад">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="chat-header-info">
+          <div class="chat-header-avatar" id="chatPeerAvatar">?</div>
+          <div class="chat-header-text">
+            <div class="chat-header-name" id="chatPeerName">—</div>
+            <div class="chat-header-status" id="chatPeerStatus">переписка</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="chatClearBtn" aria-label="Очистить">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+        </button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-bar">
+        <textarea id="chatInput" placeholder="Сообщение…" rows="1"></textarea>
+        <button class="chat-send-btn" id="chatSendBtn" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЯ v2.1 -->
+    <div class="screen" id="screen-notifications">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h1 style="margin:0">Уведомления</h1>
+          <button class="small secondary" id="markAllReadBtn">Прочитать все</button>
+        </div>
+        <div class="notif-toolbar">
+          <input id="notifSearch" placeholder="Поиск по уведомлениям…" autocomplete="off">
+        </div>
+               <div class="notif-filters" id="notifFilters">
+          <button data-nfilter="all" class="active">Все</button>
+          <button data-nfilter="unread">Непрочитанные</button>
+          <button data-nfilter="payment">Платежи</button>
+          <button data-nfilter="transfer">Переводы</button>
+          <button data-nfilter="refund">Возвраты</button>
+          <button data-nfilter="bank">Банк</button>
+          <button data-nfilter="promo">Промо</button>
+        </div>
+        <div id="notificationsList"><div class="empty">Пока нет уведомлений</div></div>
+      </div>
+    </div>
+
     <div class="screen" id="screen-promo">
       <div class="card">
         <h1>Промокод</h1>
@@ -647,20 +786,22 @@
       </div>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div class="screen" id="screen-profile">
       <div class="card">
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
           <div class="hdr-user" style="width:56px;height:56px;font-size:20px" id="profAvatar"></div>
           <div>
             <div style="font-size:17px;font-weight:800" id="profLogin">—</div>
-            <div class="muted">Ваш профиль</div>
+            <div class="muted">Ваш ID (для чата и переводов)</div>
           </div>
         </div>
         <div class="label">Карта</div>
         <div class="cardnum" style="text-align:left;margin-bottom:14px" id="profCard">—</div>
         <button class="secondary" id="myQrBtn">Показать мой QR</button>
         <button class="secondary" id="logoutBtn">Выйти</button>
+        <div class="center" style="margin-top:14px">
+          <span class="ver-badge">NeoBank v2.1</span>
+        </div>
       </div>
       <div class="card hidden" id="myQrCard">
         <h2>Мой QR</h2>
@@ -680,13 +821,16 @@
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
       История
     </button>
+    <button data-nav="chats">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <span class="nav-badge hidden" id="chatBadge">0</span>
+      </span>
+      Чат
+    </button>
     <button data-nav="savings">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h1v-4h-1c0-1-.5-1.5-1-2V5z"/></svg></span>
       Копилки
-    </button>
-    <button data-nav="shop">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M3 9v11h18V9M3 9h18"/></svg></span>
-      Терминал
     </button>
     <button data-nav="profile">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
@@ -694,19 +838,19 @@
     </button>
   </div>
 
-  <div id="pullIndicator">
+  <div id="pullIndicator" style="position:absolute;top:0;left:50%;transform:translate(-50%,-40px);width:36px;height:36px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),opacity .2s;opacity:0;z-index:5">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
   </div>
 </div>
 
 <div id="toastRoot"></div>
 <div id="modalRoot"><div class="modal" id="modalContent"></div></div>
-<canvas id="confetti"></canvas>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:99999;display:none"></canvas>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getDatabase, ref, set, get, update, remove, onValue, runTransaction, onDisconnect
+  getDatabase, ref, set, get, update, remove, onValue, runTransaction, push, query, orderByChild, limitToLast, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -722,17 +866,23 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 const SESSION_KEY = "neobank_session_v2";
-
 const $ = id => document.getElementById(id);
-const show = el => el.classList.remove('hidden');
-const hide = el => el.classList.add('hidden');
+const show = el => el && el.classList.remove('hidden');
+const hide = el => el && el.classList.add('hidden');
 const fmtCard = n => (n||"").replace(/(\d{4})(?=\d)/g,"$1 ");
 const fmtDate = ts => new Date(ts).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const fmtTime = ts => new Date(ts).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+const fmtDay = ts => {
+  const d = new Date(ts), n = new Date();
+  const t0 = new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+  const dd = new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+  if(dd === t0) return "Сегодня";
+  if(dd === t0 - 86400000) return "Вчера";
+  return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+};
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vibrate = (ms=15) => { try{ navigator.vibrate && navigator.vibrate(ms); }catch{} };
 
-/* ---------- ICONS ---------- */
 const ICONS = {
   in: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`,
   out: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`,
@@ -740,10 +890,11 @@ const ICONS = {
   ok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`,
   bad: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>`,
   info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>`,
-  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
+  bank: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>`,
+  promo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>`,
+  savings: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h1v-4h-1c0-1-.5-1.5-1-2V5z"/></svg>`,
 };
 
-/* ---------- TOAST ---------- */
 function toast(msg, kind="ok"){
   const root = $("toastRoot");
   const t = document.createElement("div");
@@ -755,39 +906,25 @@ function toast(msg, kind="ok"){
   setTimeout(()=>{ t.classList.add("out"); setTimeout(()=>t.remove(),250); }, 2500);
 }
 
-/* ---------- MODAL ---------- */
 let modalResolve = null;
 function openModal(html, opts={}){
-  const root = $("modalRoot");
-  const content = $("modalContent");
+  const root = $("modalRoot"), content = $("modalContent");
   content.innerHTML = html;
   root.classList.add("open");
   return new Promise(res => {
     modalResolve = res;
-    if(opts.dismissible !== false){
-      root.onclick = e => { if(e.target === root) closeModal(null); };
-    } else {
-      root.onclick = null;
-    }
+    if(opts.dismissible !== false) root.onclick = e => { if(e.target === root) closeModal(null); };
+    else root.onclick = null;
   });
 }
-function closeModal(val){
-  $("modalRoot").classList.remove("open");
-  if(modalResolve){ modalResolve(val); modalResolve = null; }
-}
+function closeModal(val){ $("modalRoot").classList.remove("open"); if(modalResolve){ modalResolve(val); modalResolve = null; } }
 
 async function askAmount(title, sub, placeholder="Сумма"){
-  const html = `
-    <h3>${escapeHtml(title)}</h3>
-    <div class="modal-sub">${escapeHtml(sub||"")}</div>
+  const html = `<h3>${escapeHtml(title)}</h3><div class="modal-sub">${escapeHtml(sub||"")}</div>
     <input id="modalInput" type="number" inputmode="numeric" placeholder="${escapeHtml(placeholder)}" autofocus>
-    <div class="modal-actions">
-      <button class="secondary" id="modalCancel">Отмена</button>
-      <button id="modalOk">ОК</button>
-    </div>`;
-  const p = openModal(html);
-  const input = $("modalInput");
-  setTimeout(()=>input.focus(),50);
+    <div class="modal-actions"><button class="secondary" id="modalCancel">Отмена</button><button id="modalOk">ОК</button></div>`;
+  openModal(html);
+  const input = $("modalInput"); setTimeout(()=>input.focus(),50);
   return new Promise(res=>{
     $("modalCancel").onclick = () => { closeModal(null); res(null); };
     $("modalOk").onclick = () => { const v = parseInt(input.value); closeModal(v); res(v); };
@@ -795,121 +932,83 @@ async function askAmount(title, sub, placeholder="Сумма"){
   });
 }
 async function askConfirm(title, sub, okText="ОК", kind="danger"){
-  const html = `
-    <h3>${escapeHtml(title)}</h3>
-    <div class="modal-sub">${escapeHtml(sub||"")}</div>
-    <div class="modal-actions">
-      <button class="secondary" id="modalCancel">Отмена</button>
-      <button class="${kind}" id="modalOk">${escapeHtml(okText)}</button>
-    </div>`;
-  const p = openModal(html);
+  const html = `<h3>${escapeHtml(title)}</h3><div class="modal-sub">${escapeHtml(sub||"")}</div>
+    <div class="modal-actions"><button class="secondary" id="modalCancel">Отмена</button><button class="${kind}" id="modalOk">${escapeHtml(okText)}</button></div>`;
+  openModal(html);
   return new Promise(res=>{
     $("modalCancel").onclick = () => { closeModal(null); res(false); };
     $("modalOk").onclick = () => { closeModal(true); res(true); };
   });
 }
 
-/* ---------- CONFETTI ---------- */
 function confetti(){
   const canvas = $("confetti");
   canvas.style.display = "block";
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
   const ctx = canvas.getContext("2d");
   const colors = ["#16a34a","#22c55e","#4ade80","#fbbf24","#f87171","#60a5fa"];
   const parts = [];
-  for(let i=0;i<80;i++){
-    parts.push({
-      x: canvas.width/2, y: canvas.height/2,
-      vx: (Math.random()-.5)*14, vy: (Math.random()-.5)*14 - 4,
-      r: Math.random()*6+3, c: colors[Math.floor(Math.random()*colors.length)],
-      life: 1, rot: Math.random()*Math.PI, vr: (Math.random()-.5)*.2
-    });
-  }
+  for(let i=0;i<80;i++) parts.push({x:canvas.width/2,y:canvas.height/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*14-4,r:Math.random()*6+3,c:colors[Math.floor(Math.random()*colors.length)],life:1,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.2});
   let frame = 0;
   function loop(){
-    frame++;
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    frame++; ctx.clearRect(0,0,canvas.width,canvas.height);
     parts.forEach(p=>{
-      p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .99;
-      p.rot += p.vr; p.life -= .012;
-      if(p.life <= 0) return;
-      ctx.save();
-      ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-      ctx.globalAlpha = Math.max(0,p.life);
-      ctx.fillStyle = p.c;
-      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.4);
-      ctx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.vx*=.99; p.rot+=p.vr; p.life-=.012;
+      if(p.life<=0) return;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0,p.life); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.4); ctx.restore();
     });
-    if(frame < 90) requestAnimationFrame(loop);
-    else { canvas.style.display = "none"; ctx.clearRect(0,0,canvas.width,canvas.height); }
+    if(frame<90) requestAnimationFrame(loop);
+    else { canvas.style.display="none"; ctx.clearRect(0,0,canvas.width,canvas.height); }
   }
   loop();
 }
 
-/* ---------- HASH ---------- */
 async function sha256(str){
   const buf = new TextEncoder().encode(str);
   const h = await crypto.subtle.digest("SHA-256",buf);
   return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-const genCard = () => {
-  let s="4000";
-  for(let i=0;i<12;i++) s+=Math.floor(Math.random()*10);
-  return s;
-};
+const genCard = () => { let s="4000"; for(let i=0;i<12;i++) s+=Math.floor(Math.random()*10); return s; };
 
-/* ---------- STATE ---------- */
+/* ===== STATE ===== */
 let currentUser=null, unsubBalance=null, currentScreen="auth";
 let html5QrCode=null, cardScanner=null, unsubSavings=null;
 let currentShop=null, activeInvoice=null, invoiceTimerInterval=null, unsubInvoice=null, unsubInvoicesList=null;
 let pendingInvoice=null;
+let unsubNotifications=null, unsubBankMessages=null, unsubChatsList=null, unsubChatMsgs=null, unsubUnread=null;
+let chatPeer=null, chatPeerUser=null, notifications=[], notifLimit=200;
+let notifFilter = "all", notifSearchQ = "";
+let balanceHidden = localStorage.getItem("nb_hide_balance")==="1";
 const screenStack = ["auth"];
-const noBackScreens = ["auth","home"];
-let balanceHidden = false;
+const noBackScreens = ["auth","home","chats"];
+let prevNotifCount = 0;
 
-/* ---------- PWA ---------- */
+/* ===== PWA ===== */
 (function initPWA(){
   const manifest = {
-    name: "NeoBank", short_name: "NeoBank",
+    name: "NeoBank v2.1", short_name: "NeoBank",
     start_url: "./", display: "standalone",
-    background_color: "#f5f7fa", theme_color: "#f5f7fa",
-    orientation: "portrait",
-    icons: [{
-      src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iOTYiIHk9IjEyMCIgZm9udC1zaXplPSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj5OPC90ZXh0Pjwvc3ZnPg==",
-      sizes: "192x192", type: "image/svg+xml", purpose: "any maskable"
-    }]
+    background_color: "#f5f7fa", theme_color: "#f5f7fa", orientation: "portrait",
+    icons: [{src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iOTYiIHk9IjEyMCIgZm9udC1zaXplPSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj5OPC90ZXh0Pjwvc3ZnPg==",sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"}]
   };
   const blob = new Blob([JSON.stringify(manifest)], {type:"application/json"});
   $("pwaManifest").href = URL.createObjectURL(blob);
-  if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
-    const swCode = `const CACHE="neobank-v3";
-      self.addEventListener("install",e=>{self.skipWaiting()});
-      self.addEventListener("activate",e=>{self.clients.claim()});
-      self.addEventListener("fetch",e=>{
-        if(e.request.method!=="GET") return;
-        e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{
-          const cp=r.clone();caches.open(CACHE).then(cc=>cc.put(e.request,cp)).catch(()=>{});return r;
-        }).catch(()=>c)));
-      });`;
-    const swBlob = new Blob([swCode], {type:"text/javascript"});
-    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
-  }
 })();
 
-/* ---------- NAV ---------- */
+/* ===== NAV ===== */
 function go(screen, replace=false){
-  if(!replace && screen !== currentScreen){
-    screenStack.push(screen);
-  }
+  if(!replace && screen !== currentScreen) screenStack.push(screen);
   currentScreen = screen;
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   const el = $("screen-"+screen);
-  if(el){ el.classList.add("active"); el.scrollTop = 0; }
+  if(el){ el.classList.add("active"); if(!el.classList.contains("no-pad")) el.scrollTop = 0; }
   const nav = $("bottomNav");
-  const bankScreens = ["home","history","savings","shop","profile"];
-  if(bankScreens.includes(screen)){ show(nav); } else { hide(nav); }
-  if(bankScreens.includes(screen)){
+  const bankScreens = ["home","history","savings","profile","chats","notifications"];
+  const navScreens = ["home","history","savings","profile","chats"];
+  if(navScreens.includes(screen) || screen==="notifications"){ show(nav); } else { hide(nav); }
+  if(navScreens.includes(screen)){
     document.querySelectorAll(".nav button").forEach(b=>{
       b.classList.toggle("active", b.dataset.nav===screen);
     });
@@ -922,56 +1021,47 @@ function go(screen, replace=false){
   if(currentUser){
     $("hdrUser").textContent = currentUser.login[0].toUpperCase();
     $("hdrUser").title = currentUser.login;
+    show($("notifBtn"));
   } else {
     $("hdrUser").textContent = "";
+    hide($("notifBtn"));
   }
   if(screen === "history" && currentUser) loadHistory();
   if(screen === "savings" && currentUser) loadSavings();
   if(screen === "shop" && currentUser) loadShopForUser(currentUser);
+  if(screen === "chats" && currentUser) loadChatsList();
+  if(screen === "notifications" && currentUser) renderNotifications();
   if(screen !== "pay") stopScanner();
   if(screen !== "transfer") stopCardScanner();
-  if(screen === "home") $("pullIndicator").classList.remove("show","spin");
+  if(screen !== "chat") stopChatListener();
 }
 
-$("backBtn").onclick = () => {
-  screenStack.pop();
-  const prev = screenStack[screenStack.length - 1] || "home";
-  go(prev, true);
-};
+$("backBtn").onclick = () => { screenStack.pop(); const prev = screenStack[screenStack.length-1] || "home"; go(prev, true); };
 document.querySelectorAll(".nav button").forEach(b=> b.onclick=()=>{ vibrate(8); go(b.dataset.nav); });
 document.querySelectorAll("[data-goto]").forEach(b=> b.onclick=()=>{ vibrate(8); go(b.dataset.goto); });
+$("notifBtn").onclick = () => go("notifications");
+$("chatBackBtn").onclick = () => { stopChatListener(); screenStack.pop(); const prev = screenStack[screenStack.length-1] || "chats"; go(prev, true); };
 
 window.addEventListener("popstate", () => {
-  if(screenStack.length > 1){
-    screenStack.pop();
-    const prev = screenStack[screenStack.length - 1] || "home";
-    go(prev, true);
-  }
+  if(screenStack.length > 1){ screenStack.pop(); const prev = screenStack[screenStack.length-1] || "home"; go(prev, true); }
 });
 history.pushState({}, "");
 
-/* ---------- SCROLL HEADER ---------- */
 document.querySelectorAll(".screen").forEach(s=>{
   s.addEventListener("scroll",()=>{
+    if(s.id==="screen-chat") return;
     $("header").classList.toggle("scrolled", s.scrollTop > 4);
-    if(s.id === "screen-history"){
-      $("scrollTopBtn").classList.toggle("show", s.scrollTop > 300);
-    }
+    if(s.id === "screen-history") $("scrollTopBtn").classList.toggle("show", s.scrollTop > 300);
   });
 });
-$("scrollTopBtn") && ($("scrollTopBtn").onclick = () => {
-  $("screen-history").scrollTo({top:0,behavior:"smooth"});
-});
+$("scrollTopBtn") && ($("scrollTopBtn").onclick = () => $("screen-history").scrollTo({top:0,behavior:"smooth"}));
 
-/* ---------- PULL TO REFRESH ---------- */
+/* ===== PULL TO REFRESH ===== */
 (function initPullToRefresh(){
-  const home = $("screen-home");
-  const ind = $("pullIndicator");
+  const home = $("screen-home"); const ind = $("pullIndicator");
   let startY = 0, pulling = false, dist = 0;
   home.addEventListener("touchstart", e => {
-    if(home.scrollTop <= 0 && e.touches.length === 1){
-      startY = e.touches[0].clientY; pulling = true; dist = 0;
-    }
+    if(home.scrollTop <= 0 && e.touches.length === 1){ startY = e.touches[0].clientY; pulling = true; dist = 0; }
   }, {passive:true});
   home.addEventListener("touchmove", e => {
     if(!pulling) return;
@@ -983,16 +1073,9 @@ $("scrollTopBtn") && ($("scrollTopBtn").onclick = () => {
     }
   }, {passive:true});
   home.addEventListener("touchend", async () => {
-    if(!pulling) return;
-    pulling = false;
-    if(dist > 70){
-      ind.classList.add("spin");
-      ind.style.transform = "";
-      await refreshBalance();
-      setTimeout(()=>{ ind.classList.remove("spin","show"); }, 500);
-    }
-    ind.style.transform = ""; ind.style.opacity = "";
-    dist = 0;
+    if(!pulling) return; pulling = false;
+    if(dist > 70){ ind.classList.add("spin"); ind.style.transform=""; await refreshBalance(); setTimeout(()=>ind.classList.remove("spin","show"),500); }
+    ind.style.transform=""; ind.style.opacity=""; dist=0;
   });
 })();
 async function refreshBalance(){
@@ -1000,21 +1083,19 @@ async function refreshBalance(){
   try{
     const snap = await get(ref(db,`users/${currentUser.login}/balance`));
     const v = snap.val() ?? 0;
-    currentUser.balance = v;
-    animateBalance(v);
+    currentUser.balance = v; animateBalance(v);
     toast("Обновлено", "info");
   }catch(e){ toast("Ошибка обновления", "bad"); }
 }
 
-/* ---------- BALANCE ANIMATION ---------- */
+/* ===== BALANCE ANIMATION ===== */
 let balanceAnimId = null;
 function animateBalance(target){
   const el = $("balance");
   if(balanceHidden){ el.textContent = "•••• ₽"; return; }
   const from = parseInt(el.dataset.v || "0");
   if(from === target){ el.textContent = target.toLocaleString("ru-RU") + " ₽"; return; }
-  const start = performance.now();
-  const dur = 500;
+  const start = performance.now(); const dur = 500;
   cancelAnimationFrame(balanceAnimId);
   function step(now){
     const p = Math.min(1, (now-start)/dur);
@@ -1022,19 +1103,20 @@ function animateBalance(target){
     const v = Math.round(from + (target-from)*ease);
     el.textContent = v.toLocaleString("ru-RU") + " ₽";
     if(p < 1) balanceAnimId = requestAnimationFrame(step);
-    else { el.dataset.v = target; }
+    else el.dataset.v = target;
   }
   balanceAnimId = requestAnimationFrame(step);
 }
 $("toggleBalance").onclick = () => {
   balanceHidden = !balanceHidden;
+  localStorage.setItem("nb_hide_balance", balanceHidden?"1":"0");
   $("balance").dataset.v = balanceHidden ? "0" : (currentUser?.balance||0);
   if(balanceHidden) $("balance").textContent = "•••• ₽";
   else animateBalance(currentUser?.balance||0);
   vibrate(8);
 };
 
-/* ---------- AUTH ---------- */
+/* ===== AUTH ===== */
 let authMode="login";
 $("tabLogin").onclick=()=>{authMode="login";$("tabLogin").classList.add("active");$("tabRegister").classList.remove("active");$("authBtn").textContent="Войти";};
 $("tabRegister").onclick=()=>{authMode="register";$("tabRegister").classList.add("active");$("tabLogin").classList.remove("active");$("authBtn").textContent="Зарегистрироваться";};
@@ -1047,7 +1129,6 @@ $("authBtn").onclick = async () => {
   if(login.length<3) return $("authError").textContent="Логин ≥ 3 символа";
   if(password.length<4) return $("authError").textContent="Пароль ≥ 4 символа";
   if(/[.#$\[\]\/]/.test(login)) return $("authError").textContent="Логин без . # $ [ ] /";
-
   const pHash = await sha256(password);
   const userRef = ref(db, `users/${login}`);
   try {
@@ -1058,7 +1139,7 @@ $("authBtn").onclick = async () => {
       await set(userRef,u);
       localStorage.setItem(SESSION_KEY,JSON.stringify({login,token:pHash}));
       enterBank(u);
-      toast("Аккаунт создан");
+      toast("Аккаунт создан · v2.1");
     } else {
       if(!snap.exists()) return $("authError").textContent="Пользователь не найден";
       const u = snap.val();
@@ -1084,9 +1165,7 @@ async function restoreSession(){
     return true;
   }catch{ return false; }
 }
-document.addEventListener("visibilitychange", async () => {
-  if(document.visibilityState === "visible" && !currentUser) await restoreSession();
-});
+document.addEventListener("visibilitychange", async () => { if(document.visibilityState === "visible" && !currentUser) await restoreSession(); });
 window.addEventListener("focus", async () => { if(!currentUser) await restoreSession(); });
 
 function enterBank(user){
@@ -1100,49 +1179,550 @@ function enterBank(user){
   $("hdrUser").title = user.login;
   if(unsubBalance) unsubBalance();
   unsubBalance = onValue(ref(db,`users/${user.login}/balance`), s=>{
-    const v = s.val()??0;
-    currentUser.balance = v;
-    animateBalance(v);
+    const v = s.val()??0; currentUser.balance = v; animateBalance(v);
   });
+  if("Notification" in window && Notification.permission === "default"){ try{ Notification.requestPermission(); }catch{} }
   loadShopForUser(user);
+  initNotifications();
+  initChatsWatcher();
   go("home", true);
   screenStack.length = 0;
   screenStack.push("home");
 }
 
 $("logoutBtn").onclick = async () => {
-  stopScanner(); stopCardScanner();
+  stopScanner(); stopCardScanner(); stopChatListener();
   if(unsubBalance) unsubBalance();
   if(unsubInvoice) unsubInvoice();
   if(unsubInvoicesList) unsubInvoicesList();
   if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
   if(unsubSavings) unsubSavings();
-  chatCleanup && chatCleanup();
-  currentUser = null;
-  $("hdrUser").textContent = "";
+  if(unsubNotifications) unsubNotifications();
+  if(unsubBankMessages) unsubBankMessages();
+  if(unsubChatsList) unsubChatsList();
+  if(unsubUnread) unsubUnread();
+  currentUser = null; $("hdrUser").textContent = "";
   localStorage.removeItem(SESSION_KEY);
-  go("auth", true);
-  screenStack.length = 0;
-  screenStack.push("auth");
+  go("auth", true); screenStack.length = 0; screenStack.push("auth");
 };
-const chatCleanup = null; // чат убран
 
-/* ---------- HISTORY ---------- */
-let allHistory = [];
-let historyFilter = "all";
+/* ============================================================
+   ===== NOTIFICATIONS v2.1 (FULL REWRITE) ====================
+   ============================================================ */
+function initNotifications(){
+  if(unsubNotifications) unsubNotifications();
+  if(unsubBankMessages) unsubBankMessages();
+  notifications = [];
+  unsubNotifications = onValue(ref(db,`notifications/${currentUser.login}`), snap => {
+    const data = snap.val() || {};
+    notifications = Object.keys(data).map(k=>({id:k,...data[k]})).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    renderNotifications();
+    updateNotifBadges();
+    const unread = notifications.filter(n=>!n.read).length;
+    if(unread > prevNotifCount && prevNotifCount >= 0){
+      const newest = notifications.find(n=>!n.read);
+      if(newest){
+        toast(newest.title || "Новое уведомление", "info");
+        pushNotify(newest.title||"NeoBank", newest.text||"");
+      }
+    }
+    prevNotifCount = unread;
+  });
+  unsubBankMessages = onValue(ref(db,"bankMessages"), snap => {
+    const data = snap.val() || {};
+    window._bankMessages = Object.keys(data).map(k=>({id:k,...data[k]})).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    renderNotifications();
+    updateNotifBadges();
+  });
+}
 
+function pushNotify(title, body){
+  if(!("Notification" in window)) return;
+  if(Notification.permission !== "granted") return;
+  try{ new Notification(title, {body, tag:"neobank"}); }catch{}
+}
+
+async function addNotification({title, text, kind="transfer", icon=null, link=null}){
+  if(!currentUser) return;
+  const id = push(ref(db,`notifications/${currentUser.login}`)).key;
+  const n = { title, text, kind, ts: Date.now(), read: false };
+  if(link) n.link = link;
+  if(icon) n.icon = icon;
+  try{ await set(ref(db,`notifications/${currentUser.login}/${id}`), n); }catch{}
+}
+
+/* Собираем ВСЕ уведомления (личные + банковские) в один массив */
+function getAllNotifications(){
+  const seen = JSON.parse(localStorage.getItem("nb_seen_bank")||"[]");
+  const all = [...notifications];
+  if(window._bankMessages && window._bankMessages.length){
+    window._bankMessages.forEach(bm=>{
+      all.push({
+        id:"bank_"+bm.id, title:bm.title||"Сообщение от банка", text:bm.text||"",
+        kind:"bank", ts:bm.ts||0, read: seen.includes(bm.id), isBank:true, bankId:bm.id
+      });
+    });
+  }
+  all.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return all;
+}
+
+function getFilteredNotifications(){
+  let list = getAllNotifications();
+  if(notifFilter === "unread") list = list.filter(n=>!n.read);
+  else if(notifFilter !== "all") list = list.filter(n=>n.kind === notifFilter);
+  if(notifSearchQ){
+    const q = notifSearchQ.toLowerCase();
+    list = list.filter(n =>
+      (n.title||"").toLowerCase().includes(q) ||
+      (n.text||"").toLowerCase().includes(q)
+    );
+  }
+  return list;
+}
+
+function renderNotifications(){
+  const box = $("notificationsList");
+  if(!box) return;
+  const all = getAllNotifications();
+  const list = getFilteredNotifications();
+
+  // Обновляем счётчики на кнопках фильтров
+  document.querySelectorAll("#notifFilters button").forEach(b=>{
+    const f = b.dataset.nfilter;
+    let cnt = 0;
+    if(f === "all") cnt = all.length;
+    else if(f === "unread") cnt = all.filter(n=>!n.read).length;
+    else cnt = all.filter(n=>n.kind === f).length;
+
+    // Чистый лейбл для каждой кнопки
+    const labels = {
+      all: "Все",
+      unread: "Непрочитанные",
+      payment: "Платежи",
+      transfer: "Переводы",
+      refund: "Возвраты",
+      bank: "Банк",
+      promo: "Промо"
+    };
+    const label = labels[f] || f;
+
+    b.innerHTML = `${label}${cnt ? `<span class="cnt">${cnt}</span>` : ''}`;
+  });
+
+  if(!list.length){
+    box.innerHTML = `<div class="empty">${notifSearchQ ? 'Ничего не найдено' : notifFilter==="unread" ? 'Все прочитано 🎉' : 'Пока нет уведомлений'}</div>`;
+    return;
+  }
+
+  // Группировка по дням
+  const groups = {};
+  list.forEach(n=>{
+    const day = n.ts ? fmtDay(n.ts) : "—";
+    if(!groups[day]) groups[day] = [];
+    groups[day].push(n);
+  });
+
+  let html = "";
+  for(const day in groups){
+    html += `<div class="notif-day-sep">${escapeHtml(day)}</div>`;
+    groups[day].forEach(n=>{
+      const iconMap = {
+        payment: ICONS.in, transfer: ICONS.out, refund: ICONS.refund,
+        promo: ICONS.promo, bank: ICONS.bank, savings: ICONS.savings, info: ICONS.info
+      };
+      const ic = iconMap[n.kind] || ICONS.info;
+      const fromLabel = n.isBank ? "Банк" : (n.fromLabel || (n.kind==="transfer"?"Перевод":n.kind==="payment"?"Платёж":"Система"));
+      html += `
+        <div class="notif-row ${n.read?'read':'unread'}" data-notif-id="${escapeHtml(n.id)}" data-bank="${n.isBank?n.bankId:''}">
+          <div class="notif-ic ${n.kind||'info'}">${ic}</div>
+          <div class="notif-content">
+            <div class="notif-title">${escapeHtml(n.title||'')}</div>
+            <div class="notif-text">${escapeHtml(n.text||'')}</div>
+            <div class="notif-time">${n.ts?fmtDate(n.ts):''} <span class="from">· ${escapeHtml(fromLabel)}</span></div>
+          </div>
+        </div>
+      `;
+    });
+  }
+  box.innerHTML = html;
+  box.querySelectorAll(".notif-row").forEach(row=>{
+    row.onclick = () => openNotificationDetail(row.dataset.notifId, row.dataset.bank);
+  });
+  updateNotifBadges();
+}
+
+/* ==== ГЛАВНОЕ: детальный просмотр уведомления ==== */
+async function openNotificationDetail(id, bankId){
+  if(!currentUser) return;
+  let n = null;
+  if(bankId){
+    n = (window._bankMessages||[]).find(b=>b.id===bankId);
+    if(n){
+      n = {
+        id:"bank_"+n.id, title:n.title||"Сообщение от банка", text:n.text||"",
+        kind:"bank", ts:n.ts||0, read:false, isBank:true, bankId:n.id
+      };
+    }
+  } else {
+    n = notifications.find(x=>x.id===id);
+  }
+  if(!n){ toast("Уведомление не найдено", "bad"); return; }
+
+  // помечаем прочитанным
+  if(n.isBank){
+    const seen = JSON.parse(localStorage.getItem("nb_seen_bank")||"[]");
+    if(!seen.includes(n.bankId)){ seen.push(n.bankId); localStorage.setItem("nb_seen_bank",JSON.stringify(seen)); }
+  } else if(!n.read){
+    try{ await update(ref(db,`notifications/${currentUser.login}/${n.id}`),{read:true}); }catch{}
+  }
+  renderNotifications(); updateNotifBadges();
+  vibrate(10);
+
+  const iconMap = {
+    payment: ICONS.in, transfer: ICONS.out, refund: ICONS.refund,
+    promo: ICONS.promo, bank: ICONS.bank, savings: ICONS.savings, info: ICONS.info
+  };
+  const ic = iconMap[n.kind] || ICONS.info;
+  const fromLabel = n.isBank ? "Банк NeoBank" : (n.kind==="transfer"?"Перевод":n.kind==="payment"?"Платёж":"Система");
+
+  // определяем сумму, если в тексте есть цифры
+  let amountHtml = "";
+  const amtMatch = (n.text||"").match(/([+\-]?\s?[\d\s]{1,15})\s?₽/);
+  if(amtMatch){
+    const raw = amtMatch[1].replace(/\s/g,"");
+    const isNeg = n.kind === "payment" || (n.kind === "transfer" && /перевели|отправлен/i.test(n.title||""));
+    const cls = isNeg ? "out" : "in";
+    amountHtml = `<div class="notif-detail-amount ${cls}">${escapeHtml(amtMatch[1].trim())} ₽</div>`;
+  }
+
+  // инфо-строки
+  const info = [];
+  info.push({k:"Тип", v: fromLabel});
+  if(n.ts) info.push({k:"Дата и время", v: fmtDate(n.ts)});
+  if(n.isBank) info.push({k:"Источник", v: "Центральный офис NeoBank"});
+  if(n.kind === "transfer") info.push({k:"Категория", v: "Перевод между счетами"});
+  if(n.kind === "payment") info.push({k:"Категория", v: "Оплата услуг/товаров"});
+  if(n.kind === "refund") info.push({k:"Категория", v: "Возврат средств"});
+
+  const infoHtml = `<div class="notif-detail-info">
+    ${info.map(r=>`<div class="row"><span class="k">${escapeHtml(r.k)}</span><span class="v">${escapeHtml(r.v)}</span></div>`).join("")}
+  </div>`;
+
+  // кнопки действий
+  const actions = [];
+  if(n.kind === "transfer" && !n.isBank){
+    actions.push(`<button class="secondary" id="ndGoHistory">Открыть историю операций</button>`);
+  }
+  if(n.kind === "payment" && !n.isBank){
+    actions.push(`<button class="secondary" id="ndGoHistory">Детали платежа</button>`);
+  }
+  if(n.isBank){
+    actions.push(`<button class="secondary" id="ndGoHome">На главную</button>`);
+  }
+
+  const html = `
+    <div class="notif-modal">
+      <div class="notif-detail-hero">
+        <div class="notif-ic ${n.kind||'info'}">${ic}</div>
+        <div class="notif-detail-title">${escapeHtml(n.title||'Уведомление')}</div>
+        <div class="notif-detail-meta">${n.ts?fmtDate(n.ts):''}</div>
+      </div>
+      ${amountHtml}
+      ${n.text ? `<div class="notif-detail-body">${escapeHtml(n.text)}</div>` : ""}
+      <div class="notif-detail-sender">
+        <div class="av">${escapeHtml((fromLabel[0]||'N').toUpperCase())}</div>
+        <div>
+          <div class="nm">${escapeHtml(fromLabel)}</div>
+          <div class="rl">Отправитель</div>
+        </div>
+      </div>
+      ${infoHtml}
+      <div class="notif-detail-actions">
+        ${actions.join("")}
+        <button id="ndClose" class="success">Понятно</button>
+      </div>
+    </div>
+  `;
+  openModal(html, {dismissible:true});
+  const close = () => closeModal();
+  const elC = $("ndClose"); if(elC) elC.onclick = close;
+  const elH = $("ndGoHistory"); if(elH) elH.onclick = () => { close(); go("history"); };
+  const elHm = $("ndGoHome"); if(elHm) elHm.onclick = () => { close(); go("home"); };
+}
+
+function updateNotifBadges(){
+  if(!currentUser) return;
+  const all = getAllNotifications();
+  const unread = all.filter(n=>!n.read).length;
+  const badge = $("notifBadge");
+  if(unread > 0){ badge.textContent = unread > 99 ? "99+" : unread; show(badge); } else hide(badge);
+}
+
+$("markAllReadBtn").onclick = async () => {
+  if(!currentUser) return;
+  const updates = {};
+  notifications.forEach(n=>{ if(!n.read) updates[`notifications/${currentUser.login}/${n.id}/read`] = true; });
+  if(Object.keys(updates).length){ await update(ref(db), updates); }
+  const seen = (window._bankMessages||[]).map(b=>b.id);
+  localStorage.setItem("nb_seen_bank", JSON.stringify(seen));
+  renderNotifications(); updateNotifBadges();
+  toast("Все прочитаны", "info");
+};
+
+/* фильтры и поиск */
+document.querySelectorAll("#notifFilters button").forEach(b=>{
+  b.onclick = () => {
+    document.querySelectorAll("#notifFilters button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    notifFilter = b.dataset.nfilter;
+    renderNotifications();
+    vibrate(6);
+  };
+});
+$("notifSearch").addEventListener("input", e=>{
+  notifSearchQ = e.target.value.trim();
+  renderNotifications();
+});
+
+/* ============================================================
+   ===== CHAT (без изменений, только совместимость) ===========
+   ============================================================ */
+function chatKey(a,b){ return [a,b].sort().join("__"); }
+
+function initChatsWatcher(){
+  if(unsubChatsList) unsubChatsList();
+  unsubChatsList = onValue(ref(db,`chats/${currentUser.login}`), snap => {
+    if(currentScreen==="chats" || currentScreen==="home") loadChatsList();
+    updateChatBadge();
+  });
+  if(unsubUnread) unsubUnread();
+  unsubUnread = onValue(ref(db,`users/${currentUser.login}/unreadTotal`), s=>{
+    const v = s.val() || 0;
+    const b = $("chatBadge");
+    if(b){ if(v>0){ b.textContent = v>99?"99+":v; show(b); } else hide(b); }
+  });
+}
+
+async function updateChatBadge(){
+  if(!currentUser) return;
+  try{
+    const snap = await get(ref(db,`chats/${currentUser.login}`));
+    const data = snap.val() || {};
+    let total = 0;
+    Object.values(data).forEach(c=>{ total += (c.unread && c.unread[currentUser.login]) || 0; });
+    const b = $("chatBadge");
+    if(b){ if(total>0){ b.textContent = total>99?"99+":total; show(b); } else hide(b); }
+  }catch{}
+}
+
+function loadChatsList(){
+  if(!currentUser) return;
+  const box = $("dialogsList");
+  if(!box) return;
+  get(ref(db,`chats/${currentUser.login}`)).then(snap=>{
+    const data = snap.val() || {};
+    const list = Object.values(data).filter(c=>c && c.peer).sort((a,b)=>(b.lastTs||0)-(a.lastTs||0));
+    if(!list.length){ box.innerHTML = "<div class='empty'>Пока нет переписок</div>"; return; }
+    box.innerHTML = list.map(c=>{
+      const peer = c.peer;
+      const unread = (c.unread && c.unread[currentUser.login]) || 0;
+      const preview = c.lastText ? (c.lastFrom===currentUser.login ? "Вы: " : "") + c.lastText : "Нет сообщений";
+      return `
+        <div class="dialog-row" data-peer="${escapeHtml(peer)}">
+          <div class="chat-avatar peer">${escapeHtml(peer[0].toUpperCase())}</div>
+          <div class="dialog-content">
+            <div class="dialog-top">
+              <div class="dialog-name">${escapeHtml(peer)}</div>
+              <div class="dialog-time">${c.lastTs?fmtTime(c.lastTs):''}</div>
+            </div>
+            <div class="dialog-bottom">
+              <div class="dialog-preview">${escapeHtml(preview)}</div>
+              <div class="dialog-unread ${unread>0?'':'zero'}">${unread>99?'99+':unread}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    box.querySelectorAll(".dialog-row").forEach(row=>{
+      row.onclick = () => openChat(row.dataset.peer);
+    });
+  }).catch(e=>{ box.innerHTML = "<div class='empty'>Ошибка загрузки</div>"; });
+}
+
+$("chatSearchBtn").onclick = searchChatUser;
+$("chatSearchInput").addEventListener("keydown", e=>{ if(e.key==="Enter") searchChatUser(); });
+async function searchChatUser(){
+  const id = $("chatSearchInput").value.trim();
+  $("chatSearchMsg").textContent = ""; hide($("chatSearchResult"));
+  if(!id) return $("chatSearchMsg").textContent = "Введите ID пользователя";
+  if(id === currentUser.login) return $("chatSearchMsg").textContent = "Это ваш ID";
+  try{
+    const snap = await get(ref(db,`users/${id}`));
+    if(!snap.exists()) return $("chatSearchMsg").textContent = "Пользователь не найден";
+    const u = snap.val();
+    if(u.blocked) return $("chatSearchMsg").textContent = "Пользователь заблокирован";
+    const found = $("chatFoundUser");
+    found.innerHTML = `
+      <div class="chat-avatar peer">${escapeHtml(id[0].toUpperCase())}</div>
+      <div class="chat-user-info">
+        <div class="chat-user-name">${escapeHtml(id)}</div>
+        <div class="chat-user-sub">Нажмите, чтобы начать переписку</div>
+      </div>
+    `;
+    found.onclick = () => openChat(id);
+    show($("chatSearchResult"));
+  }catch(e){ $("chatSearchMsg").textContent = "Ошибка: "+e.message; }
+}
+
+function stopChatListener(){
+  if(unsubChatMsgs){ unsubChatMsgs(); unsubChatMsgs = null; }
+  chatPeer = null; chatPeerUser = null;
+}
+
+async function openChat(peerId){
+  if(!currentUser || !peerId) return;
+  if(peerId === currentUser.login){ toast("Это ваш ID", "bad"); return; }
+  try{
+    const snap = await get(ref(db,`users/${peerId}`));
+    if(!snap.exists()){ toast("Пользователь не найден", "bad"); return; }
+    chatPeerUser = snap.val();
+  }catch{ toast("Ошибка", "bad"); return; }
+  chatPeer = peerId;
+  $("chatPeerName").textContent = peerId;
+  $("chatPeerAvatar").textContent = peerId[0].toUpperCase();
+  $("chatPeerStatus").textContent = "приватная переписка";
+  $("chatMessages").innerHTML = "<div class='empty'>Загрузка…</div>";
+  const key = chatKey(currentUser.login, peerId);
+  await update(ref(db,`chats/${currentUser.login}/${key}`), {[`unread/${currentUser.login}`]:0}).catch(()=>{});
+  await update(ref(db,`chats/${peerId}/${key}`), {[`unread/${currentUser.login}`]:0}).catch(()=>{});
+  if(currentScreen !== "chat"){ screenStack.push("chat"); }
+  currentScreen = "chat";
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $("screen-chat").classList.add("active");
+  hide($("bottomNav"));
+  hide($("backBtn"));
+  if(unsubChatMsgs) unsubChatMsgs();
+  unsubChatMsgs = onValue(ref(db,`chats/${currentUser.login}/${key}/messages`), snap => {
+    renderChatMessages(snap.val() || {});
+    markChatRead();
+  });
+  setTimeout(()=>{ $("chatInput").focus(); }, 200);
+}
+
+async function markChatRead(){
+  if(!currentUser || !chatPeer) return;
+  const key = chatKey(currentUser.login, chatPeer);
+  const up = {};
+  up[`chats/${currentUser.login}/${key}/unread/${currentUser.login}`] = 0;
+  up[`chats/${chatPeer}/${key}/unread/${currentUser.login}`] = 0;
+  try{ await update(ref(db), up); }catch{}
+  try{
+    const snap = await get(ref(db,`chats/${currentUser.login}/${key}/messages`));
+    const msgs = snap.val() || {};
+    const upd = {};
+    Object.keys(msgs).forEach(mid=>{
+      if(msgs[mid].from === chatPeer && !msgs[mid].read) upd[`chats/${currentUser.login}/${key}/messages/${mid}/read`] = true;
+    });
+    if(Object.keys(upd).length) await update(ref(db), upd);
+    const peerSnap = await get(ref(db,`chats/${chatPeer}/${key}/messages`));
+    const peerMsgs = peerSnap.val() || {};
+    const peerUpd = {};
+    Object.keys(peerMsgs).forEach(mid=>{
+      if(peerMsgs[mid].from === chatPeer && !peerMsgs[mid].read) peerUpd[`chats/${chatPeer}/${key}/messages/${mid}/read`] = true;
+    });
+    if(Object.keys(peerUpd).length) await update(ref(db), peerUpd);
+  }catch{}
+}
+
+function renderChatMessages(data){
+  const box = $("chatMessages");
+  const list = Object.keys(data).map(k=>({id:k,...data[k]})).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  if(!list.length){
+    box.innerHTML = `<div class="empty">Начните переписку<br><span class="muted">Ваш ID: <b>${escapeHtml(currentUser.login)}</b></span></div>`;
+    return;
+  }
+  let html = ""; let lastDay = null;
+  list.forEach(m=>{
+    const day = fmtDay(m.ts);
+    if(day !== lastDay){
+      html += `<div class="chat-day-sep"><span>${escapeHtml(day)}</span></div>`;
+      lastDay = day;
+    }
+    const mine = m.from === currentUser.login;
+    const ticks = mine ? `<span class="ticks ${m.read?'read':''}">${m.read?'✓✓':'✓'}</span>` : "";
+    html += `
+      <div class="msg-row ${mine?'mine':'theirs'}">
+        <div class="msg-bubble">
+          ${escapeHtml(m.text||'')}
+          <div class="msg-meta">${fmtTime(m.ts)} ${ticks}</div>
+        </div>
+      </div>
+    `;
+  });
+  box.innerHTML = html;
+  box.scrollTop = box.scrollHeight;
+}
+
+$("chatSendBtn").onclick = sendChatMessage;
+$("chatInput").addEventListener("keydown", e=>{
+  if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendChatMessage(); }
+});
+$("chatInput").addEventListener("input", e=>{
+  e.target.style.height = "auto";
+  e.target.style.height = Math.min(120, e.target.scrollHeight) + "px";
+});
+async function sendChatMessage(){
+  if(!currentUser || !chatPeer) return;
+  const input = $("chatInput");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = ""; input.style.height = "44px";
+  const key = chatKey(currentUser.login, chatPeer);
+  const mid = push(ref(db,`chats/${currentUser.login}/${key}/messages`)).key;
+  const msg = { from: currentUser.login, to: chatPeer, text, ts: Date.now(), read: false };
+  try{
+    const updates = {};
+    updates[`chats/${currentUser.login}/${key}/messages/${mid}`] = msg;
+    updates[`chats/${chatPeer}/${key}/messages/${mid}`] = msg;
+    updates[`chats/${currentUser.login}/${key}/peer`] = chatPeer;
+    updates[`chats/${currentUser.login}/${key}/lastText`] = text;
+    updates[`chats/${currentUser.login}/${key}/lastTs`] = msg.ts;
+    updates[`chats/${currentUser.login}/${key}/lastFrom`] = currentUser.login;
+    updates[`chats/${chatPeer}/${key}/peer`] = currentUser.login;
+    updates[`chats/${chatPeer}/${key}/lastText`] = text;
+    updates[`chats/${chatPeer}/${key}/lastTs`] = msg.ts;
+    updates[`chats/${chatPeer}/${key}/lastFrom`] = currentUser.login;
+    const peerUnreadSnap = await get(ref(db,`chats/${chatPeer}/${key}/unread/${chatPeer}`));
+    updates[`chats/${chatPeer}/${key}/unread/${chatPeer}`] = (peerUnreadSnap.val()||0) + 1;
+    await update(ref(db), updates);
+    vibrate(10);
+  }catch(e){ toast("Ошибка отправки: "+e.message, "bad"); input.value = text; }
+}
+
+$("chatClearBtn").onclick = async () => {
+  if(!chatPeer) return;
+  if(!await askConfirm("Очистить переписку?", "Сообщения будут удалены у вас. У собеседника останутся.", "Очистить")) return;
+  const key = chatKey(currentUser.login, chatPeer);
+  try{
+    await remove(ref(db,`chats/${currentUser.login}/${key}/messages`));
+    await update(ref(db,`chats/${currentUser.login}/${key}`), {lastText:"", lastTs:0});
+    toast("Переписка очищена", "info");
+  }catch(e){ toast("Ошибка", "bad"); }
+};
+
+/* ===== HISTORY ===== */
+let allHistory = []; let historyFilter = "all";
 $("histAll").onclick = () => setHistFilter("all");
 $("histIn").onclick = () => setHistFilter("in");
 $("histOut").onclick = () => setHistFilter("out");
 $("refreshHistory").onclick = () => { vibrate(8); loadHistory(); };
-
 function setHistFilter(f){
   historyFilter = f;
   ["histAll","histIn","histOut"].forEach(id => $(id).classList.remove("active"));
   $("hist"+f.charAt(0).toUpperCase()+f.slice(1)).classList.add("active");
   renderHistory();
 }
-
 async function loadHistory(){
   const box = $("historyList");
   if(!currentUser){ box.innerHTML = "<div class='empty'>Войдите</div>"; return; }
@@ -1159,8 +1739,7 @@ async function loadHistory(){
         allHistory.push({
           dir: type === "refund" ? "refund" : "out",
           title: type === "refund" ? "Возврат: " + (t.receipt?.shopName||t.to) : (t.receipt ? "Оплата: " + t.receipt.shopName : "→ " + t.to),
-          amount: -Math.abs(t.amount),
-          ts: t.ts, comment: t.comment||"",
+          amount: -Math.abs(t.amount), ts: t.ts, comment: t.comment||"",
           from: t.from, to: t.to, receipt: t.receipt || null, type, id: k
         });
       }
@@ -1168,37 +1747,24 @@ async function loadHistory(){
         allHistory.push({
           dir: type === "refund" ? "out" : "in",
           title: type === "refund" ? "Возврат средств" : (t.receipt ? "Оплата от " + t.from : "← " + t.from),
-          amount: Math.abs(t.amount),
-          ts: t.ts, comment: t.comment||"",
+          amount: Math.abs(t.amount), ts: t.ts, comment: t.comment||"",
           from: t.from, to: t.to, receipt: t.receipt || null, type, id: k
         });
       }
     }
     allHistory.sort((a,b)=>b.ts-a.ts);
     renderHistory();
-  }catch(e){
-    box.innerHTML = "<div class='empty'>Ошибка: "+escapeHtml(e.message)+"</div>";
-  }
+  }catch(e){ box.innerHTML = "<div class='empty'>Ошибка: "+escapeHtml(e.message)+"</div>"; }
 }
-
 function groupByDay(items){
   const groups = {};
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const yesterday = today - 86400000;
   items.forEach(x=>{
-    const d = new Date(x.ts);
-    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    let key;
-    if(day === today) key = "Сегодня";
-    else if(day === yesterday) key = "Вчера";
-    else key = d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+    const key = fmtDay(x.ts);
     if(!groups[key]) groups[key] = [];
     groups[key].push(x);
   });
   return groups;
 }
-
 function renderHistory(){
   const box = $("historyList");
   let list = allHistory;
@@ -1209,74 +1775,42 @@ function renderHistory(){
   let html = "";
   for(const day in groups){
     html += `<div class="hist-group"><div class="hist-group-title">${escapeHtml(day)}</div>`;
-    groups[day].forEach((x, idx)=>{
+    groups[day].forEach(x=>{
       const ic = x.dir === "in" ? ICONS.in : x.dir === "refund" ? ICONS.refund : ICONS.out;
-      const cls = x.dir;
       const sign = x.amount > 0 ? "+" : "";
-      html += `
-        <div class="op-row ${cls}" data-idx="${allHistory.indexOf(x)}">
-          <div class="op-ic">${ic}</div>
-          <div class="left">
-            <div class="title">${escapeHtml(x.title)}</div>
-            <div class="sub">${fmtTime(x.ts)}${x.comment ? " · " + escapeHtml(x.comment) : ""}</div>
-          </div>
-          <div class="amount ${cls}">${sign}${x.amount.toLocaleString("ru-RU")} ₽</div>
-        </div>`;
+      html += `<div class="op-row ${x.dir}" data-idx="${allHistory.indexOf(x)}">
+        <div class="op-ic">${ic}</div>
+        <div class="left"><div class="title">${escapeHtml(x.title)}</div>
+        <div class="sub">${fmtTime(x.ts)}${x.comment ? " · " + escapeHtml(x.comment) : ""}</div></div>
+        <div class="amount ${x.dir}">${sign}${x.amount.toLocaleString("ru-RU")} ₽</div></div>`;
     });
     html += `</div>`;
   }
   box.innerHTML = html;
-  box.querySelectorAll(".op-row").forEach(row=>{
-    row.onclick = () => openOpDetail(allHistory[parseInt(row.dataset.idx)]);
-  });
+  box.querySelectorAll(".op-row").forEach(row=>{ row.onclick = () => openOpDetail(allHistory[parseInt(row.dataset.idx)]); });
 }
-
 function openOpDetail(op){
   vibrate(8);
-  const isOut = op.amount < 0;
   const sign = op.amount > 0 ? "+" : "";
   let receiptHtml = "";
   if(op.receipt && op.receipt.items && op.receipt.items.length){
-    receiptHtml = `
-      <div class="receipt">
-        <div class="receipt-head">
-          <div class="shop">${escapeHtml(op.receipt.shopName || "Магазин")}</div>
-          <div class="date">${fmtDate(op.ts)}</div>
-        </div>
-        ${op.receipt.items.map(it=>`
-          <div class="receipt-item">
-            <div class="n">${escapeHtml(it.name)}</div>
-            <div class="q">×${it.qty}</div>
-            <div class="p">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div>
-          </div>
-        `).join("")}
-        <div class="receipt-total">
-          <span>Итого</span>
-          <span class="p">${(op.receipt.total||0).toLocaleString("ru-RU")} ₽</span>
-        </div>
-      </div>`;
+    receiptHtml = `<div class="receipt" style="background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(op.receipt.shopName||"Магазин")}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(op.ts)}</div></div>
+      ${op.receipt.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}
+      <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${(op.receipt.total||0).toLocaleString("ru-RU")} ₽</span></div></div>`;
   }
-  const html = `
-    <h3>${op.amount>0?"Зачисление":"Списание"}</h3>
+  openModal(`<h3>${op.amount>0?"Зачисление":"Списание"}</h3>
     <div class="modal-sub">${fmtDate(op.ts)}</div>
-    <div style="text-align:center;font-size:32px;font-weight:800;letter-spacing:-1px;color:${op.amount>0?'var(--accent)':'var(--bad)'};margin-bottom:4px">
-      ${sign}${op.amount.toLocaleString("ru-RU")} ₽
-    </div>
+    <div style="text-align:center;font-size:32px;font-weight:800;color:${op.amount>0?'var(--accent)':'var(--bad)'};margin-bottom:4px">${sign}${op.amount.toLocaleString("ru-RU")} ₽</div>
     <div style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px">${escapeHtml(op.title)}</div>
     ${op.comment ? `<div class="label">Комментарий</div><div style="margin-bottom:10px;font-size:13px">${escapeHtml(op.comment)}</div>` : ""}
-    <div class="label">От</div>
-    <div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.from)}</div>
-    <div class="label">Кому</div>
-    <div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.to)}</div>
+    <div class="label">От</div><div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.from)}</div>
+    <div class="label">Кому</div><div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.to)}</div>
     ${receiptHtml}
-    <div class="modal-actions">
-      <button class="secondary" id="modalOk">Закрыть</button>
-    </div>`;
-  openModal(html).then(()=>{});
+    <div class="modal-actions"><button class="secondary" id="modalOk">Закрыть</button></div>`);
   $("modalOk").onclick = () => closeModal();
 }
 
-/* ---------- TRANSFER ---------- */
+/* ===== TRANSFER ===== */
 $("transferBtn").onclick = async () => {
   $("transferMsg").textContent=""; $("transferMsg").className="error";
   const cardTo = $("transferCard").value.replace(/\s/g,"");
@@ -1293,29 +1827,29 @@ $("transferBtn").onclick = async () => {
     if(rec.login===currentUser.login) return $("transferMsg").textContent="Нельзя себе";
     if(rec.blocked) return $("transferMsg").textContent="Карта заблокирована";
     const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
-      const v = c??0;
-      if(v<amount) return;
-      return v-amount;
+      const v = c??0; if(v<amount) return; return v-amount;
     });
     if(!tx.committed) return $("transferMsg").textContent="Недостаточно средств";
     await runTransaction(ref(db,`users/${rec.login}/balance`), c=>(c??0)+amount);
     await set(ref(db,`transfers/${Date.now()}_${currentUser.login}`),{
       from:currentUser.login,to:rec.login,amount,comment,ts:Date.now(),type:"transfer"
     });
+    addNotification({title:"Перевод отправлен", text:`Вы перевели ${amount.toLocaleString("ru-RU")} ₽ → ${rec.login}`, kind:"transfer"});
+    const nid = push(ref(db,`notifications/${rec.login}`)).key;
+    await set(ref(db,`notifications/${rec.login}/${nid}`),{
+      title:"Перевод получен", text:`${currentUser.login} перевёл вам ${amount.toLocaleString("ru-RU")} ₽`,
+      kind:"transfer", ts:Date.now(), read:false
+    }).catch(()=>{});
     $("transferMsg").className="okmsg";
     $("transferMsg").textContent=`Переведено ${amount} ₽ → ${rec.login}`;
     $("transferAmount").value="";$("transferComment").value="";
-    confetti();
-    toast("Перевод выполнен");
+    confetti(); toast("Перевод выполнен");
   }catch(e){ $("transferMsg").textContent="Ошибка: "+e.message; }
 };
-
-// форматирование карты
 $("transferCard").addEventListener("input", e => {
   let v = e.target.value.replace(/\D/g,"").slice(0,16);
   e.target.value = v.replace(/(\d{4})(?=\d)/g,"$1 ");
 });
-
 $("scanCardBtn").onclick = () => startCardScanner();
 $("stopCardScanBtn").onclick = () => stopCardScanner();
 async function startCardScanner(){
@@ -1327,10 +1861,8 @@ async function startCardScanner(){
       text=>{
         stopCardScanner();
         const code = text.trim().replace(/\s/g,"");
-        if(/^\d{16}$/.test(code)){
-          $("transferCard").value = fmtCard(code);
-          toast("Карта распознана");
-        } else toast("Это не карта", "bad");
+        if(/^\d{16}$/.test(code)){ $("transferCard").value = fmtCard(code); toast("Карта распознана"); }
+        else toast("Это не карта", "bad");
       }, ()=>{});
   }catch(e){ hide($("cardScannerWrap")); toast("Камера недоступна", "bad"); }
 }
@@ -1339,7 +1871,7 @@ async function stopCardScanner(){
   hide($("cardScannerWrap"));
 }
 
-/* ---------- PROMO ---------- */
+/* ===== PROMO ===== */
 $("promoBtn").onclick = async () => {
   $("promoMsg").textContent=""; $("promoMsg").className="error";
   const code = $("promoInput").value.trim().toUpperCase();
@@ -1351,65 +1883,55 @@ $("promoBtn").onclick = async () => {
     if(p.usedBy&&p.usedBy[currentUser.login]) return $("promoMsg").textContent="Уже активирован";
     await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>(c??0)+p.amount);
     await update(ref(db,`promocodes/${code}/usedBy`),{[currentUser.login]:true});
+    addNotification({title:"Промокод активирован", text:`+${p.amount.toLocaleString("ru-RU")} ₽ за код ${code}`, kind:"promo"});
     $("promoMsg").className="okmsg";
     $("promoMsg").textContent=`+${p.amount} ₽`;
     $("promoInput").value="";
-    confetti();
-    toast("Активирован");
+    confetti(); toast("Активирован");
   }catch(e){ $("promoMsg").textContent="Ошибка: "+e.message; }
 };
 
-/* ---------- SHOP / TERMINAL ---------- */
+/* ===== SHOP / TERMINAL ===== */
 let termItems = [{name:"",qty:1,price:0}];
-
 async function loadShopForUser(user){
-  if(unsubInvoice) { unsubInvoice(); unsubInvoice=null; }
-  if(unsubInvoicesList) { unsubInvoicesList(); unsubInvoicesList=null; }
-  if(invoiceTimerInterval) { clearInterval(invoiceTimerInterval); invoiceTimerInterval=null; }
+  if(unsubInvoice){ unsubInvoice(); unsubInvoice=null; }
+  if(unsubInvoicesList){ unsubInvoicesList(); unsubInvoicesList=null; }
+  if(invoiceTimerInterval){ clearInterval(invoiceTimerInterval); invoiceTimerInterval=null; }
   const s = await get(ref(db,`shops/${user.login}`));
   if(s.exists()){
     currentShop = s.val();
     hide($("shopNotOpened")); show($("shopOpened"));
     $("shopNameDisplay").textContent = currentShop.name;
-    hide($("terminalInvoice"));
-    activeInvoice = null;
-    renderTermItems();
-    loadPaidInvoices();
+    hide($("terminalInvoice")); activeInvoice = null;
+    renderTermItems(); loadPaidInvoices();
   } else {
-    currentShop=null;
-    show($("shopNotOpened")); hide($("shopOpened"));
+    currentShop=null; show($("shopNotOpened")); hide($("shopOpened"));
   }
 }
-
 $("shopOpenBtn").onclick = async () => {
   $("shopOpenMsg").textContent="";
   const name = $("shopNameInput").value.trim();
   if(!name) return $("shopOpenMsg").textContent="Введи название";
   await set(ref(db,`shops/${currentUser.login}`),{name,owner:currentUser.login,createdAt:Date.now()});
   await loadShopForUser(currentUser);
-  toast("Терминал открыт");
-  confetti();
+  toast("Терминал открыт"); confetti();
 };
-
 $("shopCloseBtn").onclick = async () => {
   if(!await askConfirm("Закрыть терминал?", "Магазин будет удалён. Счета останутся в истории.", "Закрыть")) return;
   await remove(ref(db,`shops/${currentUser.login}`));
-  currentShop = null;
-  show($("shopNotOpened")); hide($("shopOpened"));
+  currentShop = null; show($("shopNotOpened")); hide($("shopOpened"));
   toast("Терминал закрыт", "info");
 };
-
 function renderTermItems(){
   const box = $("termItems");
   if(!termItems.length) termItems = [{name:"",qty:1,price:0}];
   box.innerHTML = termItems.map((it,i)=>`
-    <div class="term-item" data-i="${i}">
-      <input class="iname" placeholder="Название" value="${escapeHtml(it.name)}">
-      <input class="iqty" type="number" inputmode="numeric" placeholder="Кол" value="${it.qty||1}" min="1">
-      <input class="iprice" type="number" inputmode="numeric" placeholder="Цена" value="${it.price||""}">
-      <button class="del" data-del="${i}" aria-label="Удалить">×</button>
-    </div>
-  `).join("");
+    <div class="term-item" data-i="${i}" style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+      <input class="iname" placeholder="Название" value="${escapeHtml(it.name)}" style="flex:2;min-width:0;margin:0;padding:10px 12px;font-size:14px">
+      <input class="iqty" type="number" inputmode="numeric" placeholder="Кол" value="${it.qty||1}" min="1" style="flex:0 0 56px;text-align:center;margin:0;padding:10px 12px;font-size:14px">
+      <input class="iprice" type="number" inputmode="numeric" placeholder="Цена" value="${it.price||""}" style="flex:1;min-width:0;margin:0;padding:10px 12px;font-size:14px">
+      <button class="del" data-del="${i}" aria-label="Удалить" style="width:34px;height:34px;padding:0;border-radius:var(--radius-xs);flex-shrink:0;background:#fee2e2;color:var(--bad);box-shadow:none;font-size:16px">×</button>
+    </div>`).join("");
   box.querySelectorAll(".term-item").forEach(row=>{
     const i = parseInt(row.dataset.i);
     row.querySelector(".iname").oninput = e => { termItems[i].name = e.target.value; };
@@ -1428,83 +1950,56 @@ function updateTermTotal(){
   $("termTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
 }
 $("termAddItem").onclick = () => {
-  termItems.push({name:"",qty:1,price:0});
-  renderTermItems();
+  termItems.push({name:"",qty:1,price:0}); renderTermItems();
   const rows = $("termItems").querySelectorAll(".term-item");
   const last = rows[rows.length-1];
   last && last.querySelector(".iname").focus();
 };
-
 function genPayCode(){
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let s="";
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s="";
   for(let i=0;i<8;i++){if(i===4)s+="-";s+=chars[Math.floor(Math.random()*chars.length)];}
   return s;
 }
-
 $("terminalCreateBtn").onclick = async () => {
   if(!currentShop) return;
-  const items = termItems
-    .map(it=>({name:(it.name||"").trim(), qty:Math.max(1,it.qty||1), price:Math.max(0,it.price||0)}))
-    .filter(it=>it.name && it.price>0);
+  const items = termItems.map(it=>({name:(it.name||"").trim(), qty:Math.max(1,it.qty||1), price:Math.max(0,it.price||0)})).filter(it=>it.name && it.price>0);
   if(!items.length) return toast("Добавь хотя бы одну позицию с ценой", "bad");
   const amount = items.reduce((s,it)=> s + it.qty*it.price, 0);
   const comment = $("termComment").value.trim();
   const code = genPayCode();
-  const inv = {
-    code, amount, shop: currentUser.login, shopName: currentShop.name,
-    items, comment,
-    createdAt: Date.now(), expiresAt: Date.now()+10*60*1000, status: "pending"
-  };
+  const inv = { code, amount, shop: currentUser.login, shopName: currentShop.name, items, comment, createdAt: Date.now(), expiresAt: Date.now()+10*60*1000, status: "pending" };
   await set(ref(db,`invoices/${code}`), inv);
-  activeInvoice = inv;
-  renderInvoice(inv);
-  listenInvoice(code);
+  activeInvoice = inv; renderInvoice(inv); listenInvoice(code);
   toast("Счёт выставлен");
 };
-
 function renderInvoice(inv){
   show($("terminalInvoice"));
   $("payAnim").classList.add("hidden");
   $("invoiceStatus").textContent="Ожидание оплаты…";
   $("invoiceAmount").textContent=inv.amount.toLocaleString("ru-RU");
   $("invoiceCode").textContent=inv.code;
-
-  const container = $("qrContainer");
-  container.innerHTML = "";
-  const img = new Image();
-  img.className = "qr-img";
-  img.alt = "QR";
-  img.crossOrigin = "anonymous";
+  const container = $("qrContainer"); container.innerHTML = "";
+  const img = new Image(); img.className = "qr-img"; img.alt = "QR"; img.crossOrigin = "anonymous";
+  img.style.cssText = "background:#fff;padding:12px;border-radius:var(--radius-sm);margin:12px auto;display:block;width:200px;height:200px;object-fit:contain;box-shadow:var(--shadow)";
   img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(inv.code)}`;
   img.onerror = () => { container.innerHTML = `<div class="error center">QR недоступен. Код: <b>${inv.code}</b></div>`; };
   container.appendChild(img);
-
   if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
-  const TOTAL = 10*60*1000;
-  const ring = $("ringFg");
-  const CIRC = 2 * Math.PI * 34;
+  const TOTAL = 10*60*1000; const ring = $("ringFg"); const CIRC = 2 * Math.PI * 34;
   const tick=()=>{
     const left = Math.max(0,inv.expiresAt-Date.now());
     const m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
     $("invoiceTimer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-    const p = left / TOTAL;
-    ring.style.strokeDashoffset = CIRC * (1 - p);
-    if(left<=0){
-      clearInterval(invoiceTimerInterval);
-      $("invoiceStatus").textContent="Истёк";
-      update(ref(db,`invoices/${inv.code}`),{status:"expired"});
-    }
+    ring.style.strokeDashoffset = CIRC * (1 - left/TOTAL);
+    if(left<=0){ clearInterval(invoiceTimerInterval); $("invoiceStatus").textContent="Истёк"; update(ref(db,`invoices/${inv.code}`),{status:"expired"}); }
   };
   tick(); invoiceTimerInterval=setInterval(tick,1000);
 }
-
 $("invoiceCode").onclick = async () => {
   if(!activeInvoice) return;
   try{ await navigator.clipboard.writeText(activeInvoice.code); toast("Код скопирован"); }
   catch{ toast(activeInvoice.code, "info"); }
 };
-
 function listenInvoice(code){
   if(unsubInvoice) unsubInvoice();
   unsubInvoice = onValue(ref(db,`invoices/${code}`), snap=>{
@@ -1513,96 +2008,58 @@ function listenInvoice(code){
     if(inv.status==="paid"){
       if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
       $("invoiceStatus").textContent="Оплачено";
-      const anim=$("payAnim");
-      anim.classList.remove("hidden");
-      anim.innerHTML=`<div class="checkmark">✓</div><div class="muted center">${inv.amount.toLocaleString("ru-RU")} ₽</div>`;
-      confetti();
-      toast("Платёж получен");
-      activeInvoice = null;
-      hide($("terminalInvoice"));
-      termItems = [{name:"",qty:1,price:0}];
-      $("termComment").value = "";
-      renderTermItems();
+      const anim=$("payAnim"); anim.classList.remove("hidden");
+      anim.innerHTML=`<div style="font-size:60px;text-align:center;color:var(--accent);animation:pop .3s">✓</div><div class="muted center">${inv.amount.toLocaleString("ru-RU")} ₽</div>`;
+      confetti(); toast("Платёж получен");
+      addNotification({title:"Оплата получена", text:`${inv.paidBy||""} оплатил ${inv.amount.toLocaleString("ru-RU")} ₽ · ${inv.shopName}`, kind:"payment"});
+      activeInvoice = null; hide($("terminalInvoice"));
+      termItems = [{name:"",qty:1,price:0}]; $("termComment").value = ""; renderTermItems();
     } else if(inv.status === "cancelled" || inv.status === "expired"){
       if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
       $("invoiceStatus").textContent = inv.status === "expired" ? "Истёк" : "Отменён";
     }
   });
 }
-
 $("terminalCancelBtn").onclick = async () => {
-  if(!activeInvoice) { hide($("terminalInvoice")); return; }
+  if(!activeInvoice){ hide($("terminalInvoice")); return; }
   await update(ref(db,`invoices/${activeInvoice.code}`),{status:"cancelled"});
   if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
   if(unsubInvoice) unsubInvoice();
-  hide($("terminalInvoice"));
-  activeInvoice=null;
+  hide($("terminalInvoice")); activeInvoice=null;
   toast("Счёт отменён", "info");
 };
-
 function loadPaidInvoices(){
   if(unsubInvoicesList) unsubInvoicesList();
   unsubInvoicesList = onValue(ref(db,"invoices"), snap => {
-    const box = $("paidInvoicesList");
-    if(!box) return;
+    const box = $("paidInvoicesList"); if(!box) return;
     const data = snap.val() || {};
-    const mine = Object.values(data)
-      .filter(i => i.shop === currentUser.login && (i.status === "paid" || i.status === "refunded"))
-      .sort((a,b)=> (b.paidAt||0)-(a.paidAt||0))
-      .slice(0,20);
+    const mine = Object.values(data).filter(i => i.shop === currentUser.login && (i.status === "paid" || i.status === "refunded")).sort((a,b)=> (b.paidAt||0)-(a.paidAt||0)).slice(0,20);
     if(!mine.length){ box.innerHTML = "<div class='empty'>Пока нет оплат</div>"; return; }
     box.innerHTML = mine.map(inv=>`
       <div class="op-row ${inv.status==='refunded'?'refund':'in'}" data-code="${escapeHtml(inv.code)}">
         <div class="op-ic">${inv.status==='refunded'?ICONS.refund:ICONS.in}</div>
-        <div class="left">
-          <div class="title">${inv.amount.toLocaleString("ru-RU")} ₽ · ${escapeHtml(inv.paidBy||"")}</div>
-          <div class="sub">${fmtDate(inv.paidAt||inv.createdAt)}${inv.status==='refunded'?' · возврат':''}</div>
-        </div>
-        ${inv.status==='paid'?`<button class="small danger" data-refund="${escapeHtml(inv.code)}">Вернуть</button>`:''}
-      </div>
-    `).join("");
-    box.querySelectorAll("[data-refund]").forEach(btn=>{
-      btn.onclick = (e) => { e.stopPropagation(); doRefund(btn.dataset.refund); };
-    });
-    box.querySelectorAll(".op-row").forEach(row=>{
-      row.onclick = () => openOpDetailInvoice(data[row.dataset.code]);
-    });
+        <div class="left"><div class="title">${inv.amount.toLocaleString("ru-RU")} ₽ · ${escapeHtml(inv.paidBy||"")}</div>
+        <div class="sub">${fmtDate(inv.paidAt||inv.createdAt)}${inv.status==='refunded'?' · возврат':''}</div></div>
+        ${inv.status==='paid'?`<button class="small danger" data-refund="${escapeHtml(inv.code)}" style="width:auto;padding:8px 14px;font-size:13px;margin:0;border-radius:var(--radius-xs);box-shadow:none">Вернуть</button>`:''}
+      </div>`).join("");
+    box.querySelectorAll("[data-refund]").forEach(btn=>{ btn.onclick = (e) => { e.stopPropagation(); doRefund(btn.dataset.refund); }; });
+    box.querySelectorAll(".op-row").forEach(row=>{ row.onclick = () => openOpDetailInvoice(data[row.dataset.code]); });
   });
 }
-
 function openOpDetailInvoice(inv){
   if(!inv) return;
   const receiptHtml = inv.items && inv.items.length ? `
-    <div class="receipt">
-      <div class="receipt-head">
-        <div class="shop">${escapeHtml(inv.shopName||"")}</div>
-        <div class="date">${fmtDate(inv.paidAt||inv.createdAt)}</div>
-      </div>
-      ${inv.items.map(it=>`
-        <div class="receipt-item">
-          <div class="n">${escapeHtml(it.name)}</div>
-          <div class="q">×${it.qty}</div>
-          <div class="p">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div>
-        </div>
-      `).join("")}
-      <div class="receipt-total">
-        <span>Итого</span>
-        <span class="p">${(inv.amount||0).toLocaleString("ru-RU")} ₽</span>
-      </div>
-    </div>` : "";
-  const html = `
-    <h3>Счёт ${escapeHtml(inv.code)}</h3>
+    <div class="receipt" style="background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(inv.shopName||"")}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(inv.paidAt||inv.createdAt)}</div></div>
+      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}
+      <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${(inv.amount||0).toLocaleString("ru-RU")} ₽</span></div></div>` : "";
+  openModal(`<h3>Счёт ${escapeHtml(inv.code)}</h3>
     <div class="modal-sub">${inv.status === "paid" ? "Оплачен" : inv.status === "refunded" ? "Возвращён" : inv.status}</div>
     <div style="text-align:center;font-size:28px;font-weight:800;color:var(--accent);margin-bottom:6px">${inv.amount.toLocaleString("ru-RU")} ₽</div>
     <div style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px">Покупатель: <b>${escapeHtml(inv.paidBy||"—")}</b></div>
     ${receiptHtml}
-    <div class="modal-actions">
-      <button class="secondary" id="modalOk">Закрыть</button>
-    </div>`;
-  openModal(html);
+    <div class="modal-actions"><button class="secondary" id="modalOk">Закрыть</button></div>`);
   $("modalOk").onclick = () => closeModal();
 }
-
 async function doRefund(code){
   if(!await askConfirm("Вернуть деньги?", "Сумма вернётся покупателю, счёт станет «возвращён».", "Вернуть")) return;
   try{
@@ -1612,32 +2069,30 @@ async function doRefund(code){
     if(inv.status !== "paid") return toast("Счёт уже не оплачен", "bad");
     const buyer = inv.paidBy;
     if(!buyer) return toast("Нет покупателя", "bad");
-    // списать у магазина
     const tx1 = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
-      const v = c??0;
-      if(v < inv.amount) return;
-      return v - inv.amount;
+      const v = c??0; if(v < inv.amount) return; return v - inv.amount;
     });
     if(!tx1.committed) return toast("Недостаточно средств у магазина", "bad");
     await runTransaction(ref(db,`users/${buyer}/balance`), c=>(c??0)+inv.amount);
     await update(ref(db,`invoices/${code}`),{status:"refunded",refundedAt:Date.now()});
     await set(ref(db,`transfers/${Date.now()}_refund_${currentUser.login}`),{
       from: currentUser.login, to: buyer, amount: inv.amount,
-      comment: "Возврат: " + (inv.shopName||""),
-      ts: Date.now(), type: "refund",
+      comment: "Возврат: " + (inv.shopName||""), ts: Date.now(), type: "refund",
       receipt: inv.items ? {shopName: inv.shopName, items: inv.items, total: inv.amount} : null
     });
-    confetti();
-    toast("Возврат выполнен");
+    const nid = push(ref(db,`notifications/${buyer}`)).key;
+    await set(ref(db,`notifications/${buyer}/${nid}`),{
+      title:"Возврат средств", text:`Магазин ${inv.shopName||""} вернул ${inv.amount.toLocaleString("ru-RU")} ₽`,
+      kind:"refund", ts:Date.now(), read:false
+    }).catch(()=>{});
+    confetti(); toast("Возврат выполнен");
   }catch(e){ toast("Ошибка: "+e.message, "bad"); }
 }
 
-/* ---------- PAY ---------- */
+/* ===== PAY ===== */
 $("payCodeInput").oninput = async () => {
   const code = $("payCodeInput").value.trim().toUpperCase();
-  $("payLookupMsg").textContent="";
-  hide($("payLookupResult"));
-  pendingInvoice=null;
+  $("payLookupMsg").textContent=""; hide($("payLookupResult")); pendingInvoice=null;
   if(code.length<4) return;
   await lookupInvoice(code);
 };
@@ -1652,27 +2107,11 @@ async function lookupInvoice(code){
   $("payShopName").textContent=inv.shopName;
   $("payAmount").textContent=inv.amount.toLocaleString("ru-RU")+" ₽";
   $("payCreatedAt").textContent=fmtDate(inv.createdAt);
-  // превью чека
   const prev = $("payReceiptPreview");
   if(inv.items && inv.items.length){
-    prev.innerHTML = `
-      <div class="receipt" style="margin-top:0">
-        <div class="receipt-head">
-          <div class="shop">${escapeHtml(inv.shopName)}</div>
-          <div class="date">${fmtDate(inv.createdAt)}</div>
-        </div>
-        ${inv.items.map(it=>`
-          <div class="receipt-item">
-            <div class="n">${escapeHtml(it.name)}</div>
-            <div class="q">×${it.qty}</div>
-            <div class="p">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div>
-          </div>
-        `).join("")}
-        <div class="receipt-total">
-          <span>Итого</span>
-          <span class="p">${inv.amount.toLocaleString("ru-RU")} ₽</span>
-        </div>
-      </div>`;
+    prev.innerHTML = `<div class="receipt" style="margin-top:0;background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(inv.shopName)}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(inv.createdAt)}</div></div>
+      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}
+      <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${inv.amount.toLocaleString("ru-RU")} ₽</span></div></div>`;
   } else prev.innerHTML = "";
   show($("payLookupResult"));
 }
@@ -1682,29 +2121,29 @@ $("payConfirmBtn").onclick = async () => {
   $("payLookupMsg").textContent=""; $("payLookupMsg").className="error";
   try{
     const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
-      const v=c??0;
-      if(v<inv.amount) return;
-      return v-inv.amount;
+      const v=c??0; if(v<inv.amount) return; return v-inv.amount;
     });
     if(!tx.committed) return $("payLookupMsg").textContent="Мало средств";
     await runTransaction(ref(db,`users/${inv.shop}/balance`), c=>(c??0)+inv.amount);
     await update(ref(db,`invoices/${inv.code}`),{status:"paid",paidAt:Date.now(),paidBy:currentUser.login});
     await set(ref(db,`transfers/${Date.now()}_shop_${currentUser.login}`),{
-      from:currentUser.login, to:inv.shop, amount:inv.amount,
-      comment:"Оплата: "+inv.shopName, ts:Date.now(), type:"payment",
+      from:currentUser.login, to:inv.shop, amount:inv.amount, comment:"Оплата: "+inv.shopName,
+      ts:Date.now(), type:"payment",
       receipt: inv.items ? {shopName: inv.shopName, items: inv.items, total: inv.amount} : null
     });
+    const nid1 = push(ref(db,`notifications/${currentUser.login}`)).key;
+    await set(ref(db,`notifications/${currentUser.login}/${nid1}`),{
+      title:"Покупка оплачена", text:`${inv.amount.toLocaleString("ru-RU")} ₽ · ${inv.shopName}`,
+      kind:"payment", ts:Date.now(), read:false
+    }).catch(()=>{});
     $("payLookupMsg").className="okmsg";
     $("payLookupMsg").textContent=`Оплачено ${inv.amount} ₽`;
-    hide($("payLookupResult"));
-    $("payCodeInput").value="";
-    pendingInvoice=null;
-    confetti();
-    toast("Оплата прошла");
+    hide($("payLookupResult")); $("payCodeInput").value="";
+    pendingInvoice=null; confetti(); toast("Оплата прошла");
   }catch(e){ $("payLookupMsg").textContent="Ошибка: "+e.message; }
 };
 
-/* ---------- QR SCANNER ---------- */
+/* ===== QR SCANNER ===== */
 $("scanQrBtn").onclick = () => startScanner();
 $("stopScanBtn").onclick = () => stopScanner();
 async function startScanner(){
@@ -1727,129 +2166,91 @@ async function stopScanner(){
   hide($("scannerWrap"));
 }
 
-/* ---------- MY QR ---------- */
-$("myQrBtn").onclick = () => {
-  if(!currentUser) return;
-  const card = $("myQrCard");
-  if(!card.classList.contains("hidden")){ hide(card); return; }
-  const container = $("myQrContainer");
-  container.innerHTML = "";
-  const img = new Image();
-  img.className = "qr-img";
-  img.alt = "QR";
-  img.crossOrigin = "anonymous";
-  img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(currentUser.card)}`;
-  img.onerror = () => { container.innerHTML = `<div class="error">QR недоступен. Карта: ${fmtCard(currentUser.card)}</div>`; };
-  container.appendChild(img);
-  const code = document.createElement("div");
-  code.className = "code-big";
-  code.style.fontSize = "14px";
-  code.textContent = fmtCard(currentUser.card);
-  container.appendChild(code);
-  show(card);
-  card.scrollIntoView({behavior:"smooth"});
-};
-$("closeMyQr").onclick = () => hide($("myQrCard"));
-$("bankCardTap").onclick = async () => {
-  if(!currentUser) return;
-  vibrate(8);
-  try{ await navigator.clipboard.writeText(currentUser.card); toast("Карта скопирована"); }
-  catch{ toast("Карта: " + fmtCard(currentUser.card), "info"); }
-};
-
-/* ---------- SAVINGS ---------- */
+/* ===== SAVINGS ===== */
 async function loadSavings(){
   if(!currentUser) return;
+  const box = $("savingsList");
   if(unsubSavings) unsubSavings();
   unsubSavings = onValue(ref(db,`savings/${currentUser.login}`), snap => {
-    renderSavings(snap.val() || {});
-  });
-}
-function renderSavings(data){
-  const box = $("savingsList");
-  const keys = Object.keys(data);
-  if(!keys.length){ box.innerHTML = "<div class='empty'>Пока нет копилок</div>"; return; }
-  box.innerHTML = keys.map(id => {
-    const s = data[id];
-    const bal = s.balance || 0;
-    const goal = s.goal || 1;
-    const pct = Math.min(100, Math.round(bal/goal*100));
-    return `
-      <div class="savings-card">
-        <div class="top">
-          <div>
-            <div class="name">${escapeHtml(s.name)}</div>
-            <div class="goal">Цель: ${goal.toLocaleString("ru-RU")} ₽</div>
-          </div>
-          <div style="font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums">${bal.toLocaleString("ru-RU")} ₽</div>
+    const data = snap.val() || {};
+    const list = Object.values(data);
+    if(!list.length){ box.innerHTML = "<div class='empty'>Пока нет копилок</div>"; return; }
+    box.innerHTML = list.map(s=>{
+      const pct = Math.min(100, Math.round((s.saved/(s.goal||1))*100));
+      return `<div class="savings-card" style="background:var(--card2);border-radius:var(--radius-sm);padding:15px;margin-bottom:10px;border:1px solid var(--border)">
+        <div class="top" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+          <div><div class="name" style="font-weight:700;font-size:14px">${escapeHtml(s.name)}</div>
+          <div class="goal" style="font-size:11px;color:var(--muted);margin-top:2px">Цель: ${s.goal.toLocaleString("ru-RU")} ₽</div></div>
+          <button class="icon-btn" data-edit="${s.id}" aria-label="Изменить" style="width:32px;height:32px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center">✎</button>
         </div>
-        <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <div class="amounts"><span>${pct}%</span><span>${bal.toLocaleString("ru-RU")} / ${goal.toLocaleString("ru-RU")} ₽</span></div>
-        <div class="savings-actions">
-          <button class="success" data-act="add" data-id="${id}">+</button>
-          <button class="secondary" data-act="sub" data-id="${id}">−</button>
-          <button class="danger" data-act="del" data-id="${id}">×</button>
+        <div class="bar" style="height:8px;background:var(--card3);border-radius:5px;overflow:hidden;margin:8px 0"><div class="bar-fill" style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:5px"></div></div>
+        <div class="amounts" style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:500"><span>${s.saved.toLocaleString("ru-RU")} ₽</span><span>${pct}%</span></div>
+        <div class="savings-actions" style="display:flex;gap:6px;margin-top:10px">
+          <button class="small" data-add="${s.id}" style="margin:0;padding:9px;font-size:13px;flex:1">+ Пополнить</button>
+          <button class="small secondary" data-withdraw="${s.id}" style="margin:0;padding:9px;font-size:13px;flex:1;background:var(--card);border:1.5px solid var(--border);color:var(--text2);box-shadow:var(--shadow-sm)">Снять</button>
         </div>
-      </div>
-    `;
-  }).join("");
-  box.querySelectorAll("button").forEach(b => {
-    b.onclick = () => savingsAction(b.dataset.act, b.dataset.id, data[b.dataset.id]);
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-add]").forEach(b=> b.onclick = () => savingsAdd(b.dataset.add));
+    box.querySelectorAll("[data-withdraw]").forEach(b=> b.onclick = () => savingsWithdraw(b.dataset.withdraw));
+    box.querySelectorAll("[data-edit]").forEach(b=> b.onclick = () => savingsEdit(b.dataset.edit));
   });
 }
 $("savingsCreateBtn").onclick = async () => {
   $("savingsCreateMsg").textContent="";
   const name = $("savingsName").value.trim();
   const goal = parseInt($("savingsGoal").value);
-  if(!name) return $("savingsCreateMsg").textContent="Введи название";
-  if(!goal||goal<=0) return $("savingsCreateMsg").textContent="Цель > 0";
-  const id = Date.now().toString(36);
-  await set(ref(db,`savings/${currentUser.login}/${id}`),{name,goal,balance:0,createdAt:Date.now()});
+  if(!name || !goal || goal<=0) return $("savingsCreateMsg").textContent="Заполни название и цель";
+  await push(ref(db,`savings/${currentUser.login}`),{name,goal,saved:0,id:0,createdAt:Date.now()});
+  const snap = await get(ref(db,`savings/${currentUser.login}`));
+  if(snap.exists()){
+    const data = snap.val();
+    const key = Object.keys(data).pop();
+    if(key && !data[key].id){ await update(ref(db,`savings/${currentUser.login}/${key}`),{id:key}); }
+  }
   $("savingsName").value=""; $("savingsGoal").value="";
   toast("Копилка создана");
 };
-async function savingsAction(act, id, s){
-  if(act === "del"){
-    if(!await askConfirm("Удалить копилку?", "Деньги вернутся на баланс.", "Удалить")) return;
-    const bal = s.balance || 0;
-    if(bal > 0){
-      await runTransaction(ref(db,`users/${currentUser.login}/balance`), c => (c??0) + bal);
-    }
-    await remove(ref(db,`savings/${currentUser.login}/${id}`));
-    return;
-  }
-  const amount = await askAmount(act === "add" ? "Положить в копилку" : "Снять из копилки", s.name, "Сумма");
-  if(!amount || amount <= 0) return;
-  if(act === "add"){
-    const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c => {
-      const v = c ?? 0;
-      if(v < amount) return;
-      return v - amount;
-    });
-    if(!tx.committed) return toast("Мало средств", "bad");
-    await runTransaction(ref(db,`savings/${currentUser.login}/${id}/balance`), c => (c??0) + amount);
-    toast(`+${amount.toLocaleString("ru-RU")} ₽`);
-  } else {
-    const tx = await runTransaction(ref(db,`savings/${currentUser.login}/${id}/balance`), c => {
-      const v = c ?? 0;
-      if(v < amount) return;
-      return v - amount;
-    });
-    if(!tx.committed) return toast("Мало в копилке", "bad");
-    await runTransaction(ref(db,`users/${currentUser.login}/balance`), c => (c??0) + amount);
-    toast(`−${amount.toLocaleString("ru-RU")} ₽`);
-  }
+async function savingsAdd(id){
+  const amt = await askAmount("Пополнить копилку", "Сколько перевести из баланса?", "Сумма");
+  if(!amt || amt<=0) return;
+  const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
+    const v=c??0; if(v<amt) return; return v-amt;
+  });
+  if(!tx.committed) return toast("Недостаточно средств", "bad");
+  await runTransaction(ref(db,`savings/${currentUser.login}/${id}/saved`), c=>(c??0)+amt);
+  toast("Пополнено");
+}
+async function savingsWithdraw(id){
+  const snap = await get(ref(db,`savings/${currentUser.login}/${id}`));
+  if(!snap.exists()) return;
+  const s = snap.val();
+  const amt = await askAmount("Снять с копилки", `Доступно: ${s.saved.toLocaleString("ru-RU")} ₽`, "Сумма");
+  if(!amt || amt<=0) return;
+  if(amt > s.saved) return toast("Недостаточно в копилке", "bad");
+  await runTransaction(ref(db,`savings/${currentUser.login}/${id}/saved`), c=>(c??0)-amt);
+  await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>(c??0)+amt);
+  toast("Снято");
+}
+async function savingsEdit(id){
+  const amt = await askAmount("Изменить цель", "Новая сумма цели", "Цель");
+  if(!amt || amt<=0) return;
+  await update(ref(db,`savings/${currentUser.login}/${id}`),{goal:amt});
+  toast("Обновлено");
 }
 
-/* ---------- START ---------- */
-(async () => {
-  const restored = await restoreSession();
-  if(!restored){
-    go("auth", true);
-    screenStack.length = 0;
-    screenStack.push("auth");
-  }
-})();
+/* ===== PROFILE QR ===== */
+$("myQrBtn").onclick = () => {
+  show($("myQrCard"));
+  const c = $("myQrContainer"); c.innerHTML = "";
+  const img = new Image(); img.style.cssText = "background:#fff;padding:12px;border-radius:var(--radius-sm);margin:12px auto;display:block;width:200px;height:200px;object-fit:contain;box-shadow:var(--shadow)";
+  img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(currentUser.card)}`;
+  c.appendChild(img);
+};
+$("closeMyQr").onclick = () => hide($("myQrCard"));
+
+/* ===== INIT ===== */
+restoreSession();
 </script>
 </body>
 </html>
