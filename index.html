@@ -965,6 +965,27 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
 
     <div class="screen" id="screen-advent"><div id="advRoot"></div></div>
 
+    <div class="screen" id="screen-kpay">
+      <div class="card">
+        <h1>🛍 Оплата заказа</h1>
+        <div id="kpOrder" class="muted" style="margin:6px 0 12px;font-size:13px">Загрузка заказа…</div>
+        <div id="kpStep1">
+          <input id="kpLogin" placeholder="Твой логин" autocapitalize="off" autocomplete="off">
+          <div class="muted" style="font-size:12px;margin:6px 0">Мы отправим 6-значный код в уведомления этого аккаунта</div>
+          <button id="kpSend" class="success">Получить код</button>
+        </div>
+        <div id="kpStep2" style="display:none">
+          <div class="okmsg" id="kpSent" style="margin-bottom:8px"></div>
+          <input id="kpCode" inputmode="numeric" maxlength="6" placeholder="Код из уведомления">
+          <button id="kpPay" class="success">Подтвердить и оплатить</button>
+          <button id="kpNotif" class="secondary" style="margin-top:8px;width:100%">🔔 Открыть уведомления</button>
+          <button id="kpBack" class="secondary" style="margin-top:8px;width:100%">← Другой логин</button>
+        </div>
+        <div id="kpMsg" class="error" style="margin-top:8px"></div>
+        <a id="kpReturn" href="#" style="display:none;margin-top:12px;text-align:center;font-weight:700;color:var(--accent)">← Вернуться в магазин</a>
+      </div>
+    </div>
+
     <div class="screen" id="screen-promo">
       <div class="card">
         <h1>Промокод</h1>
@@ -2655,6 +2676,7 @@ $("tabRegister").addEventListener("click", () => { $("authHint").textContent = "
   document.body.classList.add("booting");
   const t0 = performance.now();
   try{ await Promise.race([restoreSession(), new Promise(r => setTimeout(r, 6000))]); }catch{}
+  try{ const o=new URLSearchParams(location.search).get("order"); if(o) openKpay(o); }catch{}
   setTimeout(() => {
     document.body.classList.remove("booting");
     const s = $("splash"); s.classList.add("out"); setTimeout(() => s.remove(), 800);
@@ -2741,6 +2763,59 @@ async function claimDay(d,btn){
   $("advOk").onclick=()=>{ m.classList.remove("on"); renderAdvent(); };
   try{ confetti(); setTimeout(confetti,450); if(amt>=100000){ setTimeout(confetti,900); setTimeout(confetti,1400); } navigator.vibrate?.(amt>=100000?[80,40,80,40,250]:60); }catch{}
 }
+/* ===== ОПЛАТА ЗАКАЗА МАГАЗИНА ПО ЛОГИНУ + КОД В УВЕДОМЛЕНИЯХ ===== */
+let kpOrderId=null, kpOrder=null, kpLogin=null;
+const kpMsg=(t,ok)=>{ $("kpMsg").textContent=t||""; $("kpMsg").className=ok?"okmsg":"error"; };
+const kpHash=(oid,login,code)=>sha256(`kpay:${oid}:${login}:${code}`);
+async function openKpay(oid){
+  kpOrderId=oid; kpOrder=null; kpMsg(""); $("kpStep1").style.display=""; $("kpStep2").style.display="none"; $("kpReturn").style.display="none";
+  $("kpLogin").value=currentUser?currentUser.login:""; $("kpCode").value=""; go("kpay");
+  try{ const sn=await get(ref(db,`orders/${oid}`)); if(!sn.exists()){ $("kpOrder").textContent="Заказ не найден"; $("kpStep1").style.display="none"; return; }
+    kpOrder=sn.val(); const lines=(kpOrder.items||[]).map(i=>`${i.name} × ${i.qty}`).join(", ");
+    $("kpOrder").innerHTML=`<b>${escapeHtml(kpOrder.shopName||"Магазин")}</b> · заказ ${escapeHtml(oid)}<br>${escapeHtml(lines)}<br><b style="font-size:20px;color:var(--text)">${rub(kpOrder.amount)}</b>`;
+    if(kpOrder.back){ $("kpReturn").href=kpOrder.back; }
+    if(kpOrder.status==="paid"){ $("kpStep1").style.display="none"; kpMsg("Этот заказ уже оплачен",true); if(kpOrder.back) $("kpReturn").style.display="block"; }
+  }catch(e){ $("kpOrder").textContent="Ошибка загрузки: "+e.message; }
+}
+$("kpSend").onclick=async()=>{
+  const login=$("kpLogin").value.trim(); if(!kpOrder) return kpMsg("Заказ не загружен"); if(!login) return kpMsg("Введи логин");
+  $("kpSend").disabled=true;
+  try{ const u=(await get(ref(db,`users/${login}`))).val(); if(!u||u.blocked){ kpMsg("Пользователь не найден"); return; }
+    const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);
+    await set(ref(db,`paycodes/${kpOrderId}`),{login,hash:await kpHash(kpOrderId,login,code),exp:Date.now()+5*60000,tries:0});
+    const nid=push(ref(db,`notifications/${login}`)).key;
+    await set(ref(db,`notifications/${login}/${nid}`),{title:"🔐 Код подтверждения оплаты",text:`Код ${code} — оплата ${rub(kpOrder.amount)} · ${kpOrder.shopName||"магазин"}. Действует 5 минут. Никому не сообщай!`,kind:"payment",ts:Date.now(),read:false});
+    kpLogin=login; $("kpSent").textContent=`Код отправлен в уведомления аккаунта ${login}`; $("kpStep1").style.display="none"; $("kpStep2").style.display=""; kpMsg(""); $("kpCode").focus();
+    $("kpNotif").style.display=currentUser?"":"none";
+  }catch(e){ kpMsg("Ошибка: "+e.message); } finally{ $("kpSend").disabled=false; }
+};
+$("kpBack").onclick=()=>{ $("kpStep2").style.display="none"; $("kpStep1").style.display=""; kpMsg(""); };
+$("kpNotif").onclick=()=>go("notifications");
+$("kpPay").onclick=async()=>{
+  const code=$("kpCode").value.trim(); if(!/^\d{6}$/.test(code)) return kpMsg("Введи 6 цифр кода"); $("kpPay").disabled=true;
+  let locked=false;
+  try{
+    const pc=(await get(ref(db,`paycodes/${kpOrderId}`))).val();
+    if(!pc||pc.login!==kpLogin) return kpMsg("Сначала запроси код");
+    if(Date.now()>pc.exp) return kpMsg("Код просрочен, запроси новый");
+    if((pc.tries||0)>=5) return kpMsg("Слишком много попыток, запроси новый код");
+    if(pc.hash!==await kpHash(kpOrderId,kpLogin,code)){ await update(ref(db,`paycodes/${kpOrderId}`),{tries:(pc.tries||0)+1}); return kpMsg("Неверный код"); }
+    const st=await runTransaction(ref(db,`orders/${kpOrderId}/status`),c=>c==="new"?"paying":undefined);
+    if(!st.committed) return kpMsg("Заказ уже оплачен или обрабатывается"); locked=true;
+    const amt=kpOrder.amount, tx=await runTransaction(ref(db,`users/${kpLogin}/balance`),c=>{ const v=c??0; if(v<amt) return; return v-amt; });
+    if(!tx.committed){ await set(ref(db,`orders/${kpOrderId}/status`),"new"); locked=false; return kpMsg("Недостаточно средств на счёте"); }
+    await runTransaction(ref(db,`users/${kpOrder.shop}/balance`),c=>(c??0)+amt);
+    await update(ref(db,`orders/${kpOrderId}`),{status:"paid",paidBy:kpLogin,paidAt:Date.now()}); locked=false;
+    await remove(ref(db,`paycodes/${kpOrderId}`)).catch(()=>{});
+    await set(ref(db,`transfers/${Date.now()}_order_${kpLogin}`),{from:kpLogin,to:kpOrder.shop,amount:amt,comment:"Оплата: "+(kpOrder.shopName||"заказ")+" "+kpOrderId,ts:Date.now(),type:"payment",receipt:{shopName:kpOrder.shopName,items:kpOrder.items||[],total:amt}}).catch(()=>{});
+    const n1=push(ref(db,`notifications/${kpLogin}`)).key, n2=push(ref(db,`notifications/${kpOrder.shop}`)).key;
+    await set(ref(db,`notifications/${kpLogin}/${n1}`),{title:"Покупка оплачена",text:`${rub(amt)} · ${kpOrder.shopName||"магазин"} · заказ ${kpOrderId}`,kind:"payment",ts:Date.now(),read:false}).catch(()=>{});
+    await set(ref(db,`notifications/${kpOrder.shop}/${n2}`),{title:"Заказ оплачен",text:`+${rub(amt)} · заказ ${kpOrderId} от ${kpLogin}`,kind:"payment",ts:Date.now(),read:false}).catch(()=>{});
+    $("kpStep2").style.display="none"; kpMsg(`✅ Оплачено ${rub(amt)}. Спасибо за заказ!`,true); if(kpOrder.back) $("kpReturn").style.display="block";
+    try{ confetti(); }catch{} toast("Оплата прошла");
+  }catch(e){ kpMsg("Ошибка: "+e.message); if(locked) try{ await set(ref(db,`orders/${kpOrderId}/status`),"new"); }catch{} }
+  finally{ $("kpPay").disabled=false; }
+};
 (function snow(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   const c=document.createElement("canvas"); c.id="snow"; document.body.appendChild(c); const x=c.getContext("2d"); let W,H;
