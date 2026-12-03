@@ -661,6 +661,30 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
   @keyframes advPop{from{transform:scale(.6);opacity:0}}
   #snow{position:fixed;inset:0;pointer-events:none;z-index:99998}
   @media(prefers-reduced-motion:reduce){#snow{display:none}.adv-day.ready{animation:none}}
+
+  .adx-hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 18px 18px;color:#fff;text-align:center;background:radial-gradient(120% 90% at 50% 0,#dc2626,#7f1d1d 55%,#052e16);box-shadow:0 16px 40px -14px rgba(127,29,29,.6)}
+  .adx-hero:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#fbbf24 0 10px,#22c55e 10px 20px,#ef4444 20px 30px,#60a5fa 30px 40px);opacity:.9;animation:adxBlink 1.6s steps(2) infinite}
+  @keyframes adxBlink{50%{filter:brightness(.55)}}
+  .adx-hero h1{font-size:23px;font-weight:900;margin:6px 0 2px}.adx-hero .sub{font-size:12px;opacity:.85}
+  .adx-cd{margin:14px auto 4px;display:inline-block;padding:10px 18px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px}
+  .adx-cdl{font-size:11px;opacity:.8}
+  .adx-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.2);margin-top:14px;overflow:hidden}.adx-bar i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#22c55e);border-radius:8px;transition:width .8s}
+  .adx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .adx-stats div{background:var(--card);border-radius:14px;padding:11px 6px;text-align:center;font-size:10.5px;color:var(--muted2);box-shadow:0 2px 10px rgba(15,23,42,.06)}.adx-stats b{display:block;font-size:15px;color:var(--text);margin-bottom:2px}
+  .adx-today{width:100%;min-height:58px;border:0;border-radius:18px;font-size:17px;font-weight:900;color:#fff;font-family:inherit;cursor:pointer;margin-bottom:14px;background:linear-gradient(135deg,#f59e0b,#dc2626);box-shadow:0 12px 28px -8px rgba(220,38,38,.6);animation:advPulse 1.6s infinite}
+  .adx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .adx-d{position:relative;aspect-ratio:1;border-radius:16px;border:0;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px;color:var(--text);background:var(--card);box-shadow:0 2px 10px rgba(15,23,42,.07);cursor:pointer;transition:transform .15s}
+  .adx-d:active{transform:scale(.94)}.adx-d .n{font-size:19px;font-weight:900}.adx-d .e{font-size:17px;line-height:1}.adx-d .a{font-size:10.5px;font-weight:800}
+  .adx-d.lock{opacity:.45;cursor:not-allowed}.adx-d.ready{color:#fff;background:linear-gradient(135deg,#ef4444,#f59e0b);animation:advPulse 1.6s infinite}
+  .adx-d.today{outline:3px solid #fbbf24;outline-offset:1px}
+  .adx-d.com{background:linear-gradient(135deg,#dcfce7,#86efac);color:#14532d}.adx-d.rar{background:linear-gradient(135deg,#dbeafe,#93c5fd);color:#1e3a8a}
+  .adx-d.epi{background:linear-gradient(135deg,#f3e8ff,#c084fc);color:#581c87}.adx-d.leg{background:linear-gradient(135deg,#fef3c7,#fbbf24);color:#78350f}
+  .adx-d .tag{position:absolute;top:3px;right:4px;font-size:10px}
+  .adx-hist{margin-top:14px}.adx-hist h2{font-size:15px;margin-bottom:8px}.adx-hist div{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--border,#e2e8f0);font-size:13px}
+  #advModal .rar{display:inline-block;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.2);margin-top:6px}
+  #advModal .gift.shake{animation:adxShake .5s infinite}@keyframes adxShake{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+  #advModal .box.leg{background:linear-gradient(160deg,#92400e,#f59e0b,#7f1d1d)}#advModal .box.epi{background:linear-gradient(160deg,#4c1d95,#a855f7,#831843)}
+  .nav button[data-nav="advent"] .ic{color:#dc2626}
 </style>
 </head>
 <body>
@@ -939,14 +963,7 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
       </div>
     </div>
 
-    <div class="screen" id="screen-advent">
-      <div class="card">
-        <div class="adv-head"><h1>🎁 Адвент-календарь</h1><div class="muted" style="font-size:12.5px">С 10 по 31 декабря — подарок каждый день от 5 000 до 1 000 000 ₽</div></div>
-        <div class="adv-stats"><div><b id="advWon">0 ₽</b>Выиграно</div><div><b id="advCnt">0 / 22</b>Открыто</div><div><b id="advNext">—</b>Следующий</div></div>
-        <div class="adv-grid" id="advGrid"></div>
-        <a href="https://t.me/neobanke" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:14px;font-weight:700;color:var(--accent)">Новости и розыгрыши в Telegram →</a>
-      </div>
-    </div>
+    <div class="screen" id="screen-advent"><div id="advRoot"></div></div>
 
     <div class="screen" id="screen-promo">
       <div class="card">
@@ -1007,6 +1024,7 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
       </span>
       Чат
     </button>
+    <button data-nav="advent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>Адвент</button>
     <button data-nav="savings">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h1v-4h-1c0-1-.5-1.5-1-2V5z"/></svg></span>
       Копилки
@@ -1180,7 +1198,7 @@ let chatPeer=null, chatPeerUser=null, notifications=[], notifLimit=200;
 let notifFilter = "all", notifSearchQ = "";
 let balanceHidden = localStorage.getItem("nb_hide_balance")==="1";
 const screenStack = ["auth"];
-const noBackScreens = ["auth","home","chats"];
+const noBackScreens = ["auth","home","chats","advent"];
 let prevNotifCount = 0;
 
 /* ===== PWA ===== */
@@ -1205,7 +1223,7 @@ function go(screen, replace=false){
   if(el){ el.classList.add("active"); if(!el.classList.contains("no-pad")) el.scrollTop = 0; }
   const nav = $("bottomNav");
   const bankScreens = ["home","history","savings","profile","chats","notifications"];
-  const navScreens = ["home","history","savings","profile","chats"];
+  const navScreens = ["home","history","savings","profile","chats","advent"];
   if(navScreens.includes(screen) || screen==="notifications"){ show(nav); } else { hide(nav); }
   if(navScreens.includes(screen)){
     document.querySelectorAll(".nav button").forEach(b=>{
@@ -2643,56 +2661,85 @@ $("tabRegister").addEventListener("click", () => { $("authHint").textContent = "
   }, Math.max(0, 1200 - (performance.now() - t0)));
 })();
 
-/* ===== NEW YEAR 2026: SNOW + ADVENT + TELEGRAM ===== */
-const AY=2026, A0=10, A1=31, AMIN=5000, AMAX=1000000;
+/* ===== ADVENT 1–31 DEC · время МСК с сервера ===== */
+const AY=2026, A0=1, A1=31, AMIN=5000, AMAX=1000000, WEEKLY=[7,14,21,28];
 const rnd=seed=>{ let h=1779033703^seed.length; for(let i=0;i<seed.length;i++){ h=Math.imul(h^seed.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
   return ()=>{ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; };
 function adventReward(login,d){
   const r=rnd(`${login}|${AY}|${d}`); r(); const x=r(), y=r();
-  let a = d===A1 ? 500000+y*500000 : x<.55 ? AMIN+y*20000 : x<.82 ? 25000+y*75000 : x<.96 ? 100000+y*300000 : 400000+y*600000;
+  let a = d===A1 ? 500000+y*500000 : WEEKLY.includes(d) ? 100000+y*250000 : x<.55 ? AMIN+y*20000 : x<.82 ? 25000+y*75000 : x<.96 ? 100000+y*300000 : 400000+y*600000;
   return Math.min(AMAX, Math.max(AMIN, Math.round(a/500)*500));
 }
-const advNow=()=>new Date(), advStart=()=>new Date(AY,11,A0,0,0,0);
-const advDayNow=()=>{ const n=advNow(); return n.getFullYear()>AY?99:n.getFullYear()<AY||n<advStart()?0:Math.min(n.getDate(),A1); };
-const rub=n=>n.toLocaleString("ru-RU")+" ₽";
-let advOpened={};
-function advTick(){
-  const el=$("advSub"); if(!el) return; const d=advDayNow(), n=advNow();
-  if(d===0){ const ms=advStart()-n, D=Math.floor(ms/864e5), H=Math.floor(ms%864e5/36e5), M=Math.floor(ms%36e5/6e4), S=Math.floor(ms%6e4/1e3);
-    el.textContent=`Старт 10 декабря · через ${D} д ${String(H).padStart(2,"0")}:${String(M).padStart(2,"0")}:${String(S).padStart(2,"0")}`; }
-  else if(d===99) el.textContent="Календарь завершён. С Новым годом! 🥂";
-  else el.textContent=`Сегодня ${d} декабря — подарок ждёт! До 1 000 000 ₽`;
+const rub=n=>n.toLocaleString("ru-RU")+" ₽", sh=n=>n>=1e6?"1 млн":n>=1e3?Math.round(n/1e3)+"к":n;
+const rar=a=>a>=500000?["leg","ЛЕГЕНДАРНЫЙ"]:a>=100000?["epi","ЭПИЧЕСКИЙ"]:a>=25000?["rar","РЕДКИЙ"]:["com","ОБЫЧНЫЙ"];
+// Серверные часы: берём время сервера Firebase и дальше считаем по performance.now(),
+// которое НЕ зависит от часов телефона. Смена времени на устройстве ничего не даёт.
+let srvBase=0, perfBase=0, srvOK=false, syncing=false;
+const srvNow=()=>srvBase+(performance.now()-perfBase);
+const mskD=()=>new Date(srvNow()+3*36e5);
+async function syncClock(){
+  if(!currentUser||syncing) return srvOK; syncing=true;
+  try{ const r=ref(db,`advent/clock/${currentUser.login}`); await set(r,serverTimestamp());
+    const v=(await get(r)).val(); if(typeof v==="number"){ srvBase=v; perfBase=performance.now(); srvOK=true; } }catch{ }
+  syncing=false; return srvOK;
 }
-setInterval(advTick,1000); advTick();
+const advDayNow=()=>{ if(!srvOK) return -1; const m=mskD(), y=m.getUTCFullYear();
+  return y>AY?99:(y<AY||m.getUTCMonth()<11)?0:m.getUTCDate(); };
+let advData={}, advShown=-2;
+function advTick(){
+  const d=advDayNow(), sub=$("advSub"), cd=$("advCd");
+  if(currentUser&&(!srvOK||Math.floor(performance.now()/3e5)!==advTick.k)){ advTick.k=Math.floor(performance.now()/3e5); syncClock().then(()=>{}); }
+  let t="";
+  if(d===-1) t="Синхронизация времени (МСК)…";
+  else if(d===0||d<99){ const m=mskD().getTime(), end=d===0?Date.UTC(AY,11,1):Date.UTC(AY,11,d+1), ms=Math.max(0,end-m);
+    const H=Math.floor(ms/36e5), M=Math.floor(ms%36e5/6e4), S=Math.floor(ms%6e4/1e3), p=n=>String(n).padStart(2,"0"); t=`${p(H)}:${p(M)}:${p(S)}`; }
+  if(cd) cd.textContent=t||"🎉";
+  if(sub) sub.textContent=d===-1?t:d===0?`Старт 1 декабря (МСК) · ${t}`:d===99?"Календарь завершён. С Новым годом! 🥂":advData[d]?`Сегодня подарок уже открыт · следующий через ${t}`:`Сегодня ${d} декабря — подарок ждёт! До 1 000 000 ₽`;
+  if(d!==advShown && currentScreen==="advent") renderAdvent();
+}
+setInterval(advTick,1000);
 async function renderAdvent(){
-  if(!currentUser) return; const d=advDayNow();
-  try{ advOpened=(await get(ref(db,`advent/${AY}/${currentUser.login}`))).val()||{}; }catch{ advOpened={}; }
-  let won=0,cnt=0; for(const k in advOpened){ won+=advOpened[k].amount||0; cnt++; }
-  $("advWon").textContent=rub(won); $("advCnt").textContent=`${cnt} / ${A1-A0+1}`;
-  $("advNext").textContent=d===0?"10 дек":d>=A1?"—":(d+1)+" дек";
-  let h=""; for(let i=A0;i<=A1;i++){
-    const o=advOpened[i], mega=i===A1?" mega":"";
-    if(o) h+=`<button class="adv-day open${mega}" disabled><span class="n">${i}</span><span>+${o.amount>=1e6?"1 млн":o.amount>=1e4?Math.round(o.amount/1e3)+"к":o.amount}</span></button>`;
-    else if(i<=d) h+=`<button class="adv-day ready${mega}" data-d="${i}"><span class="n">${i}</span><span class="e">🎁</span></button>`;
-    else h+=`<button class="adv-day lock${mega}" disabled><span class="n">${i}</span><span class="e">${i===A1?"👑":"🔒"}</span></button>`;
+  if(!currentUser) return; await syncClock(); const d=advDayNow(); advShown=d;
+  try{ advData=(await get(ref(db,`advent/${AY}/${currentUser.login}`))).val()||{}; }catch{ advData={}; }
+  let won=0,cnt=0,streak=0; for(let i=A0;i<=A1;i++) if(advData[i]){ won+=advData[i].amount||0; cnt++; }
+  for(let i=Math.min(d,A1);i>=A0&&advData[i];i--) streak++;
+  const tm=d>=1&&d<=A1&&!advData[d];
+  let g=""; for(let i=A0;i<=A1;i++){
+    const o=advData[i], tag=i===A1?"👑":WEEKLY.includes(i)?"⭐":"", td=i===d?" today":"";
+    if(o){ const r=rar(o.amount)[0]; g+=`<button class="adx-d ${r}${td}" disabled>${tag?`<span class="tag">${tag}</span>`:""}<span class="n">${i}</span><span class="a">+${sh(o.amount)}</span></button>`; }
+    else if(i<=d) g+=`<button class="adx-d ready${td}" data-d="${i}">${tag?`<span class="tag">${tag}</span>`:""}<span class="n">${i}</span><span class="e">🎁</span></button>`;
+    else g+=`<button class="adx-d lock" disabled>${tag?`<span class="tag">${tag}</span>`:""}<span class="n">${i}</span><span class="e">🔒</span></button>`;
   }
-  $("advGrid").innerHTML=h;
-  $("advGrid").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>claimDay(+b.dataset.d,b));
+  const hist=Object.entries(advData).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([k,v])=>`<div><span>${k} декабря</span><b style="color:var(--accent)">+${rub(v.amount)}</b></div>`).join("");
+  $("advRoot").innerHTML=`<div class="adx-hero"><div style="font-size:34px">🎄🎅🎁</div><h1>Адвент-календарь</h1><div class="sub">Каждый день декабря · от 5 000 до 1 000 000 ₽</div>
+    <div class="adx-cd" id="advCd">…</div><div class="adx-cdl">${d>=1&&d<=A1?"до следующего подарка":"до старта"} · московское время</div>
+    <div class="adx-bar"><i style="width:${cnt/(A1-A0+1)*100}%"></i></div></div>
+    <div class="adx-stats"><div><b>${rub(won)}</b>Выиграно</div><div><b>${cnt} / ${A1-A0+1}</b>Открыто</div><div><b>🔥 ${streak}</b>Серия дней</div></div>
+    ${tm?`<button class="adx-today" data-d="${d}">🎁 Открыть подарок ${d} декабря</button>`:""}
+    <div class="adx-grid" id="advGrid">${g}</div>
+    <div style="font-size:11.5px;color:var(--muted2);text-align:center;margin-top:10px">⭐ 7, 14, 21, 28 — эпические подарки от 100 000 ₽ · 👑 31 декабря — мега-приз до 1 000 000 ₽</div>
+    ${hist?`<div class="card adx-hist"><h2>Последние подарки</h2>${hist}</div>`:""}
+    <a href="https://t.me/neobanke" target="_blank" rel="noopener" style="display:block;text-align:center;margin:14px 0;font-weight:700;color:var(--accent)">Новости и розыгрыши в Telegram →</a>`;
+  $("advRoot").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>claimDay(+b.dataset.d,b));
+  advTick();
 }
 async function claimDay(d,btn){
-  if(!currentUser||d>advDayNow()) return; btn&&(btn.disabled=true);
-  const login=currentUser.login, amt=adventReward(login,d);
+  if(!currentUser) return; btn&&(btn.disabled=true);
+  srvOK=false; if(!await syncClock()){ toast("Нет связи с сервером времени. Попробуй позже","bad"); btn&&(btn.disabled=false); return; }
+  if(d>advDayNow()||d<A0){ toast("Этот подарок ещё не доступен (МСК)","info"); return renderAdvent(); }
+  const login=currentUser.login, amt=adventReward(login,d), [rc,rl]=rar(amt);
+  let m=$("advModal"); if(!m){ m=document.createElement("div"); m.id="advModal"; document.body.appendChild(m); }
+  m.innerHTML=`<div class="box"><div class="gift shake">🎁</div><div style="margin-top:8px;font-weight:700">Открываем…</div></div>`; m.classList.add("on");
   try{
-    const tx=await runTransaction(ref(db,`advent/${AY}/${login}/${d}`),c=>c?undefined:{amount:amt,ts:Date.now()});
-    if(!tx.committed){ toast("Этот подарок уже открыт","info"); return renderAdvent(); }
+    const tx=await runTransaction(ref(db,`advent/${AY}/${login}/${d}`),c=>c?undefined:{amount:amt,ts:Math.round(srvNow()),day:d});
+    if(!tx.committed){ m.classList.remove("on"); toast("Этот подарок уже открыт","info"); return renderAdvent(); }
     await runTransaction(ref(db,`users/${login}/balance`),c=>(c??0)+amt);
     addNotification({title:`🎁 Адвент · ${d} декабря`,text:`Подарок ${rub(amt)} зачислен на счёт`,kind:"promo"});
-  }catch(e){ toast("Не удалось открыть: "+e.message,"bad"); btn&&(btn.disabled=false); return; }
-  let m=$("advModal"); if(!m){ m=document.createElement("div"); m.id="advModal"; document.body.appendChild(m); }
-  m.innerHTML=`<div class="box"><div class="gift">${d===A1?"👑":"🎁"}</div><div>${d} декабря</div><div class="sum">+${rub(amt)}</div><div style="opacity:.85;font-size:13px">${amt>=500000?"МЕГА-ВЫИГРЫШ! 🔥":amt>=100000?"Крутой подарок!":"Подарок зачислен на счёт"}</div><button id="advOk">Ура!</button></div>`;
-  m.classList.add("on"); $("advOk").onclick=()=>{ m.classList.remove("on"); renderAdvent(); };
-  try{ confetti(); setTimeout(confetti,500); if(amt>=100000) setTimeout(confetti,1000); }catch{}
-  try{ navigator.vibrate?.(amt>=100000?[80,40,80,40,200]:60); }catch{}
+  }catch(e){ m.classList.remove("on"); toast("Не удалось открыть: "+e.message,"bad"); btn&&(btn.disabled=false); return; }
+  await new Promise(r=>setTimeout(r,1100));
+  m.innerHTML=`<div class="box ${rc}"><div class="gift">${d===A1?"👑":rc==="leg"?"💎":"🎁"}</div><div>${d} декабря</div><div class="sum">+${rub(amt)}</div><span class="rar">${rl}</span><div style="opacity:.85;font-size:13px;margin-top:8px">${amt>=500000?"МЕГА-ВЫИГРЫШ! 🔥🔥🔥":amt>=100000?"Невероятно! Крутой подарок!":"Подарок зачислен на счёт"}</div><button id="advOk">Ура!</button></div>`;
+  $("advOk").onclick=()=>{ m.classList.remove("on"); renderAdvent(); };
+  try{ confetti(); setTimeout(confetti,450); if(amt>=100000){ setTimeout(confetti,900); setTimeout(confetti,1400); } navigator.vibrate?.(amt>=100000?[80,40,80,40,250]:60); }catch{}
 }
 (function snow(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
