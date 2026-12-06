@@ -835,28 +835,19 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
   /* ---- баннер на главной ---- */
   @media(prefers-reduced-motion:reduce){.adx *,#advModal *{animation:none!important}}
 
-/* ===== NEW YEAR 2027 · festive layer ===== */
-:root{--accent:#15803d;--accent2:#22c55e;--ruby:#b91c1c;--gold:#f5b942;--gold2:#fde68a;--frost:rgba(255,255,255,.78)}
-body:not(.adv-mode){background:radial-gradient(900px 480px at 50% -12%,rgba(254,202,202,.75),transparent 60%),radial-gradient(700px 420px at 105% 8%,rgba(186,230,253,.9),transparent 55%),radial-gradient(700px 480px at -10% 90%,rgba(187,247,208,.85),transparent 60%),#f4f8fb}
-.aurora i:nth-child(1){background:#fca5a5}.aurora i:nth-child(2){background:#bae6fd}.aurora i:nth-child(3){background:#fde68a}
-.card{background:var(--frost);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 10px 30px -10px rgba(127,29,29,.14),0 2px 6px rgba(15,23,42,.05)}
-.logo:before{content:"🎄";-webkit-text-fill-color:initial;margin-right:4px;display:inline-block;animation:nySway 3.5s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes nySway{50%{transform:rotate(8deg)}}
-.balance{background:linear-gradient(100deg,#7f1d1d,#b91c1c 35%,#15803d 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bankcard{background:radial-gradient(circle at 85% 8%,rgba(253,230,138,.35),transparent 38%),linear-gradient(135deg,#7f1d1d 0%,#b91c1c 38%,#166534 100%)!important;box-shadow:0 18px 40px -14px rgba(127,29,29,.6),0 0 0 1.5px rgba(245,185,66,.55) inset!important}
-.bankcard .brand:after{content:" ❄";color:var(--gold2)}
-button:not(.icon-btn):not(.back-btn):not(.pin-key):not(.pin-link):not(.secondary):not(.danger):not(.fab):not(.eye){box-shadow:0 8px 20px -8px rgba(21,128,61,.65),0 1px 0 rgba(255,255,255,.35) inset}
-input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(245,185,66,.22)!important}
-.nav{background:rgba(255,255,255,.88)!important;border-top:1px solid rgba(245,185,66,.35)}
-.nav button.active .ic{background:linear-gradient(135deg,#fee2e2,#fef3c7)!important}
-.nav button.active{color:var(--ruby)}
-.toast{border:1px solid rgba(245,185,66,.55)}
-#screen-transfer h1:after{content:"🎁";animation:nyBob 2s ease-in-out infinite}
+/* ===== MONO GREEN THEME ===== */
+:root{--accent:#16a34a;--accent2:#22c55e;--accent-soft:#dcfce7}
+body:not(.adv-mode){background:radial-gradient(900px 480px at 50% -12%,rgba(187,247,208,.8),transparent 60%),radial-gradient(700px 420px at 105% 8%,rgba(220,252,231,.9),transparent 55%),#f3faf6}
+.aurora i:nth-child(1){background:#86efac}.aurora i:nth-child(2){background:#bbf7d0}.aurora i:nth-child(3){background:#4ade80}
+.card{border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 10px 30px -12px rgba(22,101,52,.16),0 2px 6px rgba(15,23,42,.04)}
+button:not(.icon-btn):not(.back-btn):not(.pin-key):not(.pin-link):not(.secondary):not(.danger):not(.fab):not(.eye){box-shadow:0 8px 20px -8px rgba(22,163,74,.55),0 1px 0 rgba(255,255,255,.3) inset}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 4px rgba(34,197,94,.18)!important}
+.nav{background:rgba(255,255,255,.9)!important;border-top:1px solid rgba(22,163,74,.16)}
+.nav button.active .ic{background:var(--accent-soft)!important}
+.toast{border:1px solid rgba(34,197,94,.4)}
 @keyframes nyBob{50%{transform:translateY(-4px) rotate(-8deg)}}
-.ny-garland{position:fixed;top:0;left:0;right:0;height:46px;z-index:25;pointer-events:none}
-.ny-garland path{fill:none;stroke:#14532d;stroke-width:2}
-.ny-garland .b{animation:nyBlink 2.4s ease-in-out infinite;filter:drop-shadow(0 0 5px currentColor)}
-@keyframes nyBlink{0%,100%{opacity:1}50%{opacity:.35}}
+/* убрали новогодний декор: баннер, адвент, гирлянда, снег */
+.adv-banner,.nav button[data-nav="advent"],.ny-garland,#snow{display:none!important}
 /* transfer overlay */
 .tx-ov{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(600px 400px at 50% 0,rgba(185,28,28,.5),transparent 60%),radial-gradient(500px 400px at 50% 110%,rgba(22,101,52,.55),transparent 60%),#07101c;color:#fff;text-align:center;opacity:0;transition:opacity .35s}
 .tx-ov.on{display:flex;opacity:1}
@@ -878,7 +869,41 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
 .tx-ov.ok button,.tx-ov.bad button{display:block}
 .tx-ov.bad .tx-sum{display:none}
 @media (prefers-reduced-motion:reduce){.logo:before,.ny-garland .b,.tx-gift,#screen-transfer h1:after{animation:none}}
+
+/* ===== TERMINAL PRO ===== */
+.tq{width:auto!important;margin:0!important;padding:8px 12px!important;font-size:13px!important;border-radius:var(--radius-xs)!important}
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:10px 0;max-height:290px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tc{position:relative;padding:10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card2);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.tc:active{transform:scale(.97)}
+.tc b{display:block;font-size:13.5px;padding-right:20px;word-break:break-word}
+.tc .p{font-weight:800;color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums}
+.tc s{color:var(--muted);font-size:11px;margin-left:4px}
+.tc small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:11px;margin-top:2px}
+.tc .ed{position:absolute;top:2px;right:2px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:.6}
+.tc .bd{position:absolute;bottom:6px;right:6px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:99px}
+.pf{background:var(--card2);border-radius:var(--radius-sm);padding:10px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pf input{margin:0}
+.ti{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:8px}
+.ti .tn b{font-size:14px;word-break:break-word}.ti .tn small{display:block;color:var(--muted);font-size:11.5px}
+.ti .tcu{display:flex;gap:6px}.ti .tcu input{margin:0;padding:9px 10px;font-size:14px;min-width:0}.ti .tcu .iname{flex:2}.ti .tcu .iprice{flex:1}
+.ti .tr{display:flex;align-items:center;gap:6px;margin-top:6px}
+.ti .q{width:34px!important;height:34px;padding:0!important;margin:0!important;flex:0 0 34px;border-radius:var(--radius-xs);background:var(--card3);color:var(--text);box-shadow:none;font-size:18px}
+.ti .q.del{background:#fee2e2;color:var(--bad);margin-left:auto!important}
+.ti .qn{min-width:22px;text-align:center;font-weight:800}
+.ti .idisc{width:58px!important;flex:0 0 58px;margin:0!important;padding:8px 6px!important;font-size:13px!important;text-align:center}
+.ti .sum{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tsum{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0 0;font-variant-numeric:tabular-nums}
+.chip{width:auto!important;margin:0!important;padding:7px 12px!important;font-size:13px!important;border-radius:99px!important;background:var(--card3);color:var(--text);box-shadow:none}
+/* ===== LITE MODE: меньше лагов на телефонах ===== */
+html.lite .card,html.lite .header,html.lite .nav,html.lite .toast,html.lite .chat-header,html.lite .chat-input-bar,html.lite #modalRoot:before,html.lite #advModal,html.lite .adx-cd .sg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .card{background:var(--card,#fff)}
+html.lite .aurora,html.lite .veil:before{display:none!important}
+html.lite *,html.lite *:before,html.lite *:after{animation-iteration-count:1!important;animation-duration:.001s!important;filter:none!important;text-shadow:none!important}
+html.lite .spin svg{animation:spin .8s linear infinite!important}
+html.lite .tc-grid,html.lite .screen{will-change:auto}
+html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paused!important}
 </style>
+<script>(function(){var d=document.documentElement;try{var m=localStorage.getItem("nb_lite");var lite=m!==null?m==="1":(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4));if(lite)d.classList.add("lite")}catch(e){}document.addEventListener("visibilitychange",function(){d.classList.toggle("paused",document.hidden)})})()</script>
 </head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
@@ -1017,14 +1042,31 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
-          <h2>Новый чек</h2>
-          <div id="termItems"></div>
-          <button class="secondary" id="termAddItem">+ Добавить позицию</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h2 style="margin:0">Товары</h2>
+            <div style="display:flex;gap:6px"><button class="secondary small tq" id="liteBtn" title="Лёгкий режим: меньше эффектов, меньше лагов">⚡ Лёгкий</button><button class="small tq" id="prodNewBtn">+ Товар</button></div>
+          </div>
+          <input id="termSearch" placeholder="Поиск товара…" style="margin-top:10px">
+          <div id="prodForm" class="hidden pf">
+            <input id="pfName" placeholder="Название товара" maxlength="40">
+            <div style="display:flex;gap:8px"><input id="pfPrice" type="number" inputmode="numeric" placeholder="Цена, ₽"><input id="pfDisc" type="number" inputmode="numeric" placeholder="Скидка, %"></div>
+            <input id="pfDesc" placeholder="Описание (необязательно)" maxlength="120">
+            <div style="display:flex;gap:8px"><button class="small tq" id="pfSave">Сохранить</button><button class="secondary small tq" id="pfCancel">Отмена</button><button class="danger small tq hidden" id="pfDel">Удалить</button></div>
+          </div>
+          <div id="termCatalog" class="tc-grid"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h2 style="margin:0">Чек</h2><button class="secondary small tq" id="termClear">Очистить</button></div>
+          <div id="termItems" style="margin-top:8px"></div>
+          <button class="secondary" id="termAddItem">+ Своя позиция</button>
+          <div class="label" style="margin:12px 0 6px">Скидка на весь чек</div>
+          <div id="tdChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="chip" data-d="5">5%</button><button class="chip" data-d="10">10%</button><button class="chip" data-d="15">15%</button><button class="chip" data-d="20">20%</button><button class="chip" data-d="0">Нет</button></div>
+          <div style="display:flex;gap:8px"><input id="tdVal" type="number" inputmode="numeric" placeholder="Своя скидка" min="0" style="flex:1"><select id="tdType" style="flex:0 0 80px"><option value="pct">%</option><option value="rub">₽</option></select></div>
+          <div class="tsum"><span>Подытог</span><span id="termSub">0 ₽</span></div>
+          <div class="tsum" style="color:var(--accent)"><span>Скидка</span><span id="termDiscAmt">0 ₽</span></div>
           <div class="term-total" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:15px;font-weight:700;border-top:1.5px solid var(--border);margin-top:8px">
             <span>Итого</span>
             <span class="v" id="termTotal" style="color:var(--accent);font-size:20px;font-variant-numeric:tabular-nums">0 ₽</span>
           </div>
-          <input id="termComment" placeholder="Комментарий (необязательно)" style="margin-top:12px">
+          <input id="termComment" placeholder="Комментарий (необязательно)" style="margin-top:4px">
           <button id="terminalCreateBtn" class="success" style="margin-top:8px">Выставить счёт</button>
         </div>
 
@@ -1212,6 +1254,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
         <button class="secondary" id="pinSetupBtn">Установить ПИН-код</button>
         <button class="secondary hidden" id="lockNowBtn">Заблокировать сейчас</button>
         <button class="secondary hidden" id="pinRemoveBtn">Отключить ПИН-код</button>
+        <button class="secondary hidden" id="faceBtn">Включить Face ID</button>
       </div>
       <div class="card hidden" id="myQrCard">
         <h2>Мой QR</h2>
@@ -1271,11 +1314,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
   <div class="pin-sub" id="pinSub"></div>
   <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
   <div class="pin-pad"><button class="pin-key" data-k="1">1</button><button class="pin-key" data-k="2">2</button><button class="pin-key" data-k="3">3</button><button class="pin-key" data-k="4">4</button><button class="pin-key" data-k="5">5</button><button class="pin-key" data-k="6">6</button><button class="pin-key" data-k="7">7</button><button class="pin-key" data-k="8">8</button><button class="pin-key" data-k="9">9</button><span class="pin-key ghost"></span><button class="pin-key" data-k="0">0</button><button class="pin-key ghost" id="pinBack" aria-label="Стереть"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12a1 1 0 001-1V6a1 1 0 00-1-1zM17 9l-6 6M11 9l6 6"/></svg></button></div>
-  <div class="pin-links"><button class="pin-link hidden" id="pinSkip">Позже</button><button class="pin-link hidden" id="pinForgot">Забыли ПИН-код?</button></div>
+  <div class="pin-links"><button class="pin-link hidden" id="pinFace">Войти по Face ID</button><button class="pin-link hidden" id="pinSkip">Позже</button><button class="pin-link hidden" id="pinForgot">Забыли ПИН-код?</button></div>
 </div>
 <div id="txOv" class="tx-ov" role="dialog" aria-live="polite"><div class="tx-box">
-<div class="tx-orb"><svg viewBox="0 0 120 120"><defs><linearGradient id="txg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="tx-gift" id="txGift">🎁</div></div>
-<div class="tx-t" id="txT">Отправляем подарок…</div><div class="tx-s" id="txS"></div>
+<div class="tx-orb"><svg viewBox="0 0 120 120"><defs><linearGradient id="txg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="tx-gift" id="txGift">↗</div></div>
+<div class="tx-t" id="txT">Отправляем перевод…</div><div class="tx-s" id="txS"></div>
 <div class="tx-sum" id="txSum">0 ₽</div><div class="tx-bal" id="txBal"></div>
 <button id="txDone">Готово</button></div></div>
 <div id="toastRoot"></div>
@@ -1285,7 +1328,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getDatabase, ref, set, get, update, remove, onValue, runTransaction, push, query, orderByChild, limitToLast, serverTimestamp
+  getDatabase, ref, set, get, update, remove, onValue, runTransaction, push, query, orderByChild, limitToLast, serverTimestamp, equalTo
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -1376,6 +1419,11 @@ async function askConfirm(title, sub, okText="ОК", kind="danger"){
   });
 }
 
+const BIG_PAY = 500000;
+async function bigOk(amount, what){
+  if(!(amount>=BIG_PAY)) return true;
+  return askConfirm("Крупная сумма: "+amount.toLocaleString("ru-RU")+" ₽", (what||"")+". Проверь сумму и получателя — отменить после подтверждения нельзя.", "Да, подтверждаю", "success");
+}
 function confetti(){
   const canvas = $("confetti");
   canvas.style.display = "block";
@@ -2233,7 +2281,7 @@ function openOpDetail(op){
   let receiptHtml = "";
   if(op.receipt && op.receipt.items && op.receipt.items.length){
     receiptHtml = `<div class="receipt" style="background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(op.receipt.shopName||"Магазин")}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(op.ts)}</div></div>
-      ${op.receipt.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}
+      ${op.receipt.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}${discRow(receipt)}
       <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${(op.receipt.total||0).toLocaleString("ru-RU")} ₽</span></div></div>`;
   }
   openModal(`<h3>${op.amount>0?"Зачисление":"Списание"}</h3>
@@ -2266,6 +2314,7 @@ $("transferBtn").onclick = async () => {
     if(rec.blocked) return $("transferMsg").textContent="Карта заблокирована";
     if((currentUser.balance??0)<amount) return $("transferMsg").textContent="Недостаточно средств";
     if(txBusy) return; txBusy=true;
+    if(!await bigOk(amount,"Перевод на карту …"+cardTo.slice(-4))){ txBusy=false; return; }
     const ov=$("txOv"); txOpen(ov,rec.login,amount);
     await new Promise(r=>setTimeout(r,3000));
     const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
@@ -2336,7 +2385,7 @@ $("promoBtn").onclick = async () => {
 };
 
 /* ===== SHOP / TERMINAL ===== */
-let termItems = [{name:"",qty:1,price:0}];
+let termItems = [], catalog = [], termDisc = {t:"pct",v:0}, prodEditId = null;
 async function loadShopForUser(user){
   if(unsubInvoice){ unsubInvoice(); unsubInvoice=null; }
   if(unsubInvoicesList){ unsubInvoicesList(); unsubInvoicesList=null; }
@@ -2366,38 +2415,104 @@ $("shopCloseBtn").onclick = async () => {
   currentShop = null; show($("shopNotOpened")); hide($("shopOpened"));
   toast("Терминал закрыт", "info");
 };
-function renderTermItems(){
-  const box = $("termItems");
-  if(!termItems.length) termItems = [{name:"",qty:1,price:0}];
-  box.innerHTML = termItems.map((it,i)=>`
-    <div class="term-item" data-i="${i}" style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
-      <input class="iname" placeholder="Название" value="${escapeHtml(it.name)}" style="flex:2;min-width:0;margin:0;padding:10px 12px;font-size:14px">
-      <input class="iqty" type="number" inputmode="numeric" placeholder="Кол" value="${it.qty||1}" min="1" style="flex:0 0 56px;text-align:center;margin:0;padding:10px 12px;font-size:14px">
-      <input class="iprice" type="number" inputmode="numeric" placeholder="Цена" value="${it.price||""}" style="flex:1;min-width:0;margin:0;padding:10px 12px;font-size:14px">
-      <button class="del" data-del="${i}" aria-label="Удалить" style="width:34px;height:34px;padding:0;border-radius:var(--radius-xs);flex-shrink:0;background:#fee2e2;color:var(--bad);box-shadow:none;font-size:16px">×</button>
-    </div>`).join("");
-  box.querySelectorAll(".term-item").forEach(row=>{
-    const i = parseInt(row.dataset.i);
-    row.querySelector(".iname").oninput = e => { termItems[i].name = e.target.value; };
-    row.querySelector(".iqty").oninput = e => { termItems[i].qty = Math.max(1, parseInt(e.target.value)||1); updateTermTotal(); };
-    row.querySelector(".iprice").oninput = e => { termItems[i].price = Math.max(0, parseInt(e.target.value)||0); updateTermTotal(); };
-    row.querySelector(".del").onclick = () => {
-      if(termItems.length <= 1){ termItems[0] = {name:"",qty:1,price:0}; }
-      else termItems.splice(i,1);
-      renderTermItems();
-    };
-  });
+const mny = n => (n||0).toLocaleString("ru-RU")+" ₽";
+const unitOf = it => Math.max(0, Math.round(it.price*(1-Math.min(100,it.disc||0)/100)));
+function calcTerm(){
+  const sub = termItems.reduce((s,it)=> s+it.qty*unitOf(it), 0);
+  const d = termDisc.t==="pct" ? Math.round(sub*Math.min(100,termDisc.v)/100) : Math.min(sub,termDisc.v);
+  return {sub, d, total: sub-d};
+}
+function discRow(o){ return o && o.discount ? `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;color:var(--accent)"><span>${escapeHtml(o.discountLabel||"Скидка")}</span><b>−${o.discount.toLocaleString("ru-RU")} ₽</b></div>` : ""; }
+function updateTermTotal(){
+  const c = calcTerm();
+  $("termTotal").textContent = mny(c.total); $("termSub").textContent = mny(c.sub);
+  $("termDiscAmt").textContent = c.d ? "−"+mny(c.d) : "0 ₽";
+}
+function renderCatalog(){
+  const q = ($("termSearch").value||"").trim().toLowerCase();
+  const list = catalog.filter(p => !q || (p.name+" "+(p.desc||"")).toLowerCase().includes(q));
+  $("termCatalog").innerHTML = list.length ? list.map(p=>`<div class="tc" data-pid="${p.id}"><span class="ed" data-ed="${p.id}">✎</span>${p.disc?`<span class="bd">−${p.disc}%</span>`:""}<b>${escapeHtml(p.name)}</b><span class="p">${mny(Math.round(p.price*(1-(p.disc||0)/100)))}</span>${p.disc?`<s>${mny(p.price)}</s>`:""}${p.desc?`<small>${escapeHtml(p.desc)}</small>`:""}</div>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">${catalog.length?"Ничего не найдено":"Добавь первый товар кнопкой «+ Товар»"}</div>`;
+}
+function renderCart(){
+  $("termItems").innerHTML = termItems.length ? termItems.map((it,i)=>`<div class="ti" data-i="${i}">${it.custom
+    ? `<div class="tcu"><input class="iname" placeholder="Название" value="${escapeHtml(it.name)}"><input class="iprice" type="number" inputmode="numeric" placeholder="Цена" value="${it.price||""}"></div>`
+    : `<div class="tn"><b>${escapeHtml(it.name)}</b>${it.desc?`<small>${escapeHtml(it.desc)}</small>`:""}</div>`}<div class="tr"><button class="q" data-a="-">−</button><span class="qn">${it.qty}</span><button class="q" data-a="+">+</button><input class="idisc" type="number" inputmode="numeric" placeholder="%" min="0" max="100" value="${it.disc||""}"><span class="sum">${mny(it.qty*unitOf(it))}</span><button class="q del" data-a="x">×</button></div></div>`).join("")
+    : `<div class="empty">Нажми на товар выше, чтобы добавить в чек</div>`;
   updateTermTotal();
 }
-function updateTermTotal(){
-  const total = termItems.reduce((s,it)=> s + (it.qty||0)*(it.price||0), 0);
-  $("termTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
+function renderTermItems(){
+  catalog = Object.values((currentShop&&currentShop.catalog)||{}).sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+  renderCatalog(); renderCart();
 }
+function termReset(){
+  termItems = []; termDisc = {t:"pct",v:0};
+  $("termComment").value = ""; $("tdVal").value = ""; $("tdType").value = "pct"; renderCart();
+}
+$("termCatalog").addEventListener("click", e => {
+  const ed = e.target.closest("[data-ed]"); if(ed) return openProdForm(ed.dataset.ed);
+  const t = e.target.closest("[data-pid]"); if(!t) return;
+  const p = catalog.find(x=>x.id===t.dataset.pid); if(!p) return;
+  const ex = termItems.find(it=>it.pid===p.id);
+  if(ex) ex.qty++; else termItems.push({pid:p.id,name:p.name,desc:p.desc||"",qty:1,price:p.price,disc:p.disc||0});
+  renderCart(); if(navigator.vibrate) navigator.vibrate(8);
+});
+let termSearchT; $("termSearch").addEventListener("input", () => { clearTimeout(termSearchT); termSearchT = setTimeout(renderCatalog,120); });
+$("termItems").addEventListener("input", e => {
+  const row = e.target.closest(".ti"); if(!row) return;
+  const it = termItems[+row.dataset.i], v = e.target.value, c = e.target.classList;
+  if(c.contains("iname")) it.name = v;
+  else if(c.contains("iprice")) it.price = Math.max(0,parseInt(v)||0);
+  else if(c.contains("idisc")) it.disc = Math.min(100,Math.max(0,parseInt(v)||0));
+  row.querySelector(".sum").textContent = mny(it.qty*unitOf(it)); updateTermTotal();
+});
+$("termItems").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if(!b) return;
+  const i = +b.closest(".ti").dataset.i, it = termItems[i], a = b.dataset.a;
+  if(a==="+") it.qty++; else if(a==="-" && it.qty>1) it.qty--; else termItems.splice(i,1);
+  renderCart();
+});
 $("termAddItem").onclick = () => {
-  termItems.push({name:"",qty:1,price:0}); renderTermItems();
-  const rows = $("termItems").querySelectorAll(".term-item");
-  const last = rows[rows.length-1];
-  last && last.querySelector(".iname").focus();
+  termItems.push({custom:true,name:"",desc:"",qty:1,price:0,disc:0}); renderCart();
+  const n = $("termItems").querySelectorAll(".iname"); n.length && n[n.length-1].focus();
+};
+$("termClear").onclick = termReset;
+const syncDisc = () => { termDisc = {t:$("tdType").value, v:Math.max(0,parseInt($("tdVal").value)||0)}; updateTermTotal(); };
+$("tdVal").oninput = syncDisc; $("tdType").onchange = syncDisc;
+$("tdChips").onclick = e => { const b = e.target.closest("[data-d]"); if(!b) return; $("tdType").value = "pct"; $("tdVal").value = b.dataset.d==="0" ? "" : b.dataset.d; syncDisc(); };
+function openProdForm(id){
+  prodEditId = id||null; const p = catalog.find(x=>x.id===id)||{};
+  $("pfName").value = p.name||""; $("pfPrice").value = p.price||""; $("pfDisc").value = p.disc||""; $("pfDesc").value = p.desc||"";
+  $("pfDel").classList.toggle("hidden",!id); show($("prodForm")); $("pfName").focus();
+}
+$("prodNewBtn").onclick = () => openProdForm();
+$("pfCancel").onclick = () => hide($("prodForm"));
+$("pfSave").onclick = async () => {
+  const name = $("pfName").value.trim(), price = parseInt($("pfPrice").value)||0;
+  if(!name || price<=0) return toast("Нужны название и цена","bad");
+  const id = prodEditId || ("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  const p = {id,name,price,disc:Math.min(90,Math.max(0,parseInt($("pfDisc").value)||0)),desc:$("pfDesc").value.trim().slice(0,120)};
+  try{
+    await set(ref(db,`shops/${currentUser.login}/catalog/${id}`), p);
+    const k = catalog.findIndex(x=>x.id===id); if(k>=0) catalog[k]=p; else catalog.push(p);
+    catalog.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+    currentShop.catalog = Object.fromEntries(catalog.map(x=>[x.id,x]));
+    hide($("prodForm")); renderCatalog(); toast("Товар сохранён");
+  }catch(e){ toast("Ошибка: "+e.message,"bad"); }
+};
+$("pfDel").onclick = async () => {
+  if(!prodEditId || !await askConfirm("Удалить товар?","Из каталога пропадёт, старые чеки не изменятся.","Удалить")) return;
+  try{
+    await remove(ref(db,`shops/${currentUser.login}/catalog/${prodEditId}`));
+    catalog = catalog.filter(x=>x.id!==prodEditId); currentShop.catalog = Object.fromEntries(catalog.map(x=>[x.id,x]));
+    hide($("prodForm")); renderCatalog();
+  }catch(e){ toast("Ошибка: "+e.message,"bad"); }
+};
+$("liteBtn").onclick = () => {
+  const on = !document.documentElement.classList.contains("lite");
+  document.documentElement.classList.toggle("lite",on);
+  try{ localStorage.setItem("nb_lite",on?"1":"0"); }catch{}
+  toast(on?"Лёгкий режим включён":"Лёгкий режим выключен","info");
 };
 function genPayCode(){
   const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s="";
@@ -2406,15 +2521,17 @@ function genPayCode(){
 }
 $("terminalCreateBtn").onclick = async () => {
   if(!currentShop) return;
-  const items = termItems.map(it=>({name:(it.name||"").trim(), qty:Math.max(1,it.qty||1), price:Math.max(0,it.price||0)})).filter(it=>it.name && it.price>0);
-  if(!items.length) return toast("Добавь хотя бы одну позицию с ценой", "bad");
-  const amount = items.reduce((s,it)=> s + it.qty*it.price, 0);
-  const comment = $("termComment").value.trim();
-  const code = genPayCode();
-  const inv = { code, amount, shop: currentUser.login, shopName: currentShop.name, items, comment, createdAt: Date.now(), expiresAt: Date.now()+10*60*1000, status: "pending" };
-  await set(ref(db,`invoices/${code}`), inv);
-  activeInvoice = inv; renderInvoice(inv); listenInvoice(code);
-  toast("Счёт выставлен");
+  const rows = termItems.filter(it=>(it.name||"").trim() && unitOf(it)>0);
+  if(!rows.length) return toast("Добавь хотя бы одну позицию с ценой","bad");
+  const c = calcTerm(); if(c.total<=0) return toast("Итог должен быть больше 0","bad");
+  const items = rows.map(it=>{ const o={name:it.name.trim(),qty:it.qty,price:unitOf(it)}; if(it.desc) o.desc=it.desc; if(it.disc){ o.disc=it.disc; o.origPrice=it.price; } return o; });
+  const comment = $("termComment").value.trim(), code = genPayCode();
+  const inv = { code, amount:c.total, shop:currentUser.login, shopName:currentShop.name, items, comment, createdAt:Date.now(), expiresAt:Date.now()+10*60*1000, status:"pending" };
+  if(c.d){ inv.subtotal=c.sub; inv.discount=c.d; inv.discountLabel = termDisc.t==="pct" ? `Скидка ${termDisc.v}%` : "Скидка"; }
+  const btn = $("terminalCreateBtn"); btn.disabled = true;
+  try{ await set(ref(db,`invoices/${code}`), inv); activeInvoice = inv; renderInvoice(inv); listenInvoice(code); toast("Счёт выставлен"); }
+  catch(e){ toast("Ошибка: "+e.message,"bad"); }
+  btn.disabled = false;
 };
 function renderInvoice(inv){
   show($("terminalInvoice"));
@@ -2457,7 +2574,7 @@ function listenInvoice(code){
       confetti(); toast("Платёж получен");
       addNotification({title:"Оплата получена", text:`${inv.paidBy||""} оплатил ${inv.amount.toLocaleString("ru-RU")} ₽ · ${inv.shopName}`, kind:"payment"});
       activeInvoice = null; hide($("terminalInvoice"));
-      termItems = [{name:"",qty:1,price:0}]; $("termComment").value = ""; renderTermItems();
+      termReset();
     } else if(inv.status === "cancelled" || inv.status === "expired"){
       if(invoiceTimerInterval) clearInterval(invoiceTimerInterval);
       $("invoiceStatus").textContent = inv.status === "expired" ? "Истёк" : "Отменён";
@@ -2474,7 +2591,7 @@ $("terminalCancelBtn").onclick = async () => {
 };
 function loadPaidInvoices(){
   if(unsubInvoicesList) unsubInvoicesList();
-  unsubInvoicesList = onValue(ref(db,"invoices"), snap => {
+  unsubInvoicesList = onValue(query(ref(db,"invoices"), orderByChild("shop"), equalTo(currentUser.login)), snap => {
     const box = $("paidInvoicesList"); if(!box) return;
     const data = snap.val() || {};
     const mine = Object.values(data).filter(i => i.shop === currentUser.login && (i.status === "paid" || i.status === "refunded")).sort((a,b)=> (b.paidAt||0)-(a.paidAt||0)).slice(0,20);
@@ -2494,7 +2611,7 @@ function openOpDetailInvoice(inv){
   if(!inv) return;
   const receiptHtml = inv.items && inv.items.length ? `
     <div class="receipt" style="background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(inv.shopName||"")}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(inv.paidAt||inv.createdAt)}</div></div>
-      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}
+      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}${discRow(inv)}
       <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${(inv.amount||0).toLocaleString("ru-RU")} ₽</span></div></div>` : "";
   openModal(`<h3>Счёт ${escapeHtml(inv.code)}</h3>
     <div class="modal-sub">${inv.status === "paid" ? "Оплачен" : inv.status === "refunded" ? "Возвращён" : inv.status}</div>
@@ -2554,20 +2671,27 @@ async function lookupInvoice(code){
   const prev = $("payReceiptPreview");
   if(inv.items && inv.items.length){
     prev.innerHTML = `<div class="receipt" style="margin-top:0;background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(inv.shopName)}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(inv.createdAt)}</div></div>
-      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}
+      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}${discRow(inv)}
       <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${inv.amount.toLocaleString("ru-RU")} ₽</span></div></div>`;
   } else prev.innerHTML = "";
   show($("payLookupResult"));
 }
+let payBusy = false;
 $("payConfirmBtn").onclick = async () => {
-  if(!pendingInvoice) return;
-  const inv = pendingInvoice;
+  if(!pendingInvoice || payBusy) return;
+  payBusy = true; const payBtn = $("payConfirmBtn"); payBtn.disabled = true;
+  const inv = pendingInvoice; let locked = false, charged = false;
   $("payLookupMsg").textContent=""; $("payLookupMsg").className="error";
   try{
+    if(!await bigOk(inv.amount,"Оплата: "+inv.shopName)) return;
+    const lock = await runTransaction(ref(db,`invoices/${inv.code}/status`), c=>c==="pending"?"paying":undefined);
+    if(!lock.committed){ pendingInvoice=null; hide($("payLookupResult")); return $("payLookupMsg").textContent="Счёт уже оплачен или недоступен"; }
+    locked = true;
     const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
       const v=c??0; if(v<inv.amount) return; return v-inv.amount;
     });
-    if(!tx.committed) return $("payLookupMsg").textContent="Мало средств";
+    if(!tx.committed){ await set(ref(db,`invoices/${inv.code}/status`),"pending"); locked=false; return $("payLookupMsg").textContent="Мало средств"; }
+    charged = true;
     await runTransaction(ref(db,`users/${inv.shop}/balance`), c=>(c??0)+inv.amount);
     await update(ref(db,`invoices/${inv.code}`),{status:"paid",paidAt:Date.now(),paidBy:currentUser.login});
     await set(ref(db,`transfers/${Date.now()}_shop_${currentUser.login}`),{
@@ -2584,7 +2708,10 @@ $("payConfirmBtn").onclick = async () => {
     $("payLookupMsg").textContent=`Оплачено ${inv.amount} ₽`;
     hide($("payLookupResult")); $("payCodeInput").value="";
     pendingInvoice=null; confetti(); toast("Оплата прошла");
-  }catch(e){ $("payLookupMsg").textContent="Ошибка: "+e.message; }
+  }catch(e){
+    if(locked && !charged){ try{ await set(ref(db,`invoices/${inv.code}/status`),"pending"); }catch{} }
+    $("payLookupMsg").textContent="Ошибка: "+e.message;
+  }finally{ payBusy = false; payBtn.disabled = false; }
 };
 
 /* ===== QR SCANNER ===== */
@@ -2747,6 +2874,9 @@ function openPin(ctx){
   $("pinDots").classList.remove("ok","shake");
   pinTexts(); pinDots();
   const el = $("pinScreen"); el.classList.remove("out"); el.classList.add("show");
+  const canFace = ctx.mode === "unlock" && pinCtx.tries < PIN_MAX && !!localStorage.getItem(FACE_KEY(u.login));
+  $("pinFace").classList.toggle("hidden", !canFace);
+  if(canFace) setTimeout(() => { if(pinCtx && pinCtx.mode === "unlock") $("pinFace").click(); }, 400);
   if(pinCtx.tries >= PIN_MAX) pinTooMany();
 }
 function closePin(){
@@ -2854,6 +2984,7 @@ function refreshSecurityUI(){
   $("pinSetupBtn").textContent = has ? "Сменить ПИН-код" : "Установить ПИН-код";
   $("pinRemoveBtn").classList.toggle("hidden", !has);
   $("lockNowBtn").classList.toggle("hidden", !has);
+  refreshFaceUI();
 }
 $("pinSetupBtn").onclick = () => {
   if(!currentUser) return;
@@ -2863,11 +2994,54 @@ $("pinSetupBtn").onclick = () => {
 $("pinRemoveBtn").onclick = () => {
   if(!currentUser) return;
   openPin({mode:"verify", user:currentUser, canCancel:true, sub:"Подтвердите отключение ПИН-кода", onSuccess: async () => {
-    try{ await update(ref(db, `users/${currentUser.login}`), {pinHash:null}); delete currentUser.pinHash; refreshSecurityUI(); toast("ПИН-код отключён", "info"); }
+    try{ await update(ref(db, `users/${currentUser.login}`), {pinHash:null}); delete currentUser.pinHash; localStorage.removeItem(FACE_KEY(currentUser.login)); refreshSecurityUI(); toast("ПИН-код отключён", "info"); }
     catch(e){ toast("Ошибка: " + e.message, "bad"); }
   }});
 };
 $("lockNowBtn").onclick = lockNow;
+
+/* ===== Face ID / отпечаток (WebAuthn, нужен HTTPS) ===== */
+const FACE_KEY = l => "nb_face_" + l;
+const b64enc = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const b64dec = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function faceSupported(){
+  try{ return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }catch{ return false; }
+}
+async function refreshFaceUI(){
+  const btn = $("faceBtn"); if(!btn) return;
+  const ok = !!(currentUser && currentUser.pinHash) && await faceSupported();
+  btn.classList.toggle("hidden", !ok);
+  btn.textContent = currentUser && localStorage.getItem(FACE_KEY(currentUser.login)) ? "Отключить Face ID" : "Включить Face ID";
+}
+async function faceVerify(login){
+  const id = localStorage.getItem(FACE_KEY(login)); if(!id) return false;
+  try{
+    await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)), allowCredentials:[{type:"public-key", id:b64dec(id), transports:["internal"]}], userVerification:"required", timeout:60000}});
+    return true;
+  }catch{ return false; }
+}
+$("faceBtn").onclick = async () => {
+  const u = currentUser; if(!u) return;
+  if(localStorage.getItem(FACE_KEY(u.login))){ localStorage.removeItem(FACE_KEY(u.login)); refreshFaceUI(); return toast("Face ID отключён","info"); }
+  try{
+    const cred = await navigator.credentials.create({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)), rp:{name:"NeoBank"},
+      user:{id:new TextEncoder().encode(u.login), name:u.login, displayName:u.login},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:"platform", userVerification:"required", residentKey:"discouraged"}, timeout:60000}});
+    localStorage.setItem(FACE_KEY(u.login), b64enc(cred.rawId));
+    refreshFaceUI(); toast("Face ID включён"); confetti();
+  }catch(e){ toast("Не удалось включить Face ID","bad"); }
+};
+$("pinFace").onclick = async () => {
+  const c = pinCtx; if(!c || c.busy || c.mode !== "unlock") return;
+  c.busy = true;
+  const ok = await faceVerify(c.user.login);
+  if(pinCtx !== c) return;
+  if(ok){ localStorage.removeItem(triesKey(c.user.login)); pinSuccess(() => c.onSuccess && c.onSuccess(), c.chain); }
+  else c.busy = false;
+};
+
 
 /* вход: показать пароль, Enter, подсказки */
 $("authEye").onclick = () => { const i = $("authPassword"), s = i.type === "password"; i.type = s ? "text" : "password"; $("authEye").classList.toggle("on", s); };
@@ -3067,6 +3241,7 @@ $("kpSend").onclick=async()=>{
 $("kpBack").onclick=()=>{ $("kpStep2").style.display="none"; $("kpStep1").style.display=""; kpMsg(""); };
 $("kpNotif").onclick=()=>go("notifications");
 $("kpPay").onclick=async()=>{
+  if(typeof kpOrder!=="undefined" && kpOrder && !await bigOk(kpOrder.amount,"Оплата заказа")) return;
   const code=$("kpCode").value.trim(); if(!/^\d{6}$/.test(code)) return kpMsg("Введи 6 цифр кода"); $("kpPay").disabled=true;
   let locked=false;
   try{
@@ -3091,29 +3266,14 @@ $("kpPay").onclick=async()=>{
   }catch(e){ kpMsg("Ошибка: "+e.message); if(locked) try{ await set(ref(db,`orders/${kpOrderId}/status`),"new"); }catch{} }
   finally{ $("kpPay").disabled=false; }
 };
-(function snow(){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const c=document.createElement("canvas"); c.id="snow"; document.body.appendChild(c); const x=c.getContext("2d"); let W,H; const dpr=Math.min(window.devicePixelRatio||1,2);
-  const fit=()=>{ W=innerWidth; H=innerHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }; fit(); addEventListener("resize",fit);
-  const f=Array.from({length:120},()=>{ const z=Math.random(); return {x:Math.random()*W,y:Math.random()*H,z,r:.7+z*1.7,v:.25+z*1.15,p:Math.random()*6,s:.004+Math.random()*.012}; });
-  (function loop(t){
-    x.clearRect(0,0,W,H);
-    const night=document.body.classList.contains("adv-mode"), wind=Math.sin(t/4200)*.4;
-    x.shadowColor=night?"rgba(180,210,255,.9)":"rgba(70,100,150,.5)"; x.shadowBlur=night?6:2.5;
-    f.forEach(o=>{
-      o.p+=o.s*3; o.y+=o.v; o.x+=Math.sin(o.p)*.55*o.z+wind*o.z;
-      if(o.y>H+6){ o.y=-6; o.x=Math.random()*W; } if(o.x>W+6) o.x=-6; if(o.x<-6) o.x=W+6;
-      x.fillStyle=`rgba(255,255,255,${(.4+o.z*.55).toFixed(2)})`; x.beginPath(); x.arc(o.x,o.y,o.r,0,7); x.fill();
-    });
-    requestAnimationFrame(loop); })(0);
-})();
+
 
 /* ===== NEW YEAR: transfer overlay + garland ===== */
 let txBusy=false;
 const rubTx=n=>n.toLocaleString("ru-RU")+" ₽";
 function txOpen(ov,to,amount){
   ov.className="tx-ov on"; void ov.offsetWidth; ov.classList.add("go");
-  $("txGift").textContent="🎁"; $("txT").textContent="Отправляем подарок…";
+  $("txGift").textContent="🎁"; $("txT").textContent="Отправляем перевод…";
   $("txS").textContent="Получатель: "+to; $("txSum").textContent=rubTx(amount); $("txBal").textContent="Подождите 3 секунды…"; vibrate(20);
 }
 function txEnd(ov,ok,info,amount,nb){
@@ -3126,14 +3286,6 @@ function txEnd(ov,ok,info,amount,nb){
   }else{ $("txT").textContent="Не получилось"; $("txS").textContent=info; $("txBal").textContent=""; vibrate([15,40,15]); }
 }
 $("txDone").onclick=()=>{ $("txOv").className="tx-ov"; go("home"); };
-(function garland(){
-  const cols=["#ef4444","#f5b942","#22c55e","#60a5fa","#f472b6"], W=400, N=10, w=W/N; let p="M0 4", b="";
-  for(let i=0;i<N;i++){ const x0=i*w; p+=` Q${x0+w/2} 26 ${x0+w} 4`;
-    for(const t of [.3,.7]){ const x=x0+w*t, y=4+2*(1-t)*t*22, c=cols[(i*2+(t>.5?1:0))%5];
-      b+=`<circle class="b" cx="${x.toFixed(1)}" cy="${(y+7).toFixed(1)}" r="4.2" fill="${c}" style="color:${c};animation-delay:${((i*7+t*10)%24/10).toFixed(1)}s"/>`; } }
-  const d=document.createElement("div"); d.className="ny-garland";
-  d.innerHTML=`<svg viewBox="0 0 ${W} 46" preserveAspectRatio="none" width="100%" height="46"><path d="${p}"/>${b}</svg>`; document.body.appendChild(d);
-})();
 </script>
 </body>
 </html>
