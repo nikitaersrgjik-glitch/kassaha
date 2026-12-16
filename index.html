@@ -3287,5 +3287,57 @@ function txEnd(ov,ok,info,amount,nb){
 }
 $("txDone").onclick=()=>{ $("txOv").className="tx-ov"; go("home"); };
 </script>
+
+<style>
+  /* Только визуальная защита от обычного копирования интерфейса */
+  #nb-copy-warning {
+    position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    z-index: 2147483647; padding: 13px 20px; border-radius: 14px;
+    background: #171717; color: #fff; font: 600 14px/1.35 Inter, sans-serif;
+    box-shadow: 0 8px 30px #0005; transition: .18s ease;
+  }
+  #nb-copy-warning.nb-show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<div id="nb-copy-warning" role="status" aria-live="polite">Нельзя копировать</div>
+<script>
+(() => {
+  let timer;
+  const notice = () => {
+    const el = document.getElementById("nb-copy-warning");
+    if (!el) return;
+    el.classList.add("nb-show");
+    clearTimeout(timer);
+    timer = setTimeout(() => el.classList.remove("nb-show"), 1600);
+  };
+
+  // Блокирует обычное копирование/вырезание текста со страницы.
+  document.addEventListener("copy", e => {
+    e.preventDefault();
+    notice();
+  }, true);
+  document.addEventListener("cut", e => {
+    e.preventDefault();
+    notice();
+  }, true);
+
+  // Блокирует контекстное меню страницы и стандартные горячие клавиши копирования.
+  document.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    notice();
+  }, true);
+  document.addEventListener("keydown", e => {
+    const key = (e.key || "").toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    if ((mod && ["c", "x"].includes(key)) || key === "f12" ||
+        (mod && e.shiftKey && ["i", "j", "c"].includes(key))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      notice();
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
