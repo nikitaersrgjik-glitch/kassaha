@@ -906,6 +906,65 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
 <script>(function(){var d=document.documentElement;try{var m=localStorage.getItem("nb_lite");var lite=m!==null?m==="1":(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4));if(lite)d.classList.add("lite")}catch(e){}document.addEventListener("visibilitychange",function(){d.classList.toggle("paused",document.hidden)})})()</script>
 </head>
 <body>
+
+<style>
+#nb-closure-banner{
+  position:sticky;top:0;z-index:99999;width:100%;box-sizing:border-box;
+  padding:12px 16px;text-align:center;color:#fff;
+  background:linear-gradient(110deg,#991b1b,#dc2626 55%,#7f1d1d);
+  border-bottom:1px solid #fecaca;box-shadow:0 5px 18px #7f1d1d30;
+  font-family:Inter,Arial,sans-serif;
+}
+#nb-closure-banner .nbc-title{font-size:14px;font-weight:800;letter-spacing:.2px}
+#nb-closure-banner .nbc-sub{font-size:11px;opacity:.85;margin-top:3px}
+#nb-closure-timer{display:flex;justify-content:center;gap:8px;margin-top:9px}
+#nb-closure-timer .nbc-unit{
+  min-width:48px;padding:6px 8px;border-radius:10px;
+  background:#ffffff1c;border:1px solid #ffffff35;
+}
+#nb-closure-timer strong{display:block;font-size:20px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+#nb-closure-timer small{display:block;margin-top:3px;font-size:9px;opacity:.85}
+@media(max-width:420px){
+  #nb-closure-banner{padding:10px 8px}
+  #nb-closure-banner .nbc-title{font-size:12px}
+  #nb-closure-timer{gap:5px}
+  #nb-closure-timer .nbc-unit{min-width:42px;padding:6px 5px}
+  #nb-closure-timer strong{font-size:18px}
+}
+</style>
+<div id="nb-closure-banner" role="status" aria-live="polite">
+  <div class="nbc-title">⚠️ NeoBank прекращает своё существование 22.12.2026 в 13:00</div>
+  <div class="nbc-sub">До закрытия проекта осталось:</div>
+  <div id="nb-closure-timer">
+    <div class="nbc-unit"><strong id="nbc-days">—</strong><small>дней</small></div>
+    <div class="nbc-unit"><strong id="nbc-hours">—</strong><small>часов</small></div>
+    <div class="nbc-unit"><strong id="nbc-minutes">—</strong><small>минут</small></div>
+    <div class="nbc-unit"><strong id="nbc-seconds">—</strong><small>секунд</small></div>
+  </div>
+</div>
+<script>
+(() => {
+  const deadline = new Date(2026, 11, 22, 13, 0, 0).getTime();
+  const ids = ["nbc-days","nbc-hours","nbc-minutes","nbc-seconds"];
+  const update = () => {
+    let left = Math.max(0, deadline - Date.now());
+    const values = [
+      Math.floor(left / 86400000),
+      Math.floor((left % 86400000) / 3600000),
+      Math.floor((left % 3600000) / 60000),
+      Math.floor((left % 60000) / 1000)
+    ];
+    ids.forEach((id, i) => document.getElementById(id).textContent = String(values[i]).padStart(2,"0"));
+    if (deadline <= Date.now()) {
+      document.querySelector("#nb-closure-banner .nbc-sub").textContent = "NeoBank прекратил своё существование.";
+      document.getElementById("nb-closure-timer").style.display = "none";
+    }
+  };
+  update();
+  setInterval(update, 1000);
+})();
+</script>
+
 <div class="aurora"><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#16a34a"/><stop offset="1" stop-color="#065f46"/></linearGradient><linearGradient id="nbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <symbol id="nb-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="19" fill="url(#nbg)"/><rect width="64" height="30" rx="19" fill="url(#nbs)"/><path d="M21 45V19l22 26V19" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="17" r="3.2" fill="#bbf7d0"/></symbol></svg>
