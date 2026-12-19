@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#07130f">
-<meta name="description" content="NeoBank — цифровой банк и карта лояльности NeoBank Market">
+<meta name="theme-color" content="#f5f7fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="NeoBank">
-<title>NeoBank — цифровой банк</title>
+<title>NeoBank v3.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -639,6 +638,18 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
 .pin-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 @media(max-height:720px){#pinScreen{--k:64px}.pin-pad{gap:10px 20px}.pin-av{width:56px;height:56px;font-size:24px}.pin-title{font-size:21px;margin-top:10px}.pin-dots{margin:16px 0}.pin-key{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* NeoBank global site mode */
+#siteMaintenance{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(900px 520px at 50% -10%,rgba(245,158,11,.16),transparent 65%),linear-gradient(145deg,#07111f,#101827 58%,#172033);color:#f8fafc;text-align:center;overflow:auto}
+#siteMaintenance.show{display:flex}
+#siteMaintenance .maint-card{width:100%;max-width:460px;padding:34px 25px;border:1px solid rgba(255,255,255,.1);border-radius:28px;background:rgba(255,255,255,.055);box-shadow:0 24px 80px rgba(0,0,0,.32);backdrop-filter:blur(18px)}
+#siteMaintenance .maint-icon{width:76px;height:76px;margin:0 auto 24px;border-radius:24px;display:grid;place-items:center;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.25);color:#fbbf24;font-size:34px}
+#siteMaintenance .maint-kicker{font-size:11px;letter-spacing:2.2px;font-weight:800;color:#fbbf24;text-transform:uppercase;margin-bottom:13px}
+#siteMaintenance h1{font-size:clamp(25px,7vw,34px);line-height:1.16;letter-spacing:-1px;margin-bottom:14px}
+#siteMaintenance .maint-message{font-size:15px;line-height:1.7;color:#b8c3d4;white-space:pre-wrap;overflow-wrap:anywhere}
+#siteMaintenance .maint-line{height:1px;background:rgba(255,255,255,.1);margin:27px 0 18px}
+#siteMaintenance .maint-foot{font-size:12px;color:#7f8da3}
+
 </style>
 </head>
 <body>
@@ -652,7 +663,7 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <div class="header-spacer" id="headerSpacer"></div>
-    <div class="logo" id="logo"><svg class="mark"><use href="#nb-logo"/></svg>NeoBank<span class="ver">v3.1</span></div>
+    <div class="logo" id="logo"><svg class="mark"><use href="#nb-logo"/></svg>NeoBank<span class="ver">v3.0</span></div>
     <button class="icon-btn hidden" id="notifBtn" aria-label="Уведомления" style="margin-right:6px">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
       <span class="nav-badge hidden" id="notifBadge">0</span>
@@ -713,7 +724,6 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
         <button class="qa-tile" data-goto="savings"><span class="qi"><svg viewBox="0 0 24 24"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h1v-4h-1c0-1-.5-1.5-1-2V5z"/></svg></span>Копилки</button>
         <button class="qa-tile" data-goto="promo"><span class="qi"><svg viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>Промокод</button>
       </div>
-      <a class="card" href="NeoBank_POS_Cashier.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;margin:12px 0;border:1px solid rgba(22,163,74,.24);background:linear-gradient(120deg,rgba(22,163,74,.10),var(--card) 72%)"><div style="width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#4ade80,#08713f);color:#062111;font-size:25px;font-weight:900">N</div><div style="flex:1"><b>NeoBank Market</b><div class="muted" style="font-size:12px;margin-top:4px">Касса самообслуживания · товары · QR-оплата</div></div><span style="font-size:22px;color:var(--accent)">›</span></a>
       </div>
     </div>
 
@@ -810,10 +820,9 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
 
     <div class="screen" id="screen-pay">
       <div class="card">
-        <h1>Оплата по QR-коду</h1>
-        <input id="payCodeInput" placeholder="Отсканируйте QR-код кассы или введите код заказа">
-        <button id="scanQrBtn" class="secondary">Сканировать QR-код для оплаты</button>
-        <p class="muted" style="font-size:12px;margin:9px 0 0">Наведите камеру на QR-код, показанный кассой. После проверки заказа подтвердите оплату со своего баланса NeoBank.</p>
+        <h1>Оплатить</h1>
+        <input id="payCodeInput" placeholder="Введите код или отсканируйте QR">
+        <button id="scanQrBtn" class="secondary">Сканировать QR</button>
         <div id="scannerWrap" class="scanner-wrap hidden">
           <div id="reader"></div>
           <button id="stopScanBtn" class="danger small" style="margin:6px auto;display:block">Остановить</button>
@@ -1007,6 +1016,17 @@ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ou
   <div class="pin-pad"><button class="pin-key" data-k="1">1</button><button class="pin-key" data-k="2">2</button><button class="pin-key" data-k="3">3</button><button class="pin-key" data-k="4">4</button><button class="pin-key" data-k="5">5</button><button class="pin-key" data-k="6">6</button><button class="pin-key" data-k="7">7</button><button class="pin-key" data-k="8">8</button><button class="pin-key" data-k="9">9</button><span class="pin-key ghost"></span><button class="pin-key" data-k="0">0</button><button class="pin-key ghost" id="pinBack" aria-label="Стереть"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12a1 1 0 001-1V6a1 1 0 00-1-1zM17 9l-6 6M11 9l6 6"/></svg></button></div>
   <div class="pin-links"><button class="pin-link hidden" id="pinSkip">Позже</button><button class="pin-link hidden" id="pinForgot">Забыли ПИН-код?</button></div>
 </div>
+
+<div id="siteMaintenance" role="status" aria-live="polite">
+  <div class="maint-card">
+    <div class="maint-icon" aria-hidden="true">⚙</div>
+    <div class="maint-kicker">NeoBank · обслуживание</div>
+    <h1 id="siteMaintenanceTitle">NeoBank временно приостановил работу</h1>
+    <div class="maint-message" id="siteMaintenanceMessage">Проект закрыт на техническое обслуживание и доработку</div>
+    <div class="maint-line"></div>
+    <div class="maint-foot">Мы скоро вернёмся. Спасибо за понимание.</div>
+  </div>
+</div>
 <div id="toastRoot"></div>
 <div id="modalRoot"><div class="modal" id="modalContent"></div></div>
 <canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:99999;display:none"></canvas>
@@ -1152,7 +1172,7 @@ let prevNotifCount = 0;
 /* ===== PWA ===== */
 (function initPWA(){
   const manifest = {
-    name: "NeoBank", short_name: "NeoBank",
+    name: "NeoBank v3.0", short_name: "NeoBank",
     start_url: "./", display: "standalone",
     background_color: "#f5f7fa", theme_color: "#f5f7fa", orientation: "portrait",
     icons: [{src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iOTYiIHk9IjEyMCIgZm9udC1zaXplPSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj5OPC90ZXh0Pjwvc3ZnPg==",sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"}]
@@ -2310,36 +2330,6 @@ $("payConfirmBtn").onclick = async () => {
   }catch(e){ $("payLookupMsg").textContent="Ошибка: "+e.message; }
 };
 
-/* ===== NEOBANK POS / MARKET PAYMENT ===== */
-async function processNeoBankPosPayment(payload){
-  if(!currentUser) return toast("Сначала войдите в NeoBank","bad");
-  const orderId=String(payload.orderId||"").trim();
-  if(!orderId || !/^[A-Za-z0-9_-]{5,}$/.test(orderId)) return toast("Некорректный QR заказа","bad");
-  const orderRef=ref(db,`pos/orders/${orderId}`);
-  const snap=await get(orderRef);
-  if(!snap.exists()) return toast("Заказ не найден","bad");
-  const order=snap.val();
-  if(order.status!=="awaiting_payment") return toast(order.status==="paid"?"Этот заказ уже оплачен":"Заказ недоступен для оплаты","bad");
-  const amount=Math.round(Number(order.total)||0);
-  if(amount<=0 || Number(payload.amount)!==amount) return toast("Сумма QR не совпадает с заказом","bad");
-  const claim=await runTransaction(ref(db,`pos/orders/${orderId}/status`),v=>v==="awaiting_payment"?"processing":undefined);
-  if(!claim.committed) return toast("Заказ уже обрабатывается или оплачен","bad");
-  try{
-    const debit=await runTransaction(ref(db,`users/${currentUser.login}/balance`),v=>{const n=Number(v)||0;return n>=amount?n-amount:undefined;});
-    if(!debit.committed){await update(orderRef,{status:"awaiting_payment"});return toast("Недостаточно средств на балансе","bad");}
-    await update(orderRef,{status:"paid",paidAt:Date.now(),paidBy:currentUser.login,paymentMethod:"NeoBank balance",customerLogin:currentUser.login});
-    await set(ref(db,`transfers/${Date.now()}_pos_${currentUser.login}`),{from:currentUser.login,to:"neobank-market",amount,comment:"Оплата заказа NeoBank",ts:Date.now(),type:"payment",receipt:{shopName:order.storeName||"NeoBank Market",items:order.items||[],total:amount,orderId}});
-    const nid=push(ref(db,`notifications/${currentUser.login}`)).key;
-    await set(ref(db,`notifications/${currentUser.login}/${nid}`),{title:"Оплата заказа NeoBank",text:`Оплачено ${amount.toLocaleString("ru-RU")} ₽`,kind:"payment",ts:Date.now(),read:false}).catch(()=>{});
-    toast(`Оплачено ${amount.toLocaleString("ru-RU")} ₽`);
-    confetti();
-    if($("payLookupMsg")){ $("payLookupMsg").className="okmsg"; $("payLookupMsg").textContent=`Заказ оплачен по QR-коду. Сумма: ${amount} ₽`; }
-  }catch(e){
-    await update(orderRef,{status:"awaiting_payment",paymentError:String(e.message||e)}).catch(()=>{});
-    throw e;
-  }
-}
-
 /* ===== QR SCANNER ===== */
 $("scanQrBtn").onclick = () => startScanner();
 $("stopScanBtn").onclick = () => stopScanner();
@@ -2351,14 +2341,7 @@ async function startScanner(){
     await html5QrCode.start({facingMode:"environment"},{fps:10,qrbox:{width:220,height:220}},
       text=>{
         stopScanner();
-        const raw = text.trim();
-        let payload=null;
-        try{ payload=JSON.parse(raw); }catch{}
-        if(payload && payload.type === "NEOBANK_POS_PAYMENT") {
-          processNeoBankPosPayment(payload).catch(e=>toast("Ошибка оплаты: "+e.message,"bad"));
-          return;
-        }
-        const code = raw.toUpperCase();
+        const code = text.trim().toUpperCase();
         $("payCodeInput").value = code;
         lookupInvoice(code);
         toast("QR распознан");
@@ -2635,35 +2618,55 @@ $("authPassword").addEventListener("keydown", e => { if(e.key === "Enter") $("au
 $("tabLogin").addEventListener("click", () => { $("authHint").textContent = "Вход защищён ПИН-кодом из 4 цифр"; });
 $("tabRegister").addEventListener("click", () => { $("authHint").textContent = "После регистрации вы создадите ПИН-код — это можно отложить"; });
 
+
+/* ---------- GLOBAL SITE MODE FROM ADMIN ---------- */
+let siteModeUnsubscribe = null;
+let siteModeInitialResolved = false;
+function applyPublicSiteMode(value){
+  const data = value && typeof value === "object" ? value : {};
+  const maintenance = data.mode === "maintenance";
+  const screen = $("siteMaintenance");
+  if(!screen) return;
+  $("siteMaintenanceTitle").textContent = data.title || "NeoBank временно приостановил работу";
+  $("siteMaintenanceMessage").textContent = data.message || "Проект закрыт на техническое обслуживание и доработку";
+  screen.classList.toggle("show", maintenance);
+  screen.setAttribute("aria-hidden", maintenance ? "false" : "true");
+}
+function startPublicSiteMode(){
+  return new Promise(resolve=>{
+    if(siteModeUnsubscribe) siteModeUnsubscribe();
+    let first = true;
+    try{
+      siteModeUnsubscribe = onValue(ref(db,"siteMode"), snap=>{
+        applyPublicSiteMode(snap.val());
+        if(first){ first=false; siteModeInitialResolved=true; resolve(); }
+      }, err=>{
+        console.warn("NeoBank siteMode read failed:",err);
+        if(first){ first=false; siteModeInitialResolved=true; resolve(); }
+      });
+    }catch(err){
+      console.warn("NeoBank siteMode setup failed:",err);
+      if(first){ first=false; siteModeInitialResolved=true; resolve(); }
+    }
+    // Do not keep the splash screen indefinitely if Firebase is unreachable.
+    setTimeout(()=>{ if(first){ first=false; siteModeInitialResolved=true; resolve(); } },5000);
+  });
+}
+
 /* ===== INIT ===== */
 (async function boot(){
   document.body.classList.add("booting");
   const t0 = performance.now();
-  try{ await Promise.race([restoreSession(), new Promise(r => setTimeout(r, 6000))]); }catch{}
+  try{
+    await startPublicSiteMode();
+    if(!$("siteMaintenance").classList.contains("show"))
+      await Promise.race([restoreSession(), new Promise(r => setTimeout(r, 6000))]);
+  }catch{}
   setTimeout(() => {
     document.body.classList.remove("booting");
     const s = $("splash"); s.classList.add("out"); setTimeout(() => s.remove(), 800);
   }, Math.max(0, 1200 - (performance.now() - t0)));
 })();
 </script>
-
-<div id="nb-site-maintenance" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:200000;background:radial-gradient(ellipse at 75% 10%,#174b35 0%,transparent 42%),linear-gradient(145deg,#050b08,#0a1710 55%,#07110c);color:#f3fff6;padding:24px;align-items:center;justify-content:center;text-align:center;font-family:Inter,system-ui,sans-serif">
- <div style="width:min(520px,100%);padding:34px 25px;border:1px solid #28533a;border-radius:30px;background:linear-gradient(145deg,#10251aee,#09150fee);box-shadow:0 28px 90px #0009">
-  <div style="width:76px;height:76px;margin:0 auto 22px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#5cf0a0,#08713f);color:#052012;font-size:38px;font-weight:950;box-shadow:0 12px 35px #25d87940">N</div>
-  <div style="font-size:11px;letter-spacing:3px;color:#8ee6b2;font-weight:800">NEOBANK · SYSTEM STATUS</div>
-  <h1 id="nb-site-maint-title" style="font-size:clamp(25px,6vw,36px);line-height:1.15;margin:15px 0 10px">Технические работы</h1>
-  <p id="nb-site-maint-message" style="color:#a9c5b3;line-height:1.65;margin:0">Мы обновляем NeoBank, чтобы он работал ещё лучше. Скоро вернёмся.</p>
-  <div style="height:1px;background:#254431;margin:25px 0 18px"></div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:9px;color:#9eb8a7;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#ffb85c;box-shadow:0 0 14px #ffb85c"></span>Сервис временно недоступен</div>
-  <div style="margin-top:24px;color:#5f806b;font-size:11px">NEOBANK · DIGITAL EXPERIENCE</div>
- </div>
-</div>
-<script type="module">
-import{initializeApp as nbInit}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import{getDatabase as nbDb,ref as nbRef,onValue as nbOnValue}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
-const nbCfg={apiKey:'AIzaSyAyzXUbPvnS-4_9Zm8k7mQRQctKwqySUc4',authDomain:'bank-ed55d.firebaseapp.com',databaseURL:'https://bank-ed55d-default-rtdb.firebaseio.com',projectId:'bank-ed55d',storageBucket:'bank-ed55d.firebasestorage.app',messagingSenderId:'1014013360833',appId:'1:1014013360833:web:660b0ea7f1d304268ab240'};
-try{const nbApp=nbInit(nbCfg,'NeoBankSiteMode');nbOnValue(nbRef(nbDb(nbApp),'siteMode'),s=>{const v=s.val()||{};const active=v.mode==='maintenance';const panel=document.getElementById('nb-site-maintenance');if(panel){document.getElementById('nb-site-maint-title').textContent=v.title||'Технические работы';document.getElementById('nb-site-maint-message').textContent=v.message||'Мы обновляем NeoBank, чтобы он работал ещё лучше. Скоро вернёмся.';panel.style.display=active?'flex':'none';document.body.style.overflow=active?'hidden':'';}});}catch(e){console.warn('NeoBank site mode unavailable',e)}
-</script>
-
 </body>
 </html>
