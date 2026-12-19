@@ -984,37 +984,6 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
 </style>
 
 
-<style id="neobank-nearby-fixed-style">
-.nearby-card{position:relative;overflow:hidden;border:1px solid rgba(17,145,86,.12);background:linear-gradient(145deg,#fff,#f5fcf8)}
-.nearby-head{display:flex;align-items:center;gap:11px}.nearby-icon{width:43px;height:43px;flex:0 0 43px;border-radius:15px;display:grid;place-items:center;color:#07834d;background:linear-gradient(145deg,#e1f8eb,#f3fff7)}
-.nearby-icon svg{width:23px;height:23px}.nearby-heading{min-width:0;flex:1}.nearby-heading h2{margin:0 0 3px;font-size:16px}.nearby-heading .muted{font-size:11px}
-.nearby-live-dot{width:8px;height:8px;border-radius:50%;background:#aab7af;flex:0 0 auto}
-.nearby-card.searching .nearby-live-dot{background:#18b76d;box-shadow:0 0 0 5px rgba(24,183,109,.12);animation:nearbyDot 1.2s infinite}
-.nearby-radar{height:156px;width:156px;margin:17px auto 8px;position:relative;border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(17,166,94,.12),rgba(17,166,94,.025) 65%);border:1px solid rgba(14,150,83,.13)}
-.nearby-radar-ring{position:absolute;border:1px solid rgba(12,151,84,.2);border-radius:50%;inset:12px}.nearby-radar-ring.ring-b{inset:35px}.nearby-radar-ring.ring-c{inset:57px}
-.nearby-radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(20,174,99,.03) 235deg,rgba(20,174,99,.32) 360deg);opacity:0}
-.nearby-card.searching .nearby-radar-sweep{opacity:1;animation:nearbySweep 2.8s linear infinite}
-.nearby-radar:before,.nearby-radar:after{content:"";position:absolute;background:rgba(12,151,84,.13)}
-.nearby-radar:before{height:1px;left:8%;right:8%;top:50%}.nearby-radar:after{width:1px;top:8%;bottom:8%;left:50%}
-.nearby-radar-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#0b9a59,#087346);color:white;box-shadow:0 5px 16px rgba(8,123,75,.25);z-index:2}
-.nearby-radar-center svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.nearby-blip{position:absolute;width:7px;height:7px;border-radius:50%;background:#13a765;box-shadow:0 0 0 5px rgba(19,167,101,.12);opacity:0}
-.nearby-card.searching .nearby-blip{opacity:1;animation:nearbyBlip 2.1s ease-in-out infinite}
-.blip-one{left:31%;top:23%}.blip-two{right:22%;top:41%;animation-delay:.7s!important}.blip-three{left:28%;bottom:22%;animation-delay:1.3s!important}
-.nearby-status{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:8px 4px 13px}
-.nearby-card>button{width:100%}.nearby-privacy{display:flex;align-items:flex-start;gap:8px;margin-top:11px;color:var(--muted);font-size:10px;line-height:1.45}
-.nearby-privacy svg{width:15px;height:15px;flex:0 0 15px;color:#0b9860}
-.nearby-results{display:grid;gap:8px;margin-top:12px}
-.nearby-person{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:14px;background:#fff;animation:nearbyPersonIn .3s ease both}
-.nearby-person-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#087b4b,#18ad69);color:#fff;font-weight:800}
-.nearby-person-info{min-width:0;flex:1}.nearby-person-name{font-weight:750;font-size:12px;overflow-wrap:anywhere}
-.nearby-person-distance{font-size:10px;color:var(--muted);margin-top:2px}.nearby-person button{width:auto!important;min-width:88px;padding:8px 10px!important;font-size:11px}
-@keyframes nearbySweep{to{transform:rotate(360deg)}}@keyframes nearbyDot{50%{box-shadow:0 0 0 8px rgba(24,183,109,.05)}}
-@keyframes nearbyBlip{0%,100%{transform:scale(.75);opacity:.5}50%{transform:scale(1.35);opacity:1}}
-@keyframes nearbyPersonIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.nearby-card *{animation:none!important}}
-</style>
-
 </head>
 <body>
 <style>
@@ -1395,24 +1364,7 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
         <div id="myQrContainer" class="center"></div>
         <button class="secondary" id="closeMyQr">Закрыть</button>
       </div>
-      <div class="card nearby-card" id="nearbyTransferCard">
-        <div class="nearby-head">
-          <div class="nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3M23 12h-3M12 23v-3M1 12h3"/></svg></div>
-          <div class="nearby-heading"><h2>Перевод по близости</h2><div class="muted">Найди пользователей NeoBank поблизости</div></div>
-          <span class="nearby-live-dot" id="nearbyLiveDot"></span>
-        </div>
-        <div class="nearby-radar" aria-hidden="true">
-          <div class="nearby-radar-ring ring-a"></div><div class="nearby-radar-ring ring-b"></div><div class="nearby-radar-ring ring-c"></div>
-          <div class="nearby-radar-sweep"></div>
-          <div class="nearby-radar-center"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c.7-3.5 3-5 7-5s6.3 1.5 7 5"/></svg></div>
-          <span class="nearby-blip blip-one"></span><span class="nearby-blip blip-two"></span><span class="nearby-blip blip-three"></span>
-        </div>
-        <p class="nearby-status" id="nearbyStatus">Поиск включается только по твоему желанию. Другой пользователь тоже должен включить поиск.</p>
-        <button class="success nearby-start" id="nearbyStartBtn">Найти людей рядом</button>
-        <button class="secondary hidden" id="nearbyStopBtn">Остановить поиск</button>
-        <div class="nearby-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Передаётся только приблизительное местоположение. Точные координаты и адрес не показываются. Поиск выключается через 2 минуты.</span></div>
-        <div id="nearbyResults" class="nearby-results"></div>
-      </div>
+      
     </div>
   <div class="nav hidden" id="bottomNav">
     <button data-nav="home" class="active">
@@ -1653,7 +1605,6 @@ let prevNotifCount = 0;
 
 /* ===== NAV ===== */
 function go(screen, replace=false){
-  if(screen !== "profile" && typeof stopNearbySearch === "function" && nearbyActive) stopNearbySearch();
   if(!replace && screen !== currentScreen) screenStack.push(screen);
   currentScreen = screen; if(screen==="advent") renderAdvent(); document.body.classList.toggle("adv-mode",screen==="advent"); document.querySelector('meta[name="theme-color"]')?.setAttribute("content",screen==="advent"?"#070b1a":"#f5f7fa");
   $("header").classList.toggle("hidden", screen === "auth");
@@ -3565,104 +3516,6 @@ $("txDone").onclick=()=>{ $("txOv").className="tx-ov"; go("home"); };
     }
   }, true);
 })();
-
-/* ===== NEOBANK NEARBY · opt-in approximate discovery ===== */
-let nearbyUnsubscribe = null;
-let nearbyExpiryTimer = null;
-let nearbyOwnCoords = null;
-let nearbyActive = false;
-function nearbyDistanceMeters(aLat,aLon,bLat,bLon){
-  const rad=n=>n*Math.PI/180, dLat=rad(bLat-aLat), dLon=rad(bLon-aLon);
-  const x=Math.sin(dLat/2)**2+Math.cos(rad(aLat))*Math.cos(rad(bLat))*Math.sin(dLon/2)**2;
-  return 6371000*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
-}
-function stopNearbySearch(message="Поиск остановлен."){
-  if(nearbyExpiryTimer){clearTimeout(nearbyExpiryTimer);nearbyExpiryTimer=null;}
-  if(nearbyUnsubscribe){nearbyUnsubscribe();nearbyUnsubscribe=null;}
-  const wasActive=nearbyActive; nearbyActive=false; nearbyOwnCoords=null;
-  $("nearbyTransferCard")?.classList.remove("searching");
-  const start=$("nearbyStartBtn"),stop=$("nearbyStopBtn");
-  if(start){show(start);start.disabled=false;}
-  if(stop)hide(stop);
-  if($("nearbyStatus"))$("nearbyStatus").textContent=message;
-  if($("nearbyResults"))$("nearbyResults").innerHTML="";
-  if(wasActive&&currentUser?.login)remove(ref(db,`nearbySessions/${currentUser.login}`)).catch(()=>{});
-}
-function renderNearbyPeople(data){
-  const list=$("nearbyResults"); if(!list||!nearbyOwnCoords)return;
-  const now=Date.now();
-  const people=Object.entries(data||{}).filter(([login,p])=>{
-    if(login===currentUser?.login||!p||Number(p.expiresAt)<=now||!Number.isFinite(Number(p.lat))||!Number.isFinite(Number(p.lon)))return false;
-    return nearbyDistanceMeters(nearbyOwnCoords.lat,nearbyOwnCoords.lon,Number(p.lat),Number(p.lon))<=1500;
-  });
-  if(!people.length){
-    list.innerHTML='<div class="empty" style="padding:12px 4px;text-align:center">Пока никого не найдено. Чтобы появиться здесь, другой пользователь тоже должен включить поиск.</div>';
-    $("nearbyStatus").textContent="Ищем пользователей поблизости…";
-    return;
-  }
-  $("nearbyStatus").textContent=`Найдено пользователей: ${people.length}. Проверь ник получателя перед переводом.`;
-  list.innerHTML=people.map(([login])=>`<div class="nearby-person"><div class="nearby-person-avatar">${escapeHtml(login.slice(0,1).toUpperCase())}</div><div class="nearby-person-info"><div class="nearby-person-name">${escapeHtml(login)}</div><div class="nearby-person-distance">Поблизости · примерная зона</div></div><button class="success" data-nearby-user="${encodeURIComponent(login)}">Выбрать</button></div>`).join("");
-  list.querySelectorAll("[data-nearby-user]").forEach(btn=>{
-    btn.onclick=async()=>{
-      const login=decodeURIComponent(btn.dataset.nearbyUser||"");
-      if(!login||!currentUser||login===currentUser.login)return;
-      btn.disabled=true;btn.textContent="Проверка…";
-      try{
-        const snap=await get(ref(db,`users/${login}`));
-        const rec=snap.val();
-        if(!rec||!rec.card){toast("Не удалось найти карту получателя","bad");btn.disabled=false;btn.textContent="Выбрать";return;}
-        const card=String(rec.card).replace(/\D/g,"");
-        if(card.length!==16){toast("Карта получателя недоступна","bad");btn.disabled=false;btn.textContent="Выбрать";return;}
-        stopNearbySearch("Получатель выбран. Проверь номер карты и сумму на следующем экране.");
-        $("transferCard").value=fmtCard(card);
-        $("transferAmount").value="";
-        $("transferComment").value="Перевод по близости";
-        go("transfer");
-      }catch(e){
-        toast("Не удалось загрузить получателя: "+(e?.message||"ошибка"),"bad");
-        btn.disabled=false;btn.textContent="Выбрать";
-      }
-    };
-  });
-}
-async function startNearbySearch(){
-  if(nearbyActive){$("nearbyStatus").textContent="Поиск уже включён.";return;}
-  if(!currentUser?.login){toast("Сначала войди в NeoBank","bad");return;}
-  if(!navigator.geolocation){$("nearbyStatus").textContent="Геолокация не поддерживается этим браузером.";return;}
-  const start=$("nearbyStartBtn");if(start)start.disabled=true;
-  $("nearbyStatus").textContent="Запрашиваем разрешение на геолокацию…";
-  navigator.geolocation.getCurrentPosition(async pos=>{
-    try{
-      // Сохраняем координаты с точностью только до сотых долей градуса (~1 км).
-      // Точные координаты браузера в Firebase не отправляются.
-      const lat=Math.round(pos.coords.latitude*100)/100;
-      const lon=Math.round(pos.coords.longitude*100)/100;
-      nearbyOwnCoords={lat,lon};
-      const expiresAt=Date.now()+120000;
-      await set(ref(db,`nearbySessions/${currentUser.login}`),{
-        login:currentUser.login,lat,lon,expiresAt,createdAt:Date.now()
-      });
-      nearbyActive=true;
-      $("nearbyTransferCard")?.classList.add("searching");
-      hide(start);show($("nearbyStopBtn"));
-      $("nearbyStatus").textContent="Ищем пользователей поблизости…";
-      nearbyUnsubscribe=onValue(ref(db,"nearbySessions"),snap=>renderNearbyPeople(snap.val()||{}),err=>{
-        stopNearbySearch("Firebase не разрешил читать список поиска. Проверь правила базы данных.");
-      });
-      nearbyExpiryTimer=setTimeout(()=>stopNearbySearch("Время поиска закончилось. Нажми кнопку, чтобы начать заново."),120000);
-    }catch(e){
-      nearbyOwnCoords=null;
-      $("nearbyStatus").textContent="Не удалось включить поиск: "+(e?.message||"проверь подключение и доступ Firebase.");
-      if(start)start.disabled=false;
-    }
-  },err=>{
-    const messages={1:"Разреши геолокацию для поиска людей рядом.",2:"Не удалось определить местоположение. Попробуй ещё раз.",3:"Геолокация не ответила вовремя. Попробуй ещё раз."};
-    $("nearbyStatus").textContent=messages[err.code]||"Не удалось получить местоположение.";
-    if(start)start.disabled=false;
-  },{enableHighAccuracy:false,timeout:15000,maximumAge:30000});
-}
-$("nearbyStartBtn")?.addEventListener("click",startNearbySearch);
-$("nearbyStopBtn")?.addEventListener("click",()=>stopNearbySearch());
 
 </script>
 
