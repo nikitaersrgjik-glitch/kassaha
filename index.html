@@ -163,6 +163,29 @@
     margin-bottom:12px;cursor:pointer;color:#fff;transition:transform .15s var(--ease);
   }
   .bankcard:active{transform:scale(.99)}
+  .bankcard.design-emerald{background:radial-gradient(140% 120% at 0% 0%,#34d399 0%,transparent 48%),linear-gradient(135deg,#064e3b,#059669 55%,#022c22)}
+  .bankcard.design-midnight{background:radial-gradient(130% 120% at 100% 0%,#475569 0%,transparent 48%),linear-gradient(135deg,#020617,#172554 58%,#111827)}
+  .bankcard.design-royal{background:radial-gradient(130% 120% at 0% 0%,#c4b5fd 0%,transparent 48%),linear-gradient(135deg,#3b0764,#6d28d9 55%,#1e1b4b)}
+  .bankcard.design-sunset{background:radial-gradient(130% 120% at 100% 0%,#fbbf24 0%,transparent 45%),linear-gradient(135deg,#7c2d12,#ea580c 55%,#9f1239)}
+  .bankcard.design-arctic{background:radial-gradient(130% 120% at 0% 0%,#bae6fd 0%,transparent 48%),linear-gradient(135deg,#0c4a6e,#0284c7 55%,#164e63)}
+  .bankcard.design-carbon{background:radial-gradient(130% 120% at 100% 0%,#737373 0%,transparent 45%),linear-gradient(135deg,#09090b,#27272a 55%,#171717)}
+  .card-design-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .card-design-option{border:2px solid var(--border);border-radius:16px;padding:8px;background:var(--card2);cursor:pointer;text-align:left;color:var(--text);min-width:0}
+  .card-design-option.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+  .card-design-preview{height:112px;border-radius:14px;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 9px 20px #0003;border:1px solid rgba(255,255,255,.18)}
+  .card-design-preview:before{content:"";position:absolute;width:145px;height:145px;right:-58px;top:-75px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 13px rgba(255,255,255,.045),0 0 0 27px rgba(255,255,255,.035);z-index:-1}
+  .card-design-preview:after{content:"";position:absolute;left:12px;bottom:34px;width:25px;height:18px;border-radius:4px;background:linear-gradient(135deg,#fff8c7,#d6a83c 55%,#fff0a6);box-shadow:inset 0 0 0 1px #ffffff66;opacity:.92}
+  .card-design-preview b{font-size:12px;letter-spacing:1.5px;text-shadow:0 1px 5px #0004}
+  .card-design-preview span{font-size:9px;letter-spacing:1.2px;opacity:.9;text-align:right;text-shadow:0 1px 5px #0005}
+  .card-design-preview.design-emerald{background:radial-gradient(130% 120% at 0% 0%,#34d399 0%,transparent 48%),linear-gradient(135deg,#064e3b,#059669 55%,#022c22)}
+  .card-design-preview.design-midnight{background:radial-gradient(130% 120% at 100% 0%,#64748b 0%,transparent 48%),linear-gradient(135deg,#020617,#172554 58%,#111827)}
+  .card-design-preview.design-royal{background:radial-gradient(130% 120% at 0% 0%,#c4b5fd 0%,transparent 48%),linear-gradient(135deg,#3b0764,#6d28d9 55%,#1e1b4b)}
+  .card-design-preview.design-sunset{background:radial-gradient(130% 120% at 100% 0%,#fbbf24 0%,transparent 45%),linear-gradient(135deg,#7c2d12,#ea580c 55%,#9f1239)}
+  .card-design-preview.design-arctic{background:radial-gradient(130% 120% at 0% 0%,#bae6fd 0%,transparent 48%),linear-gradient(135deg,#0c4a6e,#0284c7 55%,#164e63)}
+  .card-design-preview.design-carbon{background:radial-gradient(130% 120% at 100% 0%,#737373 0%,transparent 45%),linear-gradient(135deg,#09090b,#27272a 55%,#171717)}
+  .card-design-option .design-name{display:block;font-size:12px;font-weight:750;margin:8px 2px 2px}
+  .card-design-option .design-desc{display:block;font-size:10px;color:var(--muted);margin:0 2px 3px}
+  @media(max-width:360px){.card-design-grid{gap:8px}.card-design-preview{height:96px;padding:9px}.card-design-preview:after{left:9px;bottom:30px}}
   .bankcard:before{
     content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;
     background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);border-radius:50%;
@@ -902,6 +925,16 @@ html.lite *,html.lite *:before,html.lite *:after{animation-iteration-count:1!imp
 html.lite .spin svg{animation:spin .8s linear infinite!important}
 html.lite .tc-grid,html.lite .screen{will-change:auto}
 html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paused!important}
+
+  /* Avatar sizing fix: uploaded photos must stay inside their avatar circles. */
+  .hdr-user{overflow:hidden;position:relative;flex:0 0 38px;}
+  .hdr-user img,.avatar-photo{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;border-radius:inherit!important;}
+  #profAvatar{flex:0 0 64px;min-width:64px;min-height:64px;border-radius:50%;overflow:hidden;}
+  .avatar-crop-modal h3{margin:0 0 5px;font-size:19px}.avatar-crop-modal .modal-sub{margin-bottom:16px}
+  .avatar-crop-stage{width: min( min(72vw,300px), 300px);height:min(72vw,300px);max-width:300px;max-height:300px;margin:12px auto 18px;border-radius:50%;overflow:hidden;background:#e5e7eb;box-shadow:0 10px 28px #064e3b24;border:4px solid #fff;outline:1px solid #d1fae5}
+  .avatar-crop-stage canvas{display:block;width:100%;height:100%;border-radius:50%}
+  .avatar-crop-control{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:10px 0;font-size:12px;font-weight:700}.avatar-crop-control input{width:100%;accent-color:var(--accent)}
+
 </style>
 <script>(function(){var d=document.documentElement;try{var m=localStorage.getItem("nb_lite");var lite=m!==null?m==="1":(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4));if(lite)d.classList.add("lite")}catch(e){}document.addEventListener("visibilitychange",function(){d.classList.toggle("paused",document.hidden)})})()</script>
 
@@ -1020,6 +1053,7 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
     </button>
     <div class="header-spacer" id="headerSpacer"></div>
     <div class="logo" id="logo"><svg class="mark"><use href="#nb-logo"/></svg>NeoBank<span class="ver">v3.0</span></div>
+    <button class="icon-btn hidden" id="neoStyleBtn" aria-label="NeoStyle PLUS" title="NeoStyle PLUS" style="margin-right:6px;background:linear-gradient(135deg,#064e3b,#10b981);color:#fff;border:0;box-shadow:0 5px 16px #05966935;font-weight:900">✦</button>
     <button class="icon-btn hidden" id="notifBtn" aria-label="Уведомления" style="margin-right:6px">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
       <span class="nav-badge hidden" id="notifBadge">0</span>
@@ -1336,10 +1370,12 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
     <div class="screen" id="screen-profile">
       <div class="card">
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
-          <div class="hdr-user" style="width:56px;height:56px;font-size:20px" id="profAvatar"></div>
-          <div>
+          <button type="button" class="hdr-user" style="width:64px;height:64px;font-size:20px;padding:0;overflow:hidden" id="profAvatar" aria-label="Изменить фото профиля"></button>
+          <div style="flex:1;min-width:0">
             <div style="font-size:17px;font-weight:800" id="profLogin">—</div>
             <div class="muted">Ваш ID (для чата и переводов)</div>
+            <button type="button" class="secondary" id="avatarChooseBtn" style="width:auto;padding:7px 11px;margin-top:7px;font-size:12px">📷 Изменить фото</button>
+            <input id="avatarFileInput" type="file" accept="image/*" hidden>
           </div>
         </div>
         <div class="label">Карта</div>
@@ -1398,7 +1434,7 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
   </div>
 </div>
 
-<div id="splash" class="veil show maintenance-splash" role="status" aria-live="polite">
+<div id="splash" class="veil maintenance-splash" role="status" aria-live="polite" aria-hidden="true">
   <div class="ms-noise"></div>
   <div class="ms-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ms-topline"><span class="ms-brand"><svg><use href="#nb-logo"/></svg> NEO<span>BANK</span></span><span class="ms-status"><i></i> SYSTEM UPDATE</span></div>
@@ -1626,12 +1662,13 @@ function go(screen, replace=false){
     show($("backBtn")); hide($("headerSpacer"));
   }
   if(currentUser){
-    $("hdrUser").textContent = currentUser.login[0].toUpperCase();
+    setAvatar($("hdrUser"),currentUser.avatar,currentUser.login);
+    $("hdrUser")?.classList.toggle("neo-premium-ring",isNeoPremium(currentUser));
     $("hdrUser").title = currentUser.login;
-    show($("notifBtn"));
+    show($("notifBtn"));show($("neoStyleBtn"));updateThemeSubStatus();
   } else {
     $("hdrUser").textContent = "";
-    hide($("notifBtn"));
+    hide($("notifBtn"));hide($("neoStyleBtn"));
   }
   if(screen === "history" && currentUser) loadHistory();
   if(screen === "savings" && currentUser) loadSavings();
@@ -1647,6 +1684,7 @@ $("backBtn").onclick = () => { screenStack.pop(); const prev = screenStack[scree
 document.querySelectorAll(".nav button").forEach(b=> b.onclick=()=>{ vibrate(8); go(b.dataset.nav); });
 document.querySelectorAll("[data-goto]").forEach(b=> b.onclick=()=>{ vibrate(8); go(b.dataset.goto); });
 $("notifBtn").onclick = () => go("notifications");
+$("neoStyleBtn").onclick = () => openThemeManager();
 $("chatBackBtn").onclick = () => { stopChatListener(); screenStack.pop(); const prev = screenStack[screenStack.length-1] || "chats"; go(prev, true); };
 
 window.addEventListener("popstate", () => {
@@ -1776,14 +1814,114 @@ async function restoreSession(){
 document.addEventListener("visibilitychange", async () => { if(document.visibilityState === "visible" && !currentUser && !gateBusy) await restoreSession(); });
 window.addEventListener("focus", async () => { if(!currentUser && !gateBusy) await restoreSession(); });
 
+function themeSubActive(user=currentUser){return !!(user&&Number(user.themeSubUntil||0)>Date.now());}
+function isNeoPremium(user){return !!(user&&Number(user.themeSubUntil||0)>Date.now());}
+function neoPremiumBadge(user){
+  return isNeoPremium(user)?'<span class="neo-elite-badge" title="NeoStyle PLUS · Премиум" aria-label="Премиум">✦ ELITE</span>':"";
+}
+function updateThemeSubStatus(){const el=$("themeSubStatus"),btn=$("themeManageBtn");if(!currentUser)return;const until=Number(currentUser.themeSubUntil||0);if(el)el.textContent=until>Date.now()?`✦ Активна до ${new Date(until).toLocaleDateString("ru-RU")}`:"Подписка не активна";if(btn)btn.textContent=until>Date.now()?"Управлять подпиской":"✦ Оформить подписку";const top=$("neoStyleBtn");if(top){top.title=until>Date.now()?`NeoStyle PLUS активна до ${new Date(until).toLocaleDateString("ru-RU")}`:"Оформить NeoStyle PLUS";top.setAttribute("aria-label",top.title);}}
+async function openThemeManager(){
+ if(!currentUser)return;
+ const active=themeSubActive();
+ const until=Number(currentUser.themeSubUntil||0);
+ openModal(`<div class="neo-sub-modal">
+   <div class="neo-sub-hero"><div class="neo-sub-orbit neo-sub-orbit-one"></div><div class="neo-sub-orbit neo-sub-orbit-two"></div><div class="neo-sub-logo">✦</div><div class="neo-sub-eyebrow">NEOBANK MEMBERSHIP</div><div class="neo-sub-heading">NeoStyle <em>PLUS</em></div><div class="neo-sub-tagline">Больше индивидуальности в каждом сообщении</div><div class="neo-sub-avatar">N<span>✦</span></div></div>
+   <div class="neo-sub-body"><div class="neo-sub-benefit"><span>✧</span><div><b>Ваше фото вместо буквенного аватара</b><small>Загружайте изображение прямо из галереи устройства.</small></div></div><div class="neo-sub-benefit"><span>◉</span><div><b>Один аватар во всём NeoBank</b><small>Фотография появится в профиле, списке чатов и переписке.</small></div></div>
+   <div class="neo-sub-pricebox"><div><small>СТОИМОСТЬ</small><div class="neo-sub-price">100 ₽ <span>/ месяц</span></div></div><div class="neo-sub-price-note">Виртуальные<br>средства NeoBank</div></div>
+   <label class="neo-sub-label" for="themeMonths">Выберите срок подписки</label><select id="themeMonths" class="neo-sub-select"><option value="1">1 месяц · 100 ₽</option><option value="50">50 месяцев · 5 000 ₽</option></select>
+   <label class="neo-sub-renew"><span><b>Автопродление</b><small>Выберите, продлевать ли подписку автоматически</small><small class="neo-renew-state" id="themeRenewStatus"></small></span><input id="themeAutoRenew" type="checkbox" role="switch" aria-label="Автопродление" ${currentUser.themeAutoRenew?"checked":""}></label>
+   <div class="neo-sub-current">${active?`✦ Подписка активна до ${new Date(until).toLocaleDateString("ru-RU")}`:"Подписка пока не активна"}</div>
+   <div class="neo-sub-actions"><button type="button" class="secondary" id="themeCancel">Позже</button><button type="button" id="themeBuy" class="neo-sub-buy">${active?"Продлить NeoStyle":"Получить NeoStyle"}</button></div>
+   <button type="button" class="neo-sub-save" id="themeSaveRenew">Сохранить настройку автопродления</button><div class="neo-sub-legal">Подписка оплачивается виртуальным балансом. 50 месяцев — единоразовая оплата 5 000 ₽.</div>
+ </div>`);
+ $("themeCancel").onclick=()=>closeModal();
+ const renewBox=$("themeAutoRenew");
+ const renewStatus=$("themeRenewStatus");
+ let renewValue=!!currentUser.themeAutoRenew;
+ const paintRenew=()=>{
+   if(renewBox){renewBox.checked=renewValue;renewBox.setAttribute("aria-checked",String(renewValue));}
+   if(renewStatus)renewStatus.textContent=renewValue?"Включено":"Выключено";
+ };
+ const saveRenew=async(enabled,quiet=false)=>{
+   if(!currentUser)return false;
+   const saveBtn=$("themeSaveRenew");
+   renewValue=!!enabled;paintRenew();
+   if(saveBtn){saveBtn.disabled=true;saveBtn.textContent="Сохраняем…";}
+   try{
+     await update(ref(db,`users/${currentUser.login}`),{themeAutoRenew:renewValue});
+     currentUser.themeAutoRenew=renewValue;
+     if(!quiet)toast(renewValue?"Автопродление включено":"Автопродление выключено");
+     return true;
+   }catch(e){
+     renewValue=!!currentUser.themeAutoRenew;paintRenew();
+     toast("Не удалось сохранить автопродление. Проверьте соединение.","bad");
+     return false;
+   }finally{
+     if(saveBtn){saveBtn.disabled=false;saveBtn.textContent="Сохранить настройку";}
+   }
+ };
+ paintRenew();
+ if(renewBox){
+   renewBox.addEventListener("change",()=>{renewValue=renewBox.checked;paintRenew();});
+   renewBox.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();renewValue=!renewValue;paintRenew();}});
+ }
+ $("themeSaveRenew").onclick=()=>saveRenew(renewValue);
+ $("themeBuy").onclick=async()=>{
+   const buyBtn=$("themeBuy"); if(buyBtn.disabled)return;
+   const months=Number($("themeMonths").value),cost=months*100,auto=renewBox.checked;
+   if(![1,50].includes(months))return;
+   buyBtn.disabled=true;buyBtn.textContent="Оформляем…";
+   try{
+     const balRef=ref(db,`users/${currentUser.login}/balance`);
+     const tx=await runTransaction(balRef,v=>{v=Number(v||0);return v>=cost?v-cost:undefined;});
+     if(!tx.committed){toast(`Недостаточно виртуальных средств. Нужно ${cost} ₽`,"bad");return;}
+     const base=Math.max(Date.now(),Number(currentUser.themeSubUntil||0));
+     const next=base+months*30*24*60*60*1000;
+     await update(ref(db,`users/${currentUser.login}`),{themeSubUntil:next,themeAutoRenew:auto});
+     currentUser.balance=Number(tx.snapshot.val()||0);currentUser.themeSubUntil=next;currentUser.themeAutoRenew=auto;
+     // Persist a separate history record so the purchase appears in History.
+     try{
+       const historyRef=push(ref(db,`users/${currentUser.login}/subscriptionHistory`));
+       await set(historyRef,{type:"subscription",title:"NeoStyle PLUS",amount:cost,months,ts:Date.now(),comment:`Подписка на ${months} мес.`});
+     }catch(historyError){
+       console.error("Subscription activated but history write failed:",historyError);
+       toast("Подписка активна, но запись истории не сохранилась. Проверьте соединение и обратитесь к администратору.","bad");
+     }
+     animateBalance(currentUser.balance);updateThemeSubStatus();
+     closeModal();toast(`NeoStyle PLUS активирована на ${months} мес.`);
+     if(currentScreen==="history")await loadHistory();
+   }catch(e){toast("Не удалось оформить подписку: "+e.message,"bad");}
+   finally{if($("themeBuy")){ $("themeBuy").disabled=false; $("themeBuy").textContent=themeSubActive()?"Продлить NeoStyle":"Получить NeoStyle"; }}
+ };
+}
+async function cropAvatarFromFile(file){
+  if(!file||!file.type.startsWith("image/"))throw new Error("Выберите изображение");
+  if(file.size>12*1024*1024)throw new Error("Файл слишком большой (максимум 12 МБ)");
+  const url=URL.createObjectURL(file);let img;
+  try{
+    img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("Не удалось открыть изображение"));img.src=url;});
+    const html=`<div class="avatar-crop-modal"><h3>Обрезка фотографии</h3><div class="modal-sub">Перемещайте область и настройте масштаб. Аватар будет круглым.</div><div class="avatar-crop-stage"><canvas id="avatarCropCanvas" width="300" height="300"></canvas></div><div class="avatar-crop-control"><label for="avatarCropZoom">Масштаб</label><input id="avatarCropZoom" type="range" min="1" max="3" step="0.01" value="1"></div><div class="avatar-crop-control"><label for="avatarCropX">По горизонтали</label><input id="avatarCropX" type="range" min="0" max="100" value="50"></div><div class="avatar-crop-control"><label for="avatarCropY">По вертикали</label><input id="avatarCropY" type="range" min="0" max="100" value="50"></div><div class="modal-actions"><button type="button" class="secondary" id="avatarCropCancel">Отмена</button><button type="button" id="avatarCropApply">Сохранить фото</button></div></div>`;
+    openModal(html);const canvas=$("avatarCropCanvas"),ctx=canvas.getContext("2d");
+    const draw=()=>{const z=Number($("avatarCropZoom").value),px=Number($("avatarCropX").value)/100,py=Number($("avatarCropY").value)/100;const side=Math.min(img.naturalWidth,img.naturalHeight)/z;const maxX=Math.max(0,img.naturalWidth-side),maxY=Math.max(0,img.naturalHeight-side);const sx=maxX*px,sy=maxY*py;ctx.clearRect(0,0,300,300);ctx.save();ctx.beginPath();ctx.arc(150,150,149,0,Math.PI*2);ctx.clip();ctx.drawImage(img,sx,sy,side,side,0,0,300,300);ctx.restore();};
+    ["avatarCropZoom","avatarCropX","avatarCropY"].forEach(id=>$(id).addEventListener("input",draw));draw();
+    return await new Promise(resolve=>{$("avatarCropCancel").onclick=()=>{closeModal();resolve(null);};$("avatarCropApply").onclick=()=>{const out=document.createElement("canvas");out.width=320;out.height=320;out.getContext("2d").drawImage(canvas,0,0,320,320);const data=out.toDataURL("image/jpeg",.82);closeModal();resolve(data);};});
+  }finally{URL.revokeObjectURL(url);}
+}
+function setAvatar(el,data,login){if(!el)return;if(data){el.innerHTML=`<img class="avatar-photo" alt="Аватар ${escapeHtml(login||"")}" src="${data}">`;}else{el.textContent=(login||"?")[0].toUpperCase();}}
+async function chooseAvatar(file){if(!currentUser||!file)return;if(!themeSubActive()){toast("Загрузка фото доступна с NeoStyle PLUS","info");openThemeManager();return;}try{const data=await cropAvatarFromFile(file);if(!data)return;await update(ref(db,`users/${currentUser.login}`),{avatar:data});currentUser.avatar=data;setAvatar($("profAvatar"),data,currentUser.login);setAvatar($("hdrUser"),data,currentUser.login);if(currentScreen==="chats")loadChatsList();if(chatPeer)openChat(chatPeer);toast("Фото профиля обновлено");}catch(e){toast("Не удалось сохранить фото: "+e.message,"bad");}}
+$("avatarChooseBtn").onclick=()=>{if(themeSubActive())$("avatarFileInput").click();else openThemeManager();};$("profAvatar").onclick=()=>{if(themeSubActive())$("avatarFileInput").click();else openThemeManager();};$("avatarFileInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)chooseAvatar(f);e.target.value="";});
+
 function enterBank(user){
   currentUser = user;
   $("cardNumber").textContent = fmtCard(user.card);
   $("cardHolder").textContent = user.login;
-  $("profLogin").textContent = user.login;
-  $("profAvatar").textContent = user.login[0].toUpperCase();
+  $("profLogin").innerHTML = `${escapeHtml(user.login)} ${neoPremiumBadge(user)}`;
+  setAvatar($("profAvatar"),user.avatar,user.login);
+  $("profAvatar")?.classList.toggle("neo-premium-ring",isNeoPremium(user));
   $("profCard").textContent = fmtCard(user.card);
-  $("hdrUser").textContent = user.login[0].toUpperCase();
+  setAvatar($("hdrUser"),user.avatar,user.login);
+  $("hdrUser")?.classList.toggle("neo-premium-ring",isNeoPremium(user));
+  updateThemeSubStatus();
   $("hdrUser").title = user.login;
   if(unsubBalance) unsubBalance();
   unsubBalance = onValue(ref(db,`users/${user.login}/balance`), s=>{
@@ -2129,20 +2267,21 @@ function loadChatsList(){
   if(!currentUser) return;
   const box = $("dialogsList");
   if(!box) return;
-  get(ref(db,`chats/${currentUser.login}`)).then(snap=>{
+  get(ref(db,`chats/${currentUser.login}`)).then(async snap=>{
     const data = snap.val() || {};
     const list = Object.values(data).filter(c=>c && c.peer).sort((a,b)=>(b.lastTs||0)-(a.lastTs||0));
     if(!list.length){ box.innerHTML = "<div class='empty'>Пока нет переписок</div>"; return; }
+    const peerProfiles={}; await Promise.all(list.map(async c=>{try{const ps=await get(ref(db,`users/${c.peer}`));peerProfiles[c.peer]=ps.val()||{};}catch{peerProfiles[c.peer]={};}}));
     box.innerHTML = list.map(c=>{
       const peer = c.peer;
       const unread = (c.unread && c.unread[currentUser.login]) || 0;
       const preview = c.lastText ? (c.lastFrom===currentUser.login ? "Вы: " : "") + c.lastText : "Нет сообщений";
       return `
         <div class="dialog-row" data-peer="${escapeHtml(peer)}">
-          <div class="chat-avatar peer">${escapeHtml(peer[0].toUpperCase())}</div>
+          <div class="chat-avatar peer ${isNeoPremium(peerProfiles[peer])?"neo-premium-ring":""}" title="${isNeoPremium(peerProfiles[peer])?"NeoStyle PLUS · ELITE":""}">${peerProfiles[peer]?.avatar?`<img alt="" src="${peerProfiles[peer].avatar}">`:escapeHtml(peer[0].toUpperCase())}</div>
           <div class="dialog-content">
             <div class="dialog-top">
-              <div class="dialog-name">${escapeHtml(peer)}</div>
+              <div class="dialog-name">${escapeHtml(peer)} ${neoPremiumBadge(peerProfiles[peer])}</div>
               <div class="dialog-time">${c.lastTs?fmtTime(c.lastTs):''}</div>
             </div>
             <div class="dialog-bottom">
@@ -2173,9 +2312,9 @@ async function searchChatUser(){
     if(u.blocked) return $("chatSearchMsg").textContent = "Пользователь заблокирован";
     const found = $("chatFoundUser");
     found.innerHTML = `
-      <div class="chat-avatar peer">${escapeHtml(id[0].toUpperCase())}</div>
+      <div class="chat-avatar peer ${isNeoPremium(u)?"neo-premium-ring":""}" title="${isNeoPremium(u)?"NeoStyle PLUS · ELITE":""}">${u.avatar?`<img alt="" src="${u.avatar}">`:escapeHtml(id[0].toUpperCase())}</div>
       <div class="chat-user-info">
-        <div class="chat-user-name">${escapeHtml(id)}</div>
+        <div class="chat-user-name">${escapeHtml(id)} ${neoPremiumBadge(u)}</div>
         <div class="chat-user-sub">Нажмите, чтобы начать переписку</div>
       </div>
     `;
@@ -2198,8 +2337,9 @@ async function openChat(peerId){
     chatPeerUser = snap.val();
   }catch{ toast("Ошибка", "bad"); return; }
   chatPeer = peerId;
-  $("chatPeerName").textContent = peerId;
-  $("chatPeerAvatar").textContent = peerId[0].toUpperCase();
+  $("chatPeerName").innerHTML = `${escapeHtml(peerId)} ${neoPremiumBadge(chatPeerUser)}`;
+  setAvatar($("chatPeerAvatar"),chatPeerUser.avatar,peerId);
+  $("chatPeerAvatar")?.classList.toggle("neo-premium-ring",isNeoPremium(chatPeerUser));
   $("chatPeerStatus").textContent = "приватная переписка";
   $("chatMessages").innerHTML = "<div class='empty'>Загрузка…</div>";
   const key = chatKey(currentUser.login, peerId);
@@ -2262,6 +2402,7 @@ function renderChatMessages(data){
     const ticks = mine ? `<span class="ticks ${m.read?'read':''}">${m.read?'✓✓':'✓'}</span>` : "";
     html += `
       <div class="msg-row ${mine?'mine':'theirs'}">
+        ${mine?(currentUser.avatar?`<span class="msg-mini-avatar ${isNeoPremium(currentUser)?"neo-premium-ring":""}"><img alt="" src="${currentUser.avatar}"></span>`:`<span class="msg-mini-avatar ${isNeoPremium(currentUser)?"neo-premium-ring":""}">${escapeHtml(currentUser.login[0].toUpperCase())}</span>`):(chatPeerUser?.avatar?`<span class="msg-mini-avatar ${isNeoPremium(chatPeerUser)?"neo-premium-ring":""}"><img alt="" src="${chatPeerUser.avatar}"></span>`:`<span class="msg-mini-avatar ${isNeoPremium(chatPeerUser)?"neo-premium-ring":""}">${escapeHtml((chatPeer||"?")[0].toUpperCase())}</span>`)}
         <div class="msg-bubble">
           ${escapeHtml(m.text||'')}
           <div class="msg-meta">${fmtTime(m.ts)} ${ticks}</div>
@@ -2361,6 +2502,21 @@ async function loadHistory(){
         });
       }
     }
+    // NeoStyle purchases are stored under the user's own history and shown with transfers.
+    try{
+      const subSnap = await get(ref(db,`users/${currentUser.login}/subscriptionHistory`));
+      const subRows = subSnap.val() || {};
+      for(const id in subRows){
+        const item = subRows[id];
+        if(!item || !item.ts) continue;
+        allHistory.push({
+          dir:"out", title:item.title || "Подписка NeoStyle PLUS",
+          amount:-Math.abs(Number(item.amount||0)), ts:Number(item.ts),
+          comment:item.comment || "Покупка подписки", from:currentUser.login,
+          to:"NeoBank", type:"subscription", id
+        });
+      }
+    }catch(err){ console.warn("Subscription history unavailable:",err); }
     allHistory.sort((a,b)=>b.ts-a.ts);
     renderHistory();
   }catch(e){ box.innerHTML = "<div class='empty'>Ошибка: "+escapeHtml(e.message)+"</div>"; }
@@ -2412,8 +2568,8 @@ function openOpDetail(op){
     <div style="text-align:center;font-size:32px;font-weight:800;color:${op.amount>0?'var(--accent)':'var(--bad)'};margin-bottom:4px">${sign}${op.amount.toLocaleString("ru-RU")} ₽</div>
     <div style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px">${escapeHtml(op.title)}</div>
     ${op.comment ? `<div class="label">Комментарий</div><div style="margin-bottom:10px;font-size:13px">${escapeHtml(op.comment)}</div>` : ""}
-    <div class="label">От</div><div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.from)}</div>
-    <div class="label">Кому</div><div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.to)}</div>
+    <div class="label">${op.type==="subscription"?"Услуга":"От"}</div><div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.type==="subscription"?"NeoStyle PLUS":(op.from||"—"))}</div>
+    ${op.type==="subscription"?"":`<div class="label">Кому</div><div style="margin-bottom:8px;font-size:13px;font-weight:600">${escapeHtml(op.to||"—")}</div>`}
     ${receiptHtml}
     <div class="modal-actions"><button class="secondary" id="modalOk">Закрыть</button></div>`);
   $("modalOk").onclick = () => closeModal();
@@ -2525,12 +2681,18 @@ async function loadShopForUser(user){
   }
 }
 $("shopOpenBtn").onclick = async () => {
-  $("shopOpenMsg").textContent="";
-  const name = $("shopNameInput").value.trim();
-  if(!name) return $("shopOpenMsg").textContent="Введи название";
-  await set(ref(db,`shops/${currentUser.login}`),{name,owner:currentUser.login,createdAt:Date.now()});
-  await loadShopForUser(currentUser);
-  toast("Терминал открыт"); confetti();
+  const btn=$("shopOpenBtn"), msg=$("shopOpenMsg");
+  msg.textContent="";
+  if(!currentUser) { msg.textContent="Сначала войдите в аккаунт"; return; }
+  const name=$("shopNameInput").value.trim();
+  if(!name) { msg.textContent="Введите название бизнеса"; return; }
+  btn.disabled=true;
+  try {
+    await set(ref(db,`shops/${currentUser.login}`),{name,owner:currentUser.login,createdAt:Date.now(),catalog:currentShop?.catalog||{}});
+    await loadShopForUser(currentUser);
+    toast("Терминал открыт"); confetti();
+  } catch(e) { msg.textContent="Не удалось открыть терминал: "+(e?.message||e); }
+  finally { btn.disabled=false; }
 };
 $("shopCloseBtn").onclick = async () => {
   if(!await askConfirm("Закрыть терминал?", "Магазин будет удалён. Счета останутся в истории.", "Закрыть")) return;
@@ -2643,18 +2805,27 @@ function genPayCode(){
   return s;
 }
 $("terminalCreateBtn").onclick = async () => {
-  if(!currentShop) return;
-  const rows = termItems.filter(it=>(it.name||"").trim() && unitOf(it)>0);
-  if(!rows.length) return toast("Добавь хотя бы одну позицию с ценой","bad");
-  const c = calcTerm(); if(c.total<=0) return toast("Итог должен быть больше 0","bad");
-  const items = rows.map(it=>{ const o={name:it.name.trim(),qty:it.qty,price:unitOf(it)}; if(it.desc) o.desc=it.desc; if(it.disc){ o.disc=it.disc; o.origPrice=it.price; } return o; });
-  const comment = $("termComment").value.trim(), code = genPayCode();
-  const inv = { code, amount:c.total, shop:currentUser.login, shopName:currentShop.name, items, comment, createdAt:Date.now(), expiresAt:Date.now()+10*60*1000, status:"pending" };
-  if(c.d){ inv.subtotal=c.sub; inv.discount=c.d; inv.discountLabel = termDisc.t==="pct" ? `Скидка ${termDisc.v}%` : "Скидка"; }
-  const btn = $("terminalCreateBtn"); btn.disabled = true;
-  try{ await set(ref(db,`invoices/${code}`), inv); activeInvoice = inv; renderInvoice(inv); listenInvoice(code); toast("Счёт выставлен"); }
-  catch(e){ toast("Ошибка: "+e.message,"bad"); }
-  btn.disabled = false;
+  const btn=$("terminalCreateBtn");
+  if(!currentUser || !currentShop) return toast("Сначала откройте свой терминал","bad");
+  const rows=termItems.filter(it=>(it.name||"").trim() && Number(unitOf(it))>0);
+  if(!rows.length) return toast("Добавьте товар с названием и ценой больше 0 ₽","bad");
+  const c=calcTerm();
+  if(!Number.isFinite(c.total)||c.total<=0) return toast("Итог должен быть больше 0 ₽","bad");
+  const items=rows.map(it=>({name:it.name.trim(),qty:Math.max(1,Number(it.qty)||1),price:unitOf(it),...(it.desc?{desc:it.desc}:{}),...(it.disc?{disc:it.disc,origPrice:it.price}:{})}));
+  const comment=$("termComment").value.trim();
+  let code=genPayCode(), attempts=0;
+  btn.disabled=true;
+  try {
+    while((await get(ref(db,`invoices/${code}`))).exists() && attempts++<5) code=genPayCode();
+    if(attempts>=5) throw new Error("Не удалось создать уникальный код. Повторите.");
+    const now=Date.now();
+    const inv={code,amount:c.total,shop:currentUser.login,shopName:currentShop.name,items,comment,createdAt:now,expiresAt:now+10*60*1000,status:"pending"};
+    if(c.d){inv.subtotal=c.sub;inv.discount=c.d;inv.discountLabel=termDisc.t==="pct"?`Скидка ${termDisc.v}%`:"Скидка";}
+    await set(ref(db,`invoices/${code}`),inv);
+    activeInvoice=inv; renderInvoice(inv); listenInvoice(code);
+    toast("Счёт создан. Покупатель может отсканировать QR или ввести код.");
+  } catch(e) { toast("Ошибка создания счёта: "+(e?.message||e),"bad"); }
+  finally { btn.disabled=false; }
 };
 function renderInvoice(inv){
   show($("terminalInvoice"));
@@ -2774,89 +2945,79 @@ async function doRefund(code){
 }
 
 /* ===== PAY ===== */
+let lookupRequest=0;
+function normalizeInvoiceCode(raw){
+  let value=String(raw||"").trim();
+  try { if(/^https?:\/\//i.test(value)){ const u=new URL(value); value=u.searchParams.get("code")||u.searchParams.get("invoice")||u.pathname.split("/").filter(Boolean).pop()||value; } } catch {}
+  try { value=decodeURIComponent(value); } catch {}
+  return value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
+}
 $("payCodeInput").oninput = async () => {
-  const code = $("payCodeInput").value.trim().toUpperCase();
+  const code=normalizeInvoiceCode($("payCodeInput").value);
   $("payLookupMsg").textContent=""; hide($("payLookupResult")); pendingInvoice=null;
-  if(code.length<4) return;
+  if(code.length<8) return;
   await lookupInvoice(code);
 };
-async function lookupInvoice(code){
-  const snap = await get(ref(db,`invoices/${code}`));
-  if(!snap.exists()) return $("payLookupMsg").textContent="Код не найден";
-  const inv = snap.val();
-  if(inv.status!=="pending") return $("payLookupMsg").textContent="Неактивен";
-  if(Date.now()>inv.expiresAt) return $("payLookupMsg").textContent="Истёк";
-  if(inv.shop===currentUser.login) return $("payLookupMsg").textContent="Это ваш счёт";
-  pendingInvoice=inv;
-  $("payShopName").textContent=inv.shopName;
-  $("payAmount").textContent=inv.amount.toLocaleString("ru-RU")+" ₽";
-  $("payCreatedAt").textContent=fmtDate(inv.createdAt);
-  const prev = $("payReceiptPreview");
-  if(inv.items && inv.items.length){
-    prev.innerHTML = `<div class="receipt" style="margin-top:0;background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(inv.shopName)}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(inv.createdAt)}</div></div>
-      ${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name)}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${it.qty}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${(it.qty*it.price).toLocaleString("ru-RU")} ₽</div></div>`).join("")}${discRow(inv)}
-      <div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent);font-variant-numeric:tabular-nums">${inv.amount.toLocaleString("ru-RU")} ₽</span></div></div>`;
-  } else prev.innerHTML = "";
-  show($("payLookupResult"));
+async function lookupInvoice(rawCode){
+  const code=normalizeInvoiceCode(rawCode), request=++lookupRequest;
+  if(!code) return;
+  $("payLookupMsg").textContent="Проверяем счёт…";
+  try {
+    const snap=await get(ref(db,`invoices/${code}`));
+    if(request!==lookupRequest) return;
+    if(!snap.exists()){ $("payLookupMsg").textContent="Счёт с таким кодом не найден"; hide($("payLookupResult")); return; }
+    const inv=snap.val();
+    if(inv.status!=="pending"){
+      const labels={paid:"Этот счёт уже оплачен",paying:"Оплата уже обрабатывается",cancelled:"Счёт отменён",expired:"Срок действия счёта истёк",refunded:"По счёту оформлен возврат"};
+      $("payLookupMsg").textContent=labels[inv.status]||"Счёт недоступен";
+      hide($("payLookupResult")); pendingInvoice=null; return;
+    }
+    if(!inv.expiresAt || Date.now()>inv.expiresAt){ $("payLookupMsg").textContent="Срок действия счёта истёк"; hide($("payLookupResult")); return; }
+    if(inv.shop===currentUser?.login){ $("payLookupMsg").textContent="Нельзя оплатить собственный счёт"; hide($("payLookupResult")); return; }
+    pendingInvoice=inv;
+    $("payShopName").textContent=inv.shopName||"Магазин";
+    $("payAmount").textContent=Number(inv.amount||0).toLocaleString("ru-RU")+" ₽";
+    $("payCreatedAt").textContent=fmtDate(inv.createdAt||Date.now());
+    const prev=$("payReceiptPreview");
+    if(inv.items&&inv.items.length){
+      prev.innerHTML=`<div class="receipt" style="margin-top:0;background:var(--card2);border-radius:var(--radius-sm);padding:16px;margin:14px 0;border:1px dashed var(--border-strong);position:relative"><div class="receipt-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong)"><div class="shop" style="font-weight:700;font-size:14px">${escapeHtml(inv.shopName||"Магазин")}</div><div class="date" style="font-size:11px;color:var(--muted)">${fmtDate(inv.createdAt||Date.now())}</div></div>${inv.items.map(it=>`<div class="receipt-item" style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;gap:8px"><div class="n" style="flex:1;color:var(--text2)">${escapeHtml(it.name||"Товар")}</div><div class="q" style="color:var(--muted);font-size:11px;white-space:nowrap">×${Number(it.qty)||1}</div><div class="p" style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">${((Number(it.qty)||1)*(Number(it.price)||0)).toLocaleString("ru-RU")} ₽</div></div>`).join("")}${discRow(inv)}<div class="receipt-total" style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-strong)"><span>Итого</span><span class="p" style="color:var(--accent)">${Number(inv.amount||0).toLocaleString("ru-RU")} ₽</span></div></div>`;
+    } else prev.innerHTML="";
+    $("payLookupMsg").textContent="";
+    show($("payLookupResult"));
+  } catch(e) {
+    if(request===lookupRequest) $("payLookupMsg").textContent="Ошибка проверки: "+(e?.message||e);
+  }
 }
-let payBusy = false;
-$("payConfirmBtn").onclick = async () => {
-  if(!pendingInvoice || payBusy) return;
-  payBusy = true; const payBtn = $("payConfirmBtn"); payBtn.disabled = true;
-  const inv = pendingInvoice; let locked = false, charged = false;
-  $("payLookupMsg").textContent=""; $("payLookupMsg").className="error";
-  try{
-    if(!await bigOk(inv.amount,"Оплата: "+inv.shopName)) return;
-    const lock = await runTransaction(ref(db,`invoices/${inv.code}/status`), c=>c==="pending"?"paying":undefined);
-    if(!lock.committed){ pendingInvoice=null; hide($("payLookupResult")); return $("payLookupMsg").textContent="Счёт уже оплачен или недоступен"; }
-    locked = true;
-    const tx = await runTransaction(ref(db,`users/${currentUser.login}/balance`), c=>{
-      const v=c??0; if(v<inv.amount) return; return v-inv.amount;
-    });
-    if(!tx.committed){ await set(ref(db,`invoices/${inv.code}/status`),"pending"); locked=false; return $("payLookupMsg").textContent="Мало средств"; }
-    charged = true;
-    await runTransaction(ref(db,`users/${inv.shop}/balance`), c=>(c??0)+inv.amount);
-    await update(ref(db,`invoices/${inv.code}`),{status:"paid",paidAt:Date.now(),paidBy:currentUser.login});
-    await set(ref(db,`transfers/${Date.now()}_shop_${currentUser.login}`),{
-      from:currentUser.login, to:inv.shop, amount:inv.amount, comment:"Оплата: "+inv.shopName,
-      ts:Date.now(), type:"payment",
-      receipt: inv.items ? {shopName: inv.shopName, items: inv.items, total: inv.amount} : null
-    });
-    const nid1 = push(ref(db,`notifications/${currentUser.login}`)).key;
-    await set(ref(db,`notifications/${currentUser.login}/${nid1}`),{
-      title:"Покупка оплачена", text:`${inv.amount.toLocaleString("ru-RU")} ₽ · ${inv.shopName}`,
-      kind:"payment", ts:Date.now(), read:false
-    }).catch(()=>{});
-    $("payLookupMsg").className="okmsg";
-    $("payLookupMsg").textContent=`Оплачено ${inv.amount} ₽`;
-    hide($("payLookupResult")); $("payCodeInput").value="";
-    pendingInvoice=null; confetti(); toast("Оплата прошла");
-  }catch(e){
-    if(locked && !charged){ try{ await set(ref(db,`invoices/${inv.code}/status`),"pending"); }catch{} }
-    $("payLookupMsg").textContent="Ошибка: "+e.message;
-  }finally{ payBusy = false; payBtn.disabled = false; }
-};
 
 /* ===== QR SCANNER ===== */
-$("scanQrBtn").onclick = () => startScanner();
-$("stopScanBtn").onclick = () => stopScanner();
+$("scanQrBtn").onclick=()=>startScanner();
+$("stopScanBtn").onclick=()=>stopScanner();
 async function startScanner(){
+  if(!currentUser) return toast("Сначала войдите в аккаунт","bad");
+  if(typeof Html5Qrcode==="undefined"){ $("payLookupMsg").textContent="Сканер не загрузился. Введите код вручную."; return; }
   show($("scannerWrap"));
-  if(html5QrCode) await stopScanner();
-  try{
-    html5QrCode = new Html5Qrcode("reader");
+  try {
+    if(html5QrCode) await stopScanner();
+    html5QrCode=new Html5Qrcode("reader");
     await html5QrCode.start({facingMode:"environment"},{fps:10,qrbox:{width:220,height:220}},
-      text=>{
-        stopScanner();
-        const code = text.trim().toUpperCase();
-        $("payCodeInput").value = code;
-        lookupInvoice(code);
-        toast("QR распознан");
-      }, ()=>{});
-  }catch(e){ hide($("scannerWrap")); $("payLookupMsg").textContent="Камера недоступна"; }
+      async text=>{
+        await stopScanner();
+        const code=normalizeInvoiceCode(text);
+        $("payCodeInput").value=code;
+        await lookupInvoice(code);
+        toast("QR-код распознан");
+      },()=>{});
+  } catch(e) {
+    await stopScanner();
+    $("payLookupMsg").textContent="Не удалось включить камеру. Разрешите доступ к камере или введите код вручную.";
+  }
 }
 async function stopScanner(){
-  if(html5QrCode){ try{ await html5QrCode.stop(); html5QrCode.clear(); }catch{} html5QrCode=null; }
+  if(html5QrCode){
+    const scanner=html5QrCode; html5QrCode=null;
+    try{if(scanner.isScanning) await scanner.stop();}catch{}
+    try{scanner.clear();}catch{}
+  }
   hide($("scannerWrap"));
 }
 
@@ -3195,11 +3356,13 @@ function applyPublicSiteMode(value){
   const status = screen.querySelector(".ms-status");
   if(status) status.innerHTML = publicSiteIsMaintenance ? "<i></i> SYSTEM UPDATE" : "<i></i> ONLINE";
   if(publicSiteIsMaintenance){
+    screen.setAttribute("aria-hidden","false");
     screen.classList.remove("out");
-    screen.classList.add("always");
-  }else if(publicSiteModeBootFinished){
-    screen.classList.remove("always");
+    screen.classList.add("show","always");
+  }else{
+    screen.classList.remove("always","show");
     screen.classList.add("out");
+    screen.setAttribute("aria-hidden","true");
   }
 }
 function startPublicSiteMode(){
@@ -3234,8 +3397,8 @@ function startPublicSiteMode(){
   publicSiteModeBootFinished = true;
   const s = $("splash");
   if(s){
-    if(publicSiteIsMaintenance){ s.classList.remove("out"); s.classList.add("always"); }
-    else { s.classList.remove("always"); s.classList.add("out"); setTimeout(()=>s.classList.remove("show"),800); }
+    if(publicSiteIsMaintenance){ s.setAttribute("aria-hidden","false"); s.classList.add("show","always"); s.classList.remove("out"); }
+    else { s.classList.remove("always","show"); s.classList.add("out"); s.setAttribute("aria-hidden","true"); }
   }
   document.body.classList.remove("booting");
 })();
@@ -3477,6 +3640,20 @@ $("txDone").onclick=()=>{ $("txOv").className="tx-ov"; go("home"); };
     box-shadow: 0 8px 30px #0005; transition: .18s ease;
   }
   #nb-copy-warning.nb-show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* NeoStyle PLUS — premium avatar membership */
+  #neoStyleBtn{width:38px;height:38px;min-width:38px;border-radius:13px;font-size:19px;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}#neoStyleBtn:active{transform:scale(.92)}
+  .neo-sub-modal{max-height:min(86vh,760px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+  .avatar-premium-card{position:relative;isolation:isolate;overflow:hidden;padding:20px;border-radius:26px;color:#fff;background:radial-gradient(circle at 90% 8%,rgba(110,255,196,.28),transparent 30%),radial-gradient(circle at 0 100%,rgba(20,184,130,.22),transparent 35%),linear-gradient(145deg,#061b16 0%,#064e3b 48%,#087b62 100%);box-shadow:0 20px 48px rgba(4,70,49,.24)}
+  .avatar-premium-glow{position:absolute;z-index:-1;width:180px;height:180px;border-radius:50%;right:-75px;top:-85px;border:1px solid #ffffff24;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}.avatar-premium-head{display:flex;align-items:center;justify-content:space-between}.avatar-premium-kicker{font-size:9px;letter-spacing:2px;font-weight:900;color:#a7f3d0}.avatar-premium-title{font-size:25px;font-weight:900;letter-spacing:-.8px;margin-top:5px}.avatar-premium-title span{font-size:9px;vertical-align:middle;letter-spacing:1px;padding:4px 7px;border-radius:7px;background:linear-gradient(135deg,#fef3c7,#d6a84b);color:#422006}.avatar-premium-mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff38;border-radius:16px;background:#ffffff16;color:#d1fae5;font-size:26px}.avatar-premium-copy{max-width:330px;font-size:12px;line-height:1.6;color:#d1fae5;margin:15px 0}.avatar-premium-price{display:flex;align-items:center;gap:10px;margin:15px 0}.avatar-premium-price strong{font-size:34px;letter-spacing:-1.5px}.avatar-premium-price span{font-size:10px;line-height:1.35;color:#bbf7d0}.avatar-premium-perks{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.avatar-premium-perks span{font-size:10px;padding:7px 9px;border:1px solid #ffffff26;border-radius:999px;background:#ffffff12;color:#ecfdf5}.avatar-premium-status{font-size:11px;color:#bbf7d0;margin:13px 0 10px}.avatar-premium-card .avatar-premium-cta{width:100%;border:0;border-radius:14px;padding:13px;background:linear-gradient(135deg,#ecfdf5,#a7f3d0);color:#064e3b;font-weight:900;box-shadow:0 8px 22px #022c2245}.avatar-premium-foot{text-align:center;font-size:9px;color:#a7f3d0;margin-top:10px;opacity:.8}
+  .neo-elite-badge{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:4px;padding:3px 6px;border-radius:7px;background:linear-gradient(135deg,#fff1b8,#d6a84b 55%,#a66b19);color:#422006;font-size:8px;font-weight:950;letter-spacing:.55px;box-shadow:0 2px 8px #b7791f35;white-space:nowrap}
+  .neo-premium-ring{outline:2px solid #d6a84b;outline-offset:2px;box-shadow:0 0 0 4px #d6a84b22}
+  .msg-mini-avatar.neo-premium-ring{position:relative}.msg-mini-avatar.neo-premium-ring:after{content:"✦";position:absolute;right:-5px;bottom:-4px;width:13px;height:13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff1b8,#c58a2a);color:#422006;font-size:9px;font-weight:900;border:1px solid #fff}
+  .neo-sub-renew{cursor:pointer;user-select:none}.neo-sub-renew input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;width:23px!important;height:23px!important;flex:0 0 23px!important;accent-color:#059669;cursor:pointer;margin:0 2px 0 8px}
+  .neo-renew-state{font-weight:800;color:var(--accent)!important}
+  .neo-sub-modal{max-width:440px;margin:0 auto}.neo-sub-hero{position:relative;overflow:hidden;text-align:center;padding:24px 16px 20px;border-radius:22px;background:radial-gradient(circle at 50% 0,#34d39955,transparent 45%),linear-gradient(145deg,#041b16,#065f46 58%,#0f766e);color:#fff}.neo-sub-orbit{position:absolute;border:1px solid #ffffff20;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%)}.neo-sub-orbit-one{width:170px;height:170px}.neo-sub-orbit-two{width:220px;height:220px}.neo-sub-logo{position:relative;margin:0 auto 8px;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#ffffff1c;color:#d1fae5;font-size:24px}.neo-sub-eyebrow{position:relative;font-size:8px;letter-spacing:2.5px;font-weight:900;color:#a7f3d0}.neo-sub-heading{position:relative;font-size:27px;font-weight:900;margin-top:4px}.neo-sub-heading em{font-style:normal;color:#fde68a}.neo-sub-tagline{position:relative;font-size:11px;color:#d1fae5;margin-top:5px}.neo-sub-avatar{position:relative;width:58px;height:58px;margin:17px auto 0;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#a7f3d0,#10b981);color:#064e3b;font-size:25px;font-weight:900;border:3px solid #ffffffaa;box-shadow:0 8px 24px #0003}.neo-sub-avatar span{position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#fef3c7;color:#92400e;font-size:13px}.neo-sub-body{padding:16px 2px 2px}.neo-sub-benefit{display:flex;align-items:center;gap:11px;margin:10px 0}.neo-sub-benefit>span{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:#dcfce7;color:#047857;font-size:18px}.neo-sub-benefit b,.neo-sub-benefit small{display:block}.neo-sub-benefit b{font-size:12px}.neo-sub-benefit small{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}.neo-sub-pricebox{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;margin:16px 0;border:1px solid #a7f3d0;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#f0fdfa)}.neo-sub-pricebox small{font-size:8px;letter-spacing:1.5px;color:#047857;font-weight:900}.neo-sub-price{font-size:26px;font-weight:900;color:#065f46;margin-top:2px}.neo-sub-price span{font-size:11px;font-weight:600;color:#047857}.neo-sub-price-note{text-align:right;font-size:9px;line-height:1.4;color:#047857}.neo-sub-label{display:block;font-size:11px;font-weight:800;margin:12px 0 6px}.neo-sub-select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:12px}.neo-sub-renew{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:13px}.neo-sub-renew b,.neo-sub-renew small{display:block}.neo-sub-renew b{font-size:12px}.neo-sub-renew small{font-size:10px;color:var(--muted);margin-top:3px}.neo-sub-renew input{width:20px;height:20px;accent-color:#059669}.neo-sub-current{font-size:10px;color:var(--muted);margin:10px 0}.neo-sub-actions{display:grid;grid-template-columns:.8fr 1.4fr;gap:8px;margin-top:12px}.neo-sub-actions button{margin:0!important}.neo-sub-actions .neo-sub-buy{background:linear-gradient(135deg,#059669,#047857);color:#fff;border:0;box-shadow:0 8px 18px #04785730}.neo-sub-save{width:100%;margin-top:8px!important;background:transparent!important;color:var(--accent)!important;border:1px solid var(--border)!important;box-shadow:none!important;font-size:11px!important}.neo-sub-legal{text-align:center;font-size:9px;line-height:1.45;color:var(--muted);margin-top:10px}
+  .avatar-photo{object-fit:cover!important;background:#e2e8f0!important;color:transparent!important}.chat-avatar img,.chat-header-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.chat-avatar{overflow:hidden}.chat-header-avatar{overflow:hidden}.msg-row{align-items:flex-end;gap:6px}.msg-mini-avatar{width:25px;height:25px;flex:0 0 25px;border-radius:50%;object-fit:cover;background:var(--card3);font-size:10px;display:grid;place-items:center;color:var(--muted);overflow:hidden}.msg-mini-avatar img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:420px){.avatar-premium-card{padding:16px}.neo-sub-hero{padding:20px 12px}.neo-sub-heading{font-size:24px}}
 </style>
 <div id="nb-copy-warning" role="status" aria-live="polite">Нельзя копировать</div>
 <script>
