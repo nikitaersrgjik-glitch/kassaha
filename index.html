@@ -542,6 +542,48 @@
   }
   .chat-send-btn:active{transform:scale(.9)}
   .chat-send-btn svg{width:20px;height:20px}
+  .chat-plus-btn{width:44px;height:44px;min-width:44px;padding:0;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:400;line-height:1;background:var(--card2);color:var(--accent);border:1px solid var(--border);box-shadow:0 3px 10px rgba(15,23,42,.06);transition:transform .22s var(--spring),background .2s}
+  .chat-plus-btn:active{transform:rotate(45deg) scale(.92)}
+  .chat-attach-menu{position:absolute;z-index:30;left:12px;bottom:calc(72px + var(--safe-bottom));width:min(280px,calc(100vw - 24px));padding:8px;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 48px rgba(15,23,42,.18);display:grid;gap:5px;animation:chatMenuIn .18s var(--out)}
+  @keyframes chatMenuIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .chat-attach-menu button{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:1px 10px;background:transparent;color:var(--text);padding:10px;border-radius:12px;margin:0}
+  .chat-attach-menu button:active{background:var(--card3)}
+  .chat-attach-menu button span{grid-row:1/3;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--card3);color:var(--accent);font-size:20px}
+  .chat-attach-menu button b{font-size:13px}.chat-attach-menu button small{font-size:11px;color:var(--muted)}
+  .msg-attachment-image{display:block;width:min(230px,100%);max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:5px;cursor:zoom-in}
+  .msg-file-card,.msg-transfer-card{display:flex;align-items:center;gap:10px;min-width:170px;padding:10px;border-radius:12px;background:rgba(255,255,255,.14);color:inherit;text-decoration:none}
+  .msg-row.theirs .msg-file-card,.msg-row.theirs .msg-transfer-card{background:var(--card3)}
+  .msg-file-icon,.msg-transfer-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.2);font-size:18px;flex-shrink:0}
+  .msg-file-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}.msg-file-size{font-size:10px;opacity:.72;margin-top:2px}
+  .msg-transfer-card strong{display:block;font-size:17px}.msg-transfer-card small{display:block;font-size:10px;opacity:.75}
+
+/* NeoBank chat polish + voice UI */
+#screen-chat{isolation:isolate}
+#screen-chat .chat-header{background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 5px 24px rgba(15,23,42,.045)}
+#screen-chat .chat-messages{background:radial-gradient(520px 260px at 12% 0%,rgba(34,197,94,.10),transparent 72%),radial-gradient(520px 280px at 100% 65%,rgba(59,130,246,.055),transparent 72%),var(--bg)}
+#screen-chat .chat-input-bar{background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 -8px 28px rgba(15,23,42,.045)}
+#screen-chat .msg-bubble{border-radius:19px;box-shadow:0 5px 18px rgba(15,23,42,.055);transition:transform .2s var(--out),box-shadow .2s}
+#screen-chat .msg-row.mine .msg-bubble{background:linear-gradient(135deg,#16a34a 0%,#22c55e 58%,#34d399 100%);box-shadow:0 7px 20px rgba(22,163,74,.16)}
+#screen-chat .msg-row.theirs .msg-bubble{background:color-mix(in srgb,var(--card) 94%,#dcfce7);border-color:color-mix(in srgb,var(--border) 75%,#bbf7d0)}
+#screen-chat .chat-header-avatar{box-shadow:0 4px 14px rgba(34,197,94,.18);border:1px solid rgba(255,255,255,.7)}
+#screen-chat .chat-plus-btn,#screen-chat .chat-voice-btn,#screen-chat .chat-send-btn{transition:transform .22s var(--spring),box-shadow .22s,filter .22s}
+#screen-chat .chat-plus-btn:hover,#screen-chat .chat-voice-btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(15,23,42,.10)}
+#screen-chat .chat-send-btn:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 8px 20px rgba(22,163,74,.25)}
+.chat-voice-btn{width:44px;height:44px;min-width:44px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;padding:0;margin:0;background:var(--card2);color:var(--accent);box-shadow:0 3px 10px rgba(15,23,42,.06)}
+.chat-voice-btn svg{width:20px;height:20px}
+.chat-voice-btn.recording{background:linear-gradient(135deg,#ef4444,#dc2626);border-color:#ef4444;color:white;box-shadow:0 0 0 5px rgba(239,68,68,.13),0 6px 18px rgba(220,38,38,.22);animation:voicePulse 1.15s ease-in-out infinite}
+@keyframes voicePulse{50%{box-shadow:0 0 0 9px rgba(239,68,68,.04),0 6px 18px rgba(220,38,38,.18)}}
+.chat-recording-strip{display:flex;align-items:center;gap:9px;padding:9px 14px 5px;background:color-mix(in srgb,var(--card) 90%,transparent);font-size:12px;color:var(--text);border-top:1px solid var(--border)}
+.chat-recording-strip small{margin-left:auto;color:var(--muted);font-size:10px}
+.chat-recording-strip button{background:var(--card3);color:var(--bad);border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:11px}
+.chat-recording-pulse{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.12);animation:voicePulse 1.15s infinite}
+.msg-voice-player{width:min(245px,100%);height:42px;display:block}
+.msg-voice-caption{font-size:11px;opacity:.8;margin-bottom:5px}
+.msg-voice-wrap{display:flex;flex-direction:column;gap:4px;min-width:210px;max-width:250px}
+.msg-voice-duration{font-size:10px;opacity:.75}
+.chat-attach-menu button{transition:background .18s,transform .18s var(--out)}
+.chat-attach-menu button:hover{background:var(--card3);transform:translateX(2px)}
+@media(max-width:390px){.chat-input-bar{gap:6px;padding-left:9px;padding-right:9px}.chat-plus-btn,.chat-voice-btn,.chat-send-btn{width:40px;height:40px;min-width:40px}.chat-input-bar textarea{font-size:14px;padding-left:12px;padding-right:12px}}
 
 /* ===== v3.0 ===== */
 :root{--out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);--glass:rgba(255,255,255,.8)}
@@ -1304,11 +1346,28 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
         </button>
       </div>
       <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-recording-strip hidden" id="chatRecordingStrip">
+        <span class="chat-recording-pulse"></span>
+        <span id="chatRecordingLabel">Идёт запись · 00:00</span>
+        <button type="button" id="chatRecordCancel" aria-label="Отменить запись">Отмена</button>
+        <small>Нажми микрофон, чтобы отправить</small>
+      </div>
       <div class="chat-input-bar">
+        <button class="chat-plus-btn" id="chatPlusBtn" type="button" aria-label="Прикрепить" title="Прикрепить">＋</button>
         <textarea id="chatInput" placeholder="Сообщение…" rows="1"></textarea>
+        <button class="chat-voice-btn" id="chatVoiceBtn" type="button" aria-label="Записать голосовое" title="Голосовое сообщение">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
+        </button>
         <button class="chat-send-btn" id="chatSendBtn" aria-label="Отправить">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
+        <input id="chatImageInput" type="file" accept="image/*" hidden>
+        <input id="chatFileInput" type="file" hidden>
+      </div>
+      <div id="chatAttachMenu" class="chat-attach-menu hidden">
+        <button type="button" id="chatAttachPhoto"><span>▧</span><b>Фото</b><small>Отправить изображение</small></button>
+        <button type="button" id="chatAttachFile"><span>⌁</span><b>Файл</b><small>Документ или вложение</small></button>
+        <button type="button" id="chatAttachMoney"><span>₽</span><b>Перевод</b><small>Отправить средства</small></button>
       </div>
     </div>
 
@@ -1763,23 +1822,28 @@ $("toggleBalance").onclick = () => {
 
 /* ===== AUTH ===== */
 let authMode="login";
-$("tabLogin").onclick=()=>{authMode="login";$("tabLogin").classList.add("active");$("tabRegister").classList.remove("active");$("authBtn").textContent="Войти";};
-$("tabRegister").onclick=()=>{authMode="register";$("tabRegister").classList.add("active");$("tabLogin").classList.remove("active");$("authBtn").textContent="Зарегистрироваться";};
+$("tabLogin").onclick=()=>{authMode="login";$("tabLogin").classList.add("active");$("tabRegister").classList.remove("active");$("authBtn").textContent="Войти";$("authError").textContent="";$("authPassword").autocomplete="current-password";};
+$("tabRegister").onclick=()=>{authMode="register";$("tabRegister").classList.add("active");$("tabLogin").classList.remove("active");$("authBtn").textContent="Зарегистрироваться";$("authError").textContent="";$("authPassword").autocomplete="new-password";};
 
-$("authBtn").onclick = async () => {
+let authBusy = false;
+async function submitAuth(){
+  if(authBusy) return;
   const login = $("authLogin").value.trim();
   const password = $("authPassword").value;
   $("authError").textContent="";
-  if(!login||!password) return $("authError").textContent="Заполни все поля";
-  if(login.length<3) return $("authError").textContent="Логин ≥ 3 символа";
-  if(password.length<4) return $("authError").textContent="Пароль ≥ 4 символа";
+  if(!login||!password) return $("authError").textContent="Заполни логин и пароль";
+  if(login.length<3) return $("authError").textContent="Логин должен быть не короче 3 символов";
+  if(password.length<4) return $("authError").textContent="Пароль должен быть не короче 4 символов";
   if(/[.#$\[\]\/]/.test(login)) return $("authError").textContent="Логин без . # $ [ ] /";
-  const pHash = await sha256(password);
-  const userRef = ref(db, `users/${login}`);
-  try {
+  authBusy=true;
+  const btn=$("authBtn"), oldText=btn.textContent;
+  btn.disabled=true; btn.textContent=authMode==="register"?"Создаём аккаунт…":"Проверяем…";
+  try{
+    const pHash = await sha256(password);
+    const userRef = ref(db, `users/${login}`);
     const snap = await get(userRef);
     if(authMode==="register"){
-      if(snap.exists()) return $("authError").textContent="Логин занят";
+      if(snap.exists()) { $("authError").textContent="Логин занят"; return; }
       const u = {login,passwordHash:pHash,balance:0,card:genCard(),blocked:false,createdAt:Date.now()};
       await set(userRef,u);
       localStorage.setItem(SESSION_KEY,JSON.stringify({login,token:pHash}));
@@ -1787,15 +1851,19 @@ $("authBtn").onclick = async () => {
       toast("Аккаунт создан");
       startPinSetup(u, {afterRegister:true});
     } else {
-      if(!snap.exists()) return $("authError").textContent="Пользователь не найден";
+      if(!snap.exists()) { $("authError").textContent="Пользователь не найден"; return; }
       const u = snap.val();
-      if(u.passwordHash!==pHash) return $("authError").textContent="Неверный пароль";
-      if(u.blocked) return $("authError").textContent="Карта заблокирована";
+      if(u.passwordHash!==pHash) { $("authError").textContent="Неверный пароль"; return; }
+      if(u.blocked) { $("authError").textContent="Аккаунт заблокирован"; return; }
       localStorage.setItem(SESSION_KEY,JSON.stringify({login,token:pHash}));
       showWelcome(u,{enter:true});
     }
-  } catch(e){ $("authError").textContent="Ошибка: "+e.message; }
-};
+  }catch(e){ $("authError").textContent="Не удалось выполнить вход: "+(e?.message||"ошибка подключения"); }
+  finally{authBusy=false;btn.disabled=false;btn.textContent=oldText;}
+}
+$("authBtn").onclick = submitAuth;
+["authLogin","authPassword"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitAuth();}}));
+
 
 async function restoreSession(){
   try{
@@ -1938,6 +2006,7 @@ function enterBank(user){
 }
 
 $("logoutBtn").onclick = async () => {
+  if(voiceRecorder&&voiceRecorder.state==="recording")cancelVoiceRecording();
   stopScanner(); stopCardScanner(); stopChatListener();
   if(unsubBalance) unsubBalance();
   if(unsubInvoice) unsubInvoice();
@@ -2330,6 +2399,7 @@ function stopChatListener(){
 
 async function openChat(peerId){
   if(!currentUser || !peerId) return;
+  if(voiceRecorder&&voiceRecorder.state==="recording")cancelVoiceRecording();
   if(peerId === currentUser.login){ toast("Это ваш ID", "bad"); return; }
   try{
     const snap = await get(ref(db,`users/${peerId}`));
@@ -2386,6 +2456,7 @@ async function markChatRead(){
 
 function renderChatMessages(data){
   const box = $("chatMessages");
+  const wasNearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
   const list = Object.keys(data).map(k=>({id:k,...data[k]})).sort((a,b)=>(a.ts||0)-(b.ts||0));
   if(!list.length){
     box.innerHTML = `<div class="empty">Начните переписку<br><span class="muted">Ваш ID: <b>${escapeHtml(currentUser.login)}</b></span></div>`;
@@ -2400,18 +2471,29 @@ function renderChatMessages(data){
     }
     const mine = m.from === currentUser.login;
     const ticks = mine ? `<span class="ticks ${m.read?'read':''}">${m.read?'✓✓':'✓'}</span>` : "";
+    let body = escapeHtml(m.text||"");
+    if(m.kind==="image" && m.data){
+      body = `<a href="${m.data}" target="_blank" rel="noopener"><img class="msg-attachment-image" src="${m.data}" alt="Фото из чата"></a>${m.caption?`<div>${escapeHtml(m.caption)}</div>`:""}`;
+    }else if(m.kind==="file" && m.data){
+      body = `<a class="msg-file-card" href="${m.data}" download="${escapeHtml(m.fileName||"attachment")}"><span class="msg-file-icon">⌁</span><span><span class="msg-file-name">${escapeHtml(m.fileName||"Файл")}</span><span class="msg-file-size">${escapeHtml(m.fileSizeLabel||"Вложение")} · Скачать</span></span></a>`;
+    }else if(m.kind==="voice" && m.audioData){
+      const voiceMime = ["audio/webm","audio/mp4","audio/ogg","audio/mpeg","audio/wav"].includes(m.audioMime) ? m.audioMime : "audio/webm";
+      body = `<div class="msg-voice-wrap"><div class="msg-voice-caption">🎙 Голосовое сообщение</div><audio class="msg-voice-player" controls preload="none" playsinline src="${escapeHtml(m.audioData)}" type="${voiceMime}"></audio><div class="msg-voice-duration">${Number(m.duration||0)} сек.</div></div>`;
+    }else if(m.kind==="transfer"){
+      body = `<div class="msg-transfer-card"><span class="msg-transfer-icon">₽</span><span><strong>${Number(m.amount||0).toLocaleString("ru-RU")} ₽</strong><small>Перевод NeoBank · ${escapeHtml(m.transferStatus||"Отправлен")}</small></span></div>${m.text?`<div>${escapeHtml(m.text)}</div>`:""}`;
+    }
     html += `
       <div class="msg-row ${mine?'mine':'theirs'}">
         ${mine?(currentUser.avatar?`<span class="msg-mini-avatar ${isNeoPremium(currentUser)?"neo-premium-ring":""}"><img alt="" src="${currentUser.avatar}"></span>`:`<span class="msg-mini-avatar ${isNeoPremium(currentUser)?"neo-premium-ring":""}">${escapeHtml(currentUser.login[0].toUpperCase())}</span>`):(chatPeerUser?.avatar?`<span class="msg-mini-avatar ${isNeoPremium(chatPeerUser)?"neo-premium-ring":""}"><img alt="" src="${chatPeerUser.avatar}"></span>`:`<span class="msg-mini-avatar ${isNeoPremium(chatPeerUser)?"neo-premium-ring":""}">${escapeHtml((chatPeer||"?")[0].toUpperCase())}</span>`)}
         <div class="msg-bubble">
-          ${escapeHtml(m.text||'')}
+          ${body}
           <div class="msg-meta">${fmtTime(m.ts)} ${ticks}</div>
         </div>
       </div>
     `;
   });
   box.innerHTML = html;
-  box.scrollTop = box.scrollHeight;
+  if(wasNearBottom) box.scrollTop = box.scrollHeight;
 }
 
 $("chatSendBtn").onclick = sendChatMessage;
@@ -2448,6 +2530,150 @@ async function sendChatMessage(){
     await update(ref(db), updates);
     vibrate(10);
   }catch(e){ toast("Ошибка отправки: "+e.message, "bad"); input.value = text; }
+}
+
+/* ===== Voice messages ===== */
+let voiceRecorder=null, voiceStream=null, voiceChunks=[], voiceStartedAt=0, voiceTicker=null, voiceCancelled=false;
+const voiceBtn=$("chatVoiceBtn"), recordStrip=$("chatRecordingStrip");
+function formatVoiceTime(seconds){const n=Math.max(0,Math.floor(seconds));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
+function stopVoiceStream(){if(voiceStream){voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null;}}
+function resetVoiceUI(){
+  if(voiceTicker){clearInterval(voiceTicker);voiceTicker=null;}
+  voiceBtn?.classList.remove("recording");voiceBtn?.setAttribute("aria-label","Записать голосовое");
+  recordStrip?.classList.add("hidden");
+}
+async function startVoiceRecording(){
+  if(!currentUser||!chatPeer)return toast("Сначала открой диалог","bad");
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast("Запись голосовых не поддерживается этим браузером","bad");
+  if(!window.isSecureContext && location.hostname!=="localhost")return toast("Для записи голоса открой NeoBank по HTTPS","bad");
+  try{
+    voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    const types=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+    const mime=types.find(t=>MediaRecorder.isTypeSupported?.(t))||"";
+    voiceRecorder=new MediaRecorder(voiceStream,mime?{mimeType:mime,audioBitsPerSecond:48000}:{audioBitsPerSecond:48000});
+    voiceChunks=[];voiceCancelled=false;voiceStartedAt=Date.now();
+    voiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)voiceChunks.push(e.data);};
+    voiceRecorder.onerror=()=>{voiceCancelled=true;stopVoiceStream();resetVoiceUI();toast("Ошибка записи голосового","bad");};
+    voiceRecorder.onstop=async()=>{
+      const duration=Math.min(60,Math.max(1,Math.round((Date.now()-voiceStartedAt)/1000)));
+      const blob=new Blob(voiceChunks,{type:voiceRecorder?.mimeType||"audio/webm"});
+      stopVoiceStream();resetVoiceUI();
+      if(voiceCancelled){voiceChunks=[];voiceRecorder=null;return;}
+      if(!blob.size){voiceChunks=[];voiceRecorder=null;return toast("Запись пустая. Попробуй ещё раз","bad");}
+      if(blob.size>480*1024){voiceChunks=[];voiceRecorder=null;return toast("Голосовое получилось слишком большим. Запиши короче","bad");}
+      try{
+        const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error("Не удалось обработать запись"));reader.readAsDataURL(blob);});
+        await postChatMessage({kind:"voice",audioData:data,audioMime:blob.type.split(";")[0]||"audio/webm",duration,text:""});
+        toast("Голосовое отправлено");
+      }catch(err){toast("Не удалось отправить голосовое: "+err.message,"bad");}
+      finally{voiceChunks=[];voiceRecorder=null;}
+    };
+    voiceRecorder.start(500);
+    voiceBtn.classList.add("recording");voiceBtn.setAttribute("aria-label","Остановить и отправить запись");
+    recordStrip.classList.remove("hidden");
+    const tick=()=>{const elapsed=Math.floor((Date.now()-voiceStartedAt)/1000);$("chatRecordingLabel").textContent="Идёт запись · "+formatVoiceTime(elapsed);if(elapsed>=60)stopVoiceRecording();};
+    tick();voiceTicker=setInterval(tick,250);
+    toast("Запись началась. Нажми микрофон ещё раз для отправки","info");
+  }catch(err){
+    stopVoiceStream();resetVoiceUI();voiceRecorder=null;
+    const msg=err?.name==="NotAllowedError"?"Разреши доступ к микрофону в браузере":err?.name==="NotFoundError"?"Микрофон не найден":(err?.message||"ошибка доступа");
+    toast("Не удалось включить микрофон: "+msg,"bad");
+  }
+}
+function stopVoiceRecording(){if(voiceRecorder&&voiceRecorder.state!=="inactive")voiceRecorder.stop();}
+function cancelVoiceRecording(){voiceCancelled=true;if(voiceRecorder&&voiceRecorder.state!=="inactive")voiceRecorder.stop();else{stopVoiceStream();resetVoiceUI();voiceChunks=[];voiceRecorder=null;}}
+voiceBtn?.addEventListener("click",()=>{if(voiceRecorder&&voiceRecorder.state==="recording")stopVoiceRecording();else if(!voiceRecorder)startVoiceRecording();});
+$("chatRecordCancel")?.addEventListener("click",cancelVoiceRecording);
+window.addEventListener("beforeunload",()=>{cancelVoiceRecording();});
+
+const chatAttachMenu=$("chatAttachMenu");
+$("chatPlusBtn").onclick=()=>chatAttachMenu.classList.toggle("hidden");
+$("chatAttachPhoto").onclick=()=>{chatAttachMenu.classList.add("hidden");$("chatImageInput").click();};
+$("chatAttachFile").onclick=()=>{chatAttachMenu.classList.add("hidden");$("chatFileInput").click();};
+$("chatAttachMoney").onclick=()=>{chatAttachMenu.classList.add("hidden");sendChatMoney();};
+document.addEventListener("click",e=>{if(chatAttachMenu&&!chatAttachMenu.classList.contains("hidden")&&!e.target.closest("#chatAttachMenu")&&!e.target.closest("#chatPlusBtn"))chatAttachMenu.classList.add("hidden");});
+
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(new Error("Не удалось прочитать файл"));r.readAsDataURL(file);});}
+function compressChatImage(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      try{
+        const scale=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));
+        const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        let q=.78,data=c.toDataURL("image/jpeg",q);
+        while(data.length>620000&&q>.38){q-=.08;data=c.toDataURL("image/jpeg",q);}
+        URL.revokeObjectURL(url);
+        if(data.length>700000)reject(new Error("Фото слишком большое. Выбери другое изображение."));
+        else resolve(data);
+      }catch(e){URL.revokeObjectURL(url);reject(e);}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Не удалось открыть изображение"));};img.src=url;
+  });
+}
+async function postChatMessage(payload){
+  if(!currentUser||!chatPeer)throw new Error("Сначала открой диалог");
+  const key=chatKey(currentUser.login,chatPeer),mid=push(ref(db,`chats/${currentUser.login}/${key}/messages`)).key;
+  const msg={from:currentUser.login,to:chatPeer,ts:Date.now(),read:false,...payload};
+  const preview=payload.text|| (payload.kind==="image"?"📷 Фото":payload.kind==="file"?"📎 "+(payload.fileName||"Файл"):payload.kind==="transfer"?"₽ Перевод "+Number(payload.amount||0).toLocaleString("ru-RU")+" ₽":"Вложение");
+  const updates={};
+  updates[`chats/${currentUser.login}/${key}/messages/${mid}`]=msg;
+  updates[`chats/${chatPeer}/${key}/messages/${mid}`]=msg;
+  updates[`chats/${currentUser.login}/${key}/peer`]=chatPeer;
+  updates[`chats/${currentUser.login}/${key}/lastText`]=preview;
+  updates[`chats/${currentUser.login}/${key}/lastTs`]=msg.ts;
+  updates[`chats/${currentUser.login}/${key}/lastFrom`]=currentUser.login;
+  updates[`chats/${chatPeer}/${key}/peer`]=currentUser.login;
+  updates[`chats/${chatPeer}/${key}/lastText`]=preview;
+  updates[`chats/${chatPeer}/${key}/lastTs`]=msg.ts;
+  updates[`chats/${chatPeer}/${key}/lastFrom`]=currentUser.login;
+  const unreadSnap=await get(ref(db,`chats/${chatPeer}/${key}/unread/${chatPeer}`));
+  updates[`chats/${chatPeer}/${key}/unread/${chatPeer}`]=(unreadSnap.val()||0)+1;
+  await update(ref(db),updates);
+}
+$("chatImageInput").addEventListener("change",async e=>{
+  const f=e.target.files?.[0];e.target.value="";if(!f)return;
+  if(!f.type.startsWith("image/"))return toast("Выбери изображение","bad");
+  try{toast("Подготавливаем фото…","info");const data=await compressChatImage(f);await postChatMessage({kind:"image",data,caption:""});toast("Фото отправлено");}
+  catch(err){toast("Не удалось отправить фото: "+err.message,"bad");}
+});
+$("chatFileInput").addEventListener("change",async e=>{
+  const f=e.target.files?.[0];e.target.value="";if(!f)return;
+  if(f.size>350*1024)return toast("Файл слишком большой (максимум 350 КБ)","bad");
+  try{const data=await fileToDataURL(f);await postChatMessage({kind:"file",data,fileName:f.name,fileSizeLabel:(f.size/1024).toFixed(0)+" КБ",mimeType:f.type||"application/octet-stream"});toast("Файл отправлен");}
+  catch(err){toast("Не удалось отправить файл: "+err.message,"bad");}
+});
+async function sendChatMoney(){
+  if(!currentUser||!chatPeer)return;
+  const amount=await askAmount("Перевод в чате",`Получатель: ${chatPeer}. Сумма будет списана с баланса NeoBank.`,"Сумма в ₽");
+  if(amount===null)return;
+  if(!Number.isSafeInteger(amount)||amount<=0)return toast("Укажи корректную сумму","bad");
+  if(!await bigOk(amount,"Перевод пользователю "+chatPeer))return;
+  try{
+    const recipientSnap=await get(ref(db,`users/${chatPeer}`));
+    if(!recipientSnap.exists())throw new Error("Получатель не найден");
+    const recipient=recipientSnap.val();if(recipient.blocked)throw new Error("Аккаунт получателя заблокирован");
+    const debit=await runTransaction(ref(db,`users/${currentUser.login}/balance`),v=>{v=Number(v||0);if(v<amount)return;return v-amount;});
+    if(!debit.committed)throw new Error("Недостаточно средств");
+    let credited=false;
+    try{
+      const credit=await runTransaction(ref(db,`users/${chatPeer}/balance`),v=>(Number(v||0)+amount));
+      if(!credit.committed)throw new Error("Не удалось зачислить перевод");
+      credited=true;
+    }catch(err){
+      if(!credited) await runTransaction(ref(db,`users/${currentUser.login}/balance`),v=>(Number(v||0)+amount)).catch(()=>{});
+      throw err;
+    }
+    const ts=Date.now();
+    await set(ref(db,`transfers/${ts}_chat_${currentUser.login}`),{from:currentUser.login,to:chatPeer,amount,comment:"Перевод из чата",ts,type:"transfer"});
+    const nb=(await get(ref(db,`users/${currentUser.login}/balance`))).val()??0;currentUser.balance=nb;animateBalance(nb);
+    const nid=push(ref(db,`notifications/${chatPeer}`)).key;
+    await set(ref(db,`notifications/${chatPeer}/${nid}`),{title:"Перевод получен",text:`${currentUser.login} перевёл вам ${amount.toLocaleString("ru-RU")} ₽`,kind:"transfer",ts,read:false}).catch(()=>{});
+    try{await postChatMessage({kind:"transfer",amount,text:"Перевод отправлен"});}
+    catch{toast("Перевод выполнен, но карточка не появилась в чате. Проверь историю операций.","info");return;}
+    toast("Перевод отправлен");
+  }catch(err){toast("Не удалось перевести: "+err.message,"bad");}
 }
 
 $("chatClearBtn").onclick = async () => {
@@ -3117,7 +3343,16 @@ function showWelcome(u, {enter=false}={}){
     gateBusy = true;
     const w = $("welcome");
     $("welcomeNick").textContent = u.login;
-    $("welcomeAvatar").textContent = u.login[0].toUpperCase();
+    const welcomeAvatar = $("welcomeAvatar");
+    setAvatar(welcomeAvatar, u.avatar, u.login);
+    const welcomeElite = isNeoPremium(u);
+    welcomeAvatar.classList.toggle("welcome-elite", welcomeElite);
+    const welcomeRing = welcomeAvatar.parentElement;
+    welcomeRing.classList.toggle("welcome-elite-ring", welcomeElite);
+    let eliteMark = welcomeRing.querySelector(".welcome-elite-mark");
+    if(welcomeElite){
+      if(!eliteMark){ eliteMark = document.createElement("span"); eliteMark.className = "welcome-elite-mark"; eliteMark.textContent = "✦ ELITE"; welcomeRing.appendChild(eliteMark); }
+    }else if(eliteMark){ eliteMark.remove(); }
     $("welcomeGreet").textContent = greetWord();
     w.classList.remove("out"); w.classList.remove("show"); void w.offsetWidth; w.classList.add("show");
     let entered = !enter, done = false;
@@ -3641,6 +3876,13 @@ $("txDone").onclick=()=>{ $("txOv").className="tx-ov"; go("home"); };
   }
   #nb-copy-warning.nb-show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* Welcome screen: real profile photo + ELITE treatment */
+  #welcomeAvatar{overflow:hidden;position:relative;z-index:1;border:3px solid rgba(255,255,255,.82);transition:border-color .25s,box-shadow .25s}
+  #welcomeAvatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .w-ring.welcome-elite-ring:before{background:conic-gradient(#fff4c2,#d6a84b,#fff8d8,#a66b19,#fff4c2);filter:drop-shadow(0 0 9px #e9bd5a99);}
+  #welcomeAvatar.welcome-elite{border-color:#f8df9b;box-shadow:0 0 0 5px #d6a84b44,0 16px 42px #d6a84b55}
+  .welcome-elite-mark{position:absolute;z-index:3;right:-5px;bottom:2px;padding:5px 8px;border:1px solid #fff3c4;border-radius:999px;background:linear-gradient(135deg,#fff1b8,#d6a84b 55%,#a66b19);color:#422006;font-size:9px;font-weight:950;letter-spacing:.5px;box-shadow:0 4px 14px #0003;animation:pop2 .55s var(--spring) both}
+
   /* NeoStyle PLUS — premium avatar membership */
   #neoStyleBtn{width:38px;height:38px;min-width:38px;border-radius:13px;font-size:19px;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}#neoStyleBtn:active{transform:scale(.92)}
   .neo-sub-modal{max-height:min(86vh,760px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
@@ -3654,6 +3896,45 @@ $("txDone").onclick=()=>{ $("txOv").className="tx-ov"; go("home"); };
   .neo-sub-modal{max-width:440px;margin:0 auto}.neo-sub-hero{position:relative;overflow:hidden;text-align:center;padding:24px 16px 20px;border-radius:22px;background:radial-gradient(circle at 50% 0,#34d39955,transparent 45%),linear-gradient(145deg,#041b16,#065f46 58%,#0f766e);color:#fff}.neo-sub-orbit{position:absolute;border:1px solid #ffffff20;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%)}.neo-sub-orbit-one{width:170px;height:170px}.neo-sub-orbit-two{width:220px;height:220px}.neo-sub-logo{position:relative;margin:0 auto 8px;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#ffffff1c;color:#d1fae5;font-size:24px}.neo-sub-eyebrow{position:relative;font-size:8px;letter-spacing:2.5px;font-weight:900;color:#a7f3d0}.neo-sub-heading{position:relative;font-size:27px;font-weight:900;margin-top:4px}.neo-sub-heading em{font-style:normal;color:#fde68a}.neo-sub-tagline{position:relative;font-size:11px;color:#d1fae5;margin-top:5px}.neo-sub-avatar{position:relative;width:58px;height:58px;margin:17px auto 0;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#a7f3d0,#10b981);color:#064e3b;font-size:25px;font-weight:900;border:3px solid #ffffffaa;box-shadow:0 8px 24px #0003}.neo-sub-avatar span{position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#fef3c7;color:#92400e;font-size:13px}.neo-sub-body{padding:16px 2px 2px}.neo-sub-benefit{display:flex;align-items:center;gap:11px;margin:10px 0}.neo-sub-benefit>span{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:#dcfce7;color:#047857;font-size:18px}.neo-sub-benefit b,.neo-sub-benefit small{display:block}.neo-sub-benefit b{font-size:12px}.neo-sub-benefit small{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}.neo-sub-pricebox{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;margin:16px 0;border:1px solid #a7f3d0;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#f0fdfa)}.neo-sub-pricebox small{font-size:8px;letter-spacing:1.5px;color:#047857;font-weight:900}.neo-sub-price{font-size:26px;font-weight:900;color:#065f46;margin-top:2px}.neo-sub-price span{font-size:11px;font-weight:600;color:#047857}.neo-sub-price-note{text-align:right;font-size:9px;line-height:1.4;color:#047857}.neo-sub-label{display:block;font-size:11px;font-weight:800;margin:12px 0 6px}.neo-sub-select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:12px}.neo-sub-renew{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:13px}.neo-sub-renew b,.neo-sub-renew small{display:block}.neo-sub-renew b{font-size:12px}.neo-sub-renew small{font-size:10px;color:var(--muted);margin-top:3px}.neo-sub-renew input{width:20px;height:20px;accent-color:#059669}.neo-sub-current{font-size:10px;color:var(--muted);margin:10px 0}.neo-sub-actions{display:grid;grid-template-columns:.8fr 1.4fr;gap:8px;margin-top:12px}.neo-sub-actions button{margin:0!important}.neo-sub-actions .neo-sub-buy{background:linear-gradient(135deg,#059669,#047857);color:#fff;border:0;box-shadow:0 8px 18px #04785730}.neo-sub-save{width:100%;margin-top:8px!important;background:transparent!important;color:var(--accent)!important;border:1px solid var(--border)!important;box-shadow:none!important;font-size:11px!important}.neo-sub-legal{text-align:center;font-size:9px;line-height:1.45;color:var(--muted);margin-top:10px}
   .avatar-photo{object-fit:cover!important;background:#e2e8f0!important;color:transparent!important}.chat-avatar img,.chat-header-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.chat-avatar{overflow:hidden}.chat-header-avatar{overflow:hidden}.msg-row{align-items:flex-end;gap:6px}.msg-mini-avatar{width:25px;height:25px;flex:0 0 25px;border-radius:50%;object-fit:cover;background:var(--card3);font-size:10px;display:grid;place-items:center;color:var(--muted);overflow:hidden}.msg-mini-avatar img{width:100%;height:100%;object-fit:cover}
   @media(max-width:420px){.avatar-premium-card{padding:16px}.neo-sub-hero{padding:20px 12px}.neo-sub-heading{font-size:24px}}
+</style>
+
+<style id="neobank-smooth-motion-v2">
+:root{--nb-motion:cubic-bezier(.22,1,.36,1);--nb-motion-soft:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,.nav button,.qa-tile,.card,.bankcard,.field input,.field textarea,.field select,
+input,textarea,select,.hdr-user,.avatar-photo,.chat-avatar,.msg-mini-avatar,
+.w-ring,.w-av,.neo-premium-ring,.neo-elite-badge,.neo-sub-modal,.modal,.toast{
+  transition-property:transform,opacity,background-color,border-color,box-shadow,color,filter;
+  transition-duration:.28s;transition-timing-function:var(--nb-motion)
+}
+button:not(:disabled):hover,.qa-tile:hover{transform:translateY(-2px)}
+button:not(:disabled):active,.qa-tile:active{transform:translateY(0) scale(.975)}
+.nav button:active{transform:scale(.97)}
+.card,.bankcard{transform:translateZ(0);backface-visibility:hidden}
+.card:hover{box-shadow:0 14px 34px rgba(15,23,42,.075)}
+.screen.active{animation:nbScreenEnter .42s var(--nb-motion) both}
+.screen.active .card,.screen.active .bankcard,.screen.active .qa-grid{animation:nbContentEnter .52s var(--nb-motion) both}
+.screen.active .card:nth-child(2),.screen.active .bankcard:nth-child(2){animation-delay:.045s}
+.screen.active .card:nth-child(3){animation-delay:.085s}
+@keyframes nbScreenEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nbContentEnter{from{opacity:0;transform:translateY(13px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+#modalRoot{transition:opacity .24s var(--nb-motion)}
+#modalRoot .modal{animation:nbModalEnter .38s var(--nb-motion) both}
+@keyframes nbModalEnter{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+#toastRoot .toast{animation:nbToastEnter .32s var(--nb-motion) both}
+@keyframes nbToastEnter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.w-ring{will-change:transform,opacity}
+.w-ring.welcome-elite-ring:before{animation:nbEliteOrbit 5s linear infinite}
+@keyframes nbEliteOrbit{to{transform:rotate(360deg)}}
+#neoStyleBtn:hover,.neo-sub-avatar:hover{transform:translateY(-2px) scale(1.035)}
+.avatar-photo,.hdr-user img,.chat-avatar img,.chat-header-avatar img{transition:transform .35s var(--nb-motion),filter .35s var(--nb-motion)}
+.avatar-photo:hover,.hdr-user:hover img{transform:scale(1.045)}
+input:focus,textarea:focus,select:focus{transition:box-shadow .22s var(--nb-motion),border-color .22s var(--nb-motion)}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 <div id="nb-copy-warning" role="status" aria-live="polite">Нельзя копировать</div>
 <script>
