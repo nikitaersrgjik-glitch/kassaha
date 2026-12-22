@@ -1526,7 +1526,7 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
 </div>
 <div id="pinScreen" class="veil" role="dialog" aria-modal="true" aria-label="ПИН-код">
   <button class="pin-close hidden" id="pinClose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-  <div class="pin-av" id="pinAvatar">N</div>
+  <div class="pin-avatar-wrap" id="pinAvatarWrap"><div class="pin-av" id="pinAvatar">N</div><span class="pin-premium-mark" id="pinPremiumMark">✦ PLUS</span></div>
   <div class="pin-nick" id="pinNick">—</div>
   <div class="pin-title" id="pinTitle"></div>
   <div class="pin-sub" id="pinSub"></div>
@@ -1887,6 +1887,13 @@ function isNeoPremium(user){return !!(user&&Number(user.themeSubUntil||0)>Date.n
 function neoPremiumBadge(user){
   return isNeoPremium(user)?'<span class="neo-elite-badge" title="NeoStyle PLUS · Премиум" aria-label="Премиум">✦ ELITE</span>':"";
 }
+// Официальная отметка NeoBank. Выдаётся только через поле users/{login}/verified из админ-панели.
+function isNeoVerified(user){return !!(user && (user.verified===true || user.verified==="true"));}
+function neoVerifiedBadge(user){
+  return isNeoVerified(user)?'<span class="neo-verified-badge" title="Подтверждённый профиль NeoBank" aria-label="Подтверждённый профиль"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.8 13.7 4.2 10.1l1.5-1.5 2.1 2.1 6-6 1.5 1.5z" fill="currentColor"/></svg></span>':"";
+}
+let unsubVerifiedProfile=null;
+
 function updateThemeSubStatus(){const el=$("themeSubStatus"),btn=$("themeManageBtn");if(!currentUser)return;const until=Number(currentUser.themeSubUntil||0);if(el)el.textContent=until>Date.now()?`✦ Активна до ${new Date(until).toLocaleDateString("ru-RU")}`:"Подписка не активна";if(btn)btn.textContent=until>Date.now()?"Управлять подпиской":"✦ Оформить подписку";const top=$("neoStyleBtn");if(top){top.title=until>Date.now()?`NeoStyle PLUS активна до ${new Date(until).toLocaleDateString("ru-RU")}`:"Оформить NeoStyle PLUS";top.setAttribute("aria-label",top.title);}}
 async function openThemeManager(){
  if(!currentUser)return;
@@ -1981,9 +1988,21 @@ $("avatarChooseBtn").onclick=()=>{if(themeSubActive())$("avatarFileInput").click
 
 function enterBank(user){
   currentUser = user;
+  if(unsubVerifiedProfile) unsubVerifiedProfile();
+  unsubVerifiedProfile = onValue(ref(db,`users/${user.login}`), snap=>{
+    if(!currentUser || currentUser.login!==user.login || !snap.exists()) return;
+    const fresh=snap.val()||{};
+    currentUser.verified=!!fresh.verified;
+    currentUser.themeSubUntil=fresh.themeSubUntil||currentUser.themeSubUntil;
+    const prof=$("profLogin");
+    if(prof) prof.innerHTML=`${escapeHtml(currentUser.login)} ${neoVerifiedBadge(currentUser)} ${neoPremiumBadge(currentUser)}`;
+    const holder=$("cardHolder");
+    if(holder) holder.innerHTML=`${escapeHtml(currentUser.login)} ${neoVerifiedBadge(currentUser)}`;
+    if(chatPeerUser && chatPeer===currentUser.login) chatPeerUser.verified=currentUser.verified;
+  });
   $("cardNumber").textContent = fmtCard(user.card);
-  $("cardHolder").textContent = user.login;
-  $("profLogin").innerHTML = `${escapeHtml(user.login)} ${neoPremiumBadge(user)}`;
+  $("cardHolder").innerHTML = `${escapeHtml(user.login)} ${neoVerifiedBadge(user)}`;
+  $("profLogin").innerHTML = `${escapeHtml(user.login)} ${neoVerifiedBadge(user)} ${neoPremiumBadge(user)}`;
   setAvatar($("profAvatar"),user.avatar,user.login);
   $("profAvatar")?.classList.toggle("neo-premium-ring",isNeoPremium(user));
   $("profCard").textContent = fmtCard(user.card);
@@ -2017,6 +2036,7 @@ $("logoutBtn").onclick = async () => {
   if(unsubBankMessages) unsubBankMessages();
   if(unsubChatsList) unsubChatsList();
   if(unsubUnread) unsubUnread();
+  if(unsubVerifiedProfile){unsubVerifiedProfile();unsubVerifiedProfile=null;}
   currentUser = null; $("hdrUser").textContent = "";
   localStorage.removeItem(SESSION_KEY);
   go("auth", true); screenStack.length = 0; screenStack.push("auth");
@@ -2407,7 +2427,7 @@ async function openChat(peerId){
     chatPeerUser = snap.val();
   }catch{ toast("Ошибка", "bad"); return; }
   chatPeer = peerId;
-  $("chatPeerName").innerHTML = `${escapeHtml(peerId)} ${neoPremiumBadge(chatPeerUser)}`;
+  $("chatPeerName").innerHTML = `${escapeHtml(peerId)} ${neoVerifiedBadge(chatPeerUser)} ${neoPremiumBadge(chatPeerUser)}`;
   setAvatar($("chatPeerAvatar"),chatPeerUser.avatar,peerId);
   $("chatPeerAvatar")?.classList.toggle("neo-premium-ring",isNeoPremium(chatPeerUser));
   $("chatPeerStatus").textContent = "приватная переписка";
@@ -3385,8 +3405,12 @@ function openPin(ctx){
   const u = ctx.user;
   pinCtx = Object.assign({buf:"", first:null, busy:false, tries:0}, ctx);
   if(ctx.mode !== "setup") pinCtx.tries = parseInt(localStorage.getItem(triesKey(u.login))||"0");
-  $("pinAvatar").textContent = u.login[0].toUpperCase();
-  $("pinNick").textContent = u.login;
+  setAvatar($("pinAvatar"),u.avatar,u.login);
+  const pinPremium = isNeoPremium(u);
+  $("pinAvatarWrap").classList.toggle("pin-premium-ring",pinPremium);
+  $("pinPremiumMark").classList.toggle("active",pinPremium);
+  // На экране ПИН-кода оставляем только аватар и премиальную рамку/PLUS.
+  $("pinNick").textContent = "";
   $("pinSkip").classList.toggle("hidden", !ctx.canSkip);
   $("pinClose").classList.toggle("hidden", !ctx.canCancel);
   $("pinForgot").classList.toggle("hidden", ctx.mode !== "unlock");
@@ -3976,6 +4000,34 @@ input:focus,textarea:focus,select:focus{transition:box-shadow .22s var(--nb-moti
 })();
 
 </script>
+
+
+<style id="neobank-verified-badge-v1">
+.neo-verified-badge{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:20px;height:20px;margin-left:5px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#9be7ff 0%,#38bdf8 27%,#2563eb 68%,#173bba 100%);color:#fff;box-shadow:0 2px 8px #2563eb70,0 0 0 2px #fff2,inset 0 1px 2px #ffffffa8;position:relative;top:-1px;flex:0 0 20px;isolation:isolate}
+.neo-verified-badge:before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 20deg,#60d5ff,#2563eb,#9be7ff,#2563eb,#60d5ff);z-index:-1;opacity:.5;filter:blur(2px)}
+.neo-verified-badge:after{content:"";position:absolute;inset:-2px;border:1px solid #60cfffaa;border-radius:50%;pointer-events:none}
+.neo-verified-badge svg{width:15px;height:15px;display:block;filter:drop-shadow(0 1px 1px #123b9a)}
+#profLogin .neo-verified-badge,#chatPeerName .neo-verified-badge{width:22px;height:22px;flex-basis:22px}
+#profLogin .neo-verified-badge svg,#chatPeerName .neo-verified-badge svg{width:16px;height:16px}
+#profLogin .neo-verified-badge,#chatPeerName .neo-verified-badge{width:19px;height:19px;flex-basis:19px}
+#profLogin .neo-verified-badge svg,#chatPeerName .neo-verified-badge svg{width:15px;height:15px}
+#cardHolder .neo-verified-badge{width:14px;height:14px;flex-basis:14px;margin-left:3px}
+#cardHolder .neo-verified-badge svg{width:11px;height:11px}
+
+/* PIN login identity: clean avatar with Premium frame; no nickname/badges row */
+#pinNick{display:none!important}
+.pin-avatar-wrap{position:relative;width:86px;height:86px;display:grid;place-items:center;margin-bottom:0;border-radius:50%;isolation:isolate}
+.pin-avatar-wrap:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#4ade80,#38bdf8,#a7f3d0,#22c55e,#4ade80);z-index:-1;animation:spin 4s linear infinite;opacity:.9}
+.pin-avatar-wrap .pin-av{width:76px;height:76px;overflow:hidden;border:3px solid #ffffffd9;box-shadow:0 10px 32px #22c55e55}
+.pin-avatar-wrap .pin-av img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.pin-avatar-wrap.pin-premium-ring:before{inset:-7px;background:conic-gradient(#fff4c2,#d6a84b,#fff8d8,#a66b19,#fff4c2);filter:drop-shadow(0 0 10px #e9bd5aaa);animation:spin 3s linear infinite}
+.pin-avatar-wrap.pin-premium-ring .pin-av{border-color:#f8df9b;box-shadow:0 0 0 4px #d6a84b55,0 12px 36px #d6a84b66}
+.pin-premium-mark{display:none;position:absolute;right:-20px;bottom:0;padding:4px 7px;border:1px solid #fff3c4;border-radius:999px;background:linear-gradient(135deg,#fff1b8,#d6a84b 55%,#a66b19);color:#422006;font-size:8px;font-weight:950;letter-spacing:.5px;box-shadow:0 4px 14px #0004}
+.pin-premium-mark.active{display:block;animation:pop2 .5s var(--spring) both}
+.pin-nick{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;max-width:90%;margin-top:16px}
+.pin-nick .neo-elite-badge{font-size:8px}
+@media(max-height:650px){.pin-avatar-wrap{width:72px;height:72px}.pin-avatar-wrap .pin-av{width:64px;height:64px}.pin-title{margin-top:11px}.pin-dots{margin:17px 0}}
+</style>
 
 </body>
 </html>
