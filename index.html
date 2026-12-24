@@ -1059,6 +1059,87 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
 </style>
 
 
+
+<style id="neobank-rewards-integration">
+/* NeoBank Rewards — refined premium interface */
+#screen-rewards{padding:18px 15px 26px;background:linear-gradient(180deg,#f7faf8 0%,#f4f7f6 45%,#f7f8fa 100%)}
+.rw-page-head{display:flex;align-items:center;justify-content:space-between;margin:3px 3px 17px}
+.rw-eyebrow{display:flex;align-items:center;gap:7px;color:#0b8b55;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.rw-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#20bd73;box-shadow:0 0 0 4px #d9f8e8}
+.rw-page-head h1{font-size:27px;line-height:1.1;letter-spacing:-1.1px;font-weight:850;color:#10231b;margin-top:8px}
+.rw-page-head p{font-size:11px;color:#7a8982;margin-top:5px}
+.rw-head-mark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;color:#0a8c54;font-size:23px;background:linear-gradient(145deg,#e9fff2,#d5f7e4);border:1px solid #c8efd8;box-shadow:0 7px 18px #0b8b5510}
+.rw-hero{position:relative;overflow:hidden;margin:0 0 13px;padding:20px 19px 16px;border-radius:25px;color:#fff;background:linear-gradient(118deg,#062f25 0%,#075b3d 48%,#0b9a5d 100%);box-shadow:0 15px 32px rgba(4,92,57,.19);isolation:isolate}
+.rw-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 82% 0%,rgba(144,255,194,.25),transparent 37%),linear-gradient(120deg,transparent 45%,rgba(255,255,255,.055) 45.3%,transparent 46%)}
+.rw-hero:after{content:"";position:absolute;right:-74px;top:-112px;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06,0 0 0 60px #ffffff04;z-index:-1}
+.rw-hero-orb{position:absolute;border-radius:50%;pointer-events:none;background:#8bf7bd12;filter:blur(1px)}
+.rw-orb-one{width:120px;height:120px;right:22px;bottom:-84px}
+.rw-orb-two{width:42px;height:42px;right:47%;top:38px;background:#d1fae510}
+.rw-hero-content{position:relative}
+.rw-hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rw-premium-label{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#d7ffea}
+.rw-premium-label span{color:#b8f7d1;font-size:13px;margin-right:4px}
+.rw-season{font-size:8px;font-weight:800;letter-spacing:1px;color:#b8e9d0;border:1px solid #ffffff25;background:#ffffff0d;padding:6px 8px;border-radius:8px}
+.rw-balance-label{font-size:10px;color:#c6ead7;margin-top:22px}
+.rw-balance-line{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
+.rw-balance-line strong{font-size:36px;line-height:1.12;letter-spacing:-1.5px;font-weight:850;color:#fff;font-variant-numeric:tabular-nums}
+.rw-coin{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1bd,#f4c65e);color:#80520a;font-size:20px;font-weight:900;box-shadow:0 6px 15px #001c1238;border:1px solid #fff8}
+.rw-hero-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff24;margin-top:15px;padding-top:11px;color:#c8ebd9;font-size:9px}
+.rw-hero-spark{font-size:18px;color:#c4f7d9}
+.rw-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.rw-stat{min-width:0;display:flex;align-items:center;gap:10px;padding:12px 11px;background:#fff;border:1px solid #e8efeb;border-radius:17px;box-shadow:0 5px 16px #163c2810}
+.rw-stat-icon{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#fff5d9;color:#b47b13;font-size:17px}
+.rw-stat-green{background:#e5f8ed;color:#0b9858;font-weight:900}
+.rw-stat strong{display:block;color:#172c22;font-size:15px;font-weight:850;letter-spacing:-.3px}
+.rw-stat small{display:block;color:#89968f;font-size:8px;margin-top:3px;white-space:nowrap}
+.rw-progress-card{padding:14px 15px 15px;background:#fff;border:1px solid #e7eee9;border-radius:17px;box-shadow:0 5px 16px #163c280b;margin-bottom:22px}
+.rw-progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw-progress-head strong{display:block;font-size:11px;color:#1b3026;font-weight:850}
+.rw-progress-head span:not(.rw-progress-percent){display:block;font-size:9px;color:#8a9890;margin-top:3px}
+.rw-progress-percent{font-size:12px;color:#0b9659;font-weight:900}
+.rw-track{height:7px;background:#edf3ef;border-radius:99px;overflow:hidden;margin-top:11px}
+.rw-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b8e54,#45d78b);border-radius:99px;box-shadow:0 0 10px #24c47745;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.rw-section-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 12px}
+.rw-section-kicker{font-size:8px;font-weight:900;letter-spacing:1.7px;color:#0b9659}
+.rw-section-head h2{font-size:18px;line-height:1.2;font-weight:850;letter-spacing:-.55px;color:#172b21;margin-top:4px}
+.rw-section-head p{font-size:9px;color:#89968f;margin-top:4px}
+.rw-section-star{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#e6f8ed;color:#0b9858;font-size:18px}
+.rw-filter{display:flex;gap:6px;margin:0 0 12px;overflow:auto;scrollbar-width:none;padding:1px 0 3px}
+.rw-filter::-webkit-scrollbar{display:none}
+.rw-filter button{white-space:nowrap;border:1px solid #e5ece7;background:#fff;color:#849188;padding:9px 13px;border-radius:11px;font-size:9px;font-weight:800;box-shadow:none;margin:0;transition:.18s}
+.rw-filter button.active{background:#0b7048;border-color:#0b7048;color:#fff;box-shadow:0 5px 12px #08784925}
+.rw-list{display:grid;gap:9px;padding:0 0 9px}
+.rw-item{position:relative;min-width:0;background:#fff;border:1px solid #e7eee9;border-radius:18px;padding:13px;display:flex;gap:11px;align-items:center;box-shadow:0 5px 15px #163c2809;transition:transform .18s,border-color .18s,box-shadow .18s}
+.rw-item:active{transform:scale(.99)}
+.rw-item:not(.locked){border-color:#d6eee0}
+.rw-icon{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;color:#087c4b;background:linear-gradient(145deg,#effff5,#d9f8e5);border:1px solid #d5f1df}
+.rw-item.locked .rw-icon{filter:grayscale(1);opacity:.48;background:#f1f3f2;border-color:#e8ece9}
+.rw-item-body{min-width:0;flex:1}
+.rw-item-title{font-size:11px;font-weight:850;color:#1b3026;letter-spacing:-.1px}
+.rw-item-desc{font-size:9px;line-height:1.45;color:#8a9790;margin-top:4px}
+.rw-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rw-reward{font-size:10px;font-weight:900;color:#0a9859;background:#e8f9ef;padding:5px 7px;border-radius:7px}
+.rw-status{font-size:8px;font-weight:800;color:#87938c;background:#f1f4f2;padding:5px 7px;border-radius:7px}
+.rw-status.ready{background:#e4f8eb;color:#07834d}
+.rw-status.done{background:#eaf1ff;color:#3266b5}
+.rw-claim{flex:0 0 auto;border:0!important;background:linear-gradient(135deg,#0b9a5c,#087548)!important;color:#fff!important;padding:9px 10px!important;border-radius:10px!important;font-size:9px!important;font-weight:850!important;white-space:nowrap;box-shadow:0 5px 12px #08784925!important;margin:0!important}
+.rw-claim:active{transform:scale(.96)}
+.rw-claim:disabled{background:#edf2ef!important;color:#9aa69f!important;box-shadow:none!important}
+.rw-empty,.rw-loading{text-align:center;padding:25px 12px;color:#89968f;font-size:10px;background:#fff;border:1px dashed #dce8e0;border-radius:16px}
+.rw-footnote{display:flex;align-items:flex-start;justify-content:center;gap:6px;font-size:8px;line-height:1.5;color:#98a39d;padding:9px 8px 20px;text-align:center}
+.rw-footnote span{color:#0b9659;font-weight:900}
+@media(min-width:600px){#screen-rewards{max-width:560px;margin:0 auto;padding-top:22px}.rw-hero{margin-top:0}.rw-page-head h1{font-size:30px}}
+@media(max-width:360px){.rw-balance-line strong{font-size:31px}.rw-stat{gap:7px;padding:10px 8px}.rw-stat small{font-size:7px}.rw-item{gap:8px;padding:11px}.rw-icon{width:41px;height:41px;flex-basis:41px}.rw-claim{padding:8px!important}}
+</style>
+
+<style id="neobank-elite-year">
+/* Fix reward action overflow on narrow screens */
+.rw-item{display:grid!important;grid-template-columns:46px minmax(0,1fr) auto!important;align-items:center!important;gap:11px!important;box-sizing:border-box!important;width:100%!important;overflow:hidden}
+.rw-item-body{min-width:0!important;width:auto!important;overflow-wrap:anywhere}
+.rw-claim{width:auto!important;min-width:70px!important;max-width:92px!important;flex:none!important;white-space:normal!important;line-height:1.2!important;padding:9px 10px!important;box-sizing:border-box!important}
+.rw-item .rw-status{max-width:100%;white-space:normal}
+@media(max-width:390px){.rw-item{grid-template-columns:40px minmax(0,1fr) auto!important;gap:8px!important;padding:10px!important}.rw-icon{width:40px!important;height:40px!important}.rw-claim{min-width:64px!important;max-width:78px!important;padding:8px 7px!important;font-size:8px!important}}
+</style>
 </head>
 <body>
 <style>
@@ -1309,6 +1390,65 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
       </div>
     </div>
 
+    <div class="screen" id="screen-rewards">
+      <div class="rw-page-head">
+        <div>
+          <div class="rw-eyebrow"><span class="rw-eyebrow-dot"></span> NEO PRIVILEGE</div>
+          <h1>Награды</h1>
+          <p>Выполняй задания и получай бонусы на баланс</p>
+        </div>
+        <div class="rw-head-mark">✦</div>
+      </div>
+
+      <section class="rw-hero">
+        <div class="rw-hero-orb rw-orb-one"></div>
+        <div class="rw-hero-orb rw-orb-two"></div>
+        <div class="rw-hero-content">
+          <div class="rw-hero-top">
+            <span class="rw-premium-label"><span>✦</span> ТВОЙ БОНУСНЫЙ СЧЁТ</span>
+            <span class="rw-season">NEOBANK CLUB</span>
+          </div>
+          <div class="rw-balance-label">Доступно к получению</div>
+          <div class="rw-balance-line"><strong id="rwAvailable">0 ₽</strong><span class="rw-coin">₽</span></div>
+          <div class="rw-hero-bottom">
+            <span>Забирай награды за активность</span>
+            <span class="rw-hero-spark">✧</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="rw-stats">
+        <div class="rw-stat">
+          <span class="rw-stat-icon">🏆</span>
+          <div><strong id="rwClaimedCount">0/6</strong><small>Получено наград</small></div>
+        </div>
+        <div class="rw-stat">
+          <span class="rw-stat-icon rw-stat-green">↗</span>
+          <div><strong id="rwProgressText">0 из 6</strong><small>Прогресс коллекции</small></div>
+        </div>
+      </div>
+
+      <section class="rw-progress-card">
+        <div class="rw-progress-head">
+          <div><strong>Твоя коллекция</strong><span>Открывай достижения одно за другим</span></div>
+          <span class="rw-progress-percent" id="rwProgressPercent">0%</span>
+        </div>
+        <div class="rw-track"><i id="rwProgressBar"></i></div>
+      </section>
+
+      <div class="rw-section-head">
+        <div><span class="rw-section-kicker">ЗАДАНИЯ</span><h2>Центр достижений</h2><p>За каждое задание начисляется бонус</p></div>
+        <span class="rw-section-star">✦</span>
+      </div>
+      <div class="rw-filter" id="rwFilters">
+        <button class="active" data-rwf="all">Все задания</button>
+        <button data-rwf="ready">Доступны</button>
+        <button data-rwf="claimed">Получены</button>
+      </div>
+      <div id="rwList" class="rw-list"><div class="rw-loading">Загружаем достижения…</div></div>
+      <div class="rw-footnote"><span>ⓘ</span> Бонусы — виртуальные средства внутри демонстрационного проекта NeoBank.</div>
+    </div>
+
     <div class="screen" id="screen-chats">
       <div class="card">
         <h1>Сообщения <span class="ver-badge">v3.0</span></h1>
@@ -1341,6 +1481,7 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
             <div class="chat-header-status" id="chatPeerStatus">переписка</div>
           </div>
         </div>
+        <button class="icon-btn" id="chatSettingsBtn" aria-label="Настройки чата" title="Настройки чата">⚙</button>
         <button class="icon-btn" id="chatClearBtn" aria-label="Очистить">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
         </button>
@@ -1477,15 +1618,19 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
       </span>
       Чат
     </button>
-    <button data-nav="advent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>Адвент</button>
     <button data-nav="savings">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h1v-4h-1c0-1-.5-1.5-1-2V5z"/></svg></span>
       Копилки
+    </button>
+    <button data-nav="rewards">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10l2 5a7 7 0 01-14 0l2-5z"/><path d="M5 7H3v2a4 4 0 004 4M19 7h2v2a4 4 0 01-4 4"/></svg></span>
+      Награды
     </button>
     <button data-nav="profile">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
       Профиль
     </button>
+    <button data-nav="advent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>Адвент</button>
   </div>
 
   <div id="pullIndicator" style="position:absolute;top:0;left:50%;transform:translate(-50%,-40px);width:36px;height:36px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),opacity .2s;opacity:0;z-index:5">
@@ -1708,7 +1853,7 @@ function go(screen, replace=false){
   if(el){ el.classList.add("active"); if(!el.classList.contains("no-pad")) el.scrollTop = 0; }
   const nav = $("bottomNav");
   const bankScreens = ["home","history","savings","profile","chats","notifications"];
-  const navScreens = ["home","history","savings","profile","chats","advent"];
+  const navScreens = ["home","history","savings","profile","chats","advent","rewards"];
   if(navScreens.includes(screen) || screen==="notifications"){ show(nav); } else { hide(nav); }
   if(navScreens.includes(screen)){
     document.querySelectorAll(".nav button").forEach(b=>{
@@ -1734,6 +1879,7 @@ function go(screen, replace=false){
   if(screen === "shop" && currentUser) loadShopForUser(currentUser);
   if(screen === "chats" && currentUser) loadChatsList();
   if(screen === "notifications" && currentUser) renderNotifications();
+  if(screen === "rewards" && currentUser) loadRewards();
   if(screen !== "pay") stopScanner();
   if(screen !== "transfer") stopCardScanner();
   if(screen !== "chat") stopChatListener();
@@ -2529,6 +2675,8 @@ async function sendChatMessage(){
   const input = $("chatInput");
   const text = input.value.trim();
   if(!text) return;
+  let chatFee=0;
+  try{chatFee=await authorizeIncomingChatMessage();}catch(e){toast(e.message,"bad");return;}
   input.value = ""; input.style.height = "44px";
   const key = chatKey(currentUser.login, chatPeer);
   const mid = push(ref(db,`chats/${currentUser.login}/${key}/messages`)).key;
@@ -2549,7 +2697,58 @@ async function sendChatMessage(){
     updates[`chats/${chatPeer}/${key}/unread/${chatPeer}`] = (peerUnreadSnap.val()||0) + 1;
     await update(ref(db), updates);
     vibrate(10);
-  }catch(e){ toast("Ошибка отправки: "+e.message, "bad"); input.value = text; }
+  }catch(e){ if(chatFee>0){await runTransaction(ref(db,`users/${currentUser.login}/balance`),v=>Number(v||0)+chatFee).catch(()=>{});await refreshBalance().catch(()=>{});} toast("Ошибка отправки: "+e.message, "bad"); input.value = text; }
+}
+
+/* ===== Chat privacy / paid messages settings ===== */
+async function openChatSettings(){
+ if(!currentUser)return;
+ let cfg=currentUser.chatSettings||{mode:"everyone",price:10};
+ try{const snap=await get(ref(db,`users/${currentUser.login}/chatSettings`));if(snap.exists())cfg=snap.val();}catch{}
+ const mode=cfg.mode||"everyone", price=Math.max(1,Math.min(10000,Number(cfg.price||10)));
+ openModal(`<div class="chat-settings-modal">
+   <div class="chat-settings-hero"><div class="chat-settings-icon">⚙</div><div><div class="chat-settings-kicker">NEOBANK MESSENGER</div><h2>Настройки сообщений</h2><p>Выбери, кто может писать тебе.</p></div></div>
+   <label class="chat-setting-option"><input type="radio" name="chatPrivacyMode" value="everyone" ${mode==="everyone"?"checked":""}><span><b>Все пользователи</b><small>Сообщения бесплатные</small></span><i>✉</i></label>
+   <label class="chat-setting-option"><input type="radio" name="chatPrivacyMode" value="paid" ${mode==="paid"?"checked":""}><span><b>За виртуальную плату</b><small>Отправитель платит за каждое сообщение</small></span><i>₽</i></label>
+   <div class="chat-paid-price" id="chatPaidPriceWrap"><label for="chatPaidPrice">Цена одного сообщения, ₽</label><input id="chatPaidPrice" type="number" min="1" max="10000" step="1" value="${price}"><small>Сумма списывается у отправителя и зачисляется тебе.</small></div>
+   <label class="chat-setting-option"><input type="radio" name="chatPrivacyMode" value="nobody" ${mode==="nobody"?"checked":""}><span><b>Никто</b><small>Новые сообщения будут заблокированы</small></span><i>⊘</i></label>
+   <div class="chat-settings-note">Настройка действует для входящих текстовых сообщений, фото и файлов. Переводы денег в чате остаются отдельной операцией.</div>
+   <div class="chat-settings-actions"><button class="secondary" id="chatSettingsCancel">Отмена</button><button id="chatSettingsSave">Сохранить</button></div>
+ </div>`);
+ const wrap=document.getElementById("chatPaidPriceWrap");
+ const refresh=()=>{const v=document.querySelector('input[name="chatPrivacyMode"]:checked')?.value;wrap.style.display=v==="paid"?"block":"none";};
+ document.querySelectorAll('input[name="chatPrivacyMode"]').forEach(x=>x.addEventListener("change",refresh));refresh();
+ document.getElementById("chatSettingsCancel")?.addEventListener("click",closeModal);
+ document.getElementById("chatSettingsSave")?.addEventListener("click",async()=>{
+   const selected=document.querySelector('input[name="chatPrivacyMode"]:checked')?.value||"everyone";
+   const amount=Number(document.getElementById("chatPaidPrice")?.value||10);
+   if(selected==="paid"&&(!Number.isSafeInteger(amount)||amount<1||amount>10000)){toast("Цена должна быть от 1 до 10 000 ₽","bad");return;}
+   const next={mode:selected,price:selected==="paid"?amount:0,updatedAt:Date.now()};
+   try{await set(ref(db,`users/${currentUser.login}/chatSettings`),next);currentUser.chatSettings=next;toast("Настройки сообщений сохранены");closeModal();}
+   catch(e){toast("Не удалось сохранить: "+e.message,"bad");}
+ });
+}
+$("chatSettingsBtn")?.addEventListener("click",openChatSettings);
+async function authorizeIncomingChatMessage(){
+ if(!currentUser||!chatPeer)throw new Error("Сначала открой диалог");
+ const snap=await get(ref(db,`users/${chatPeer}/chatSettings`));
+ const cfg=snap.val()||{mode:"everyone",price:0};
+ if(cfg.mode==="nobody")throw new Error("Этот пользователь запретил входящие сообщения");
+ if(cfg.mode!=="paid")return 0;
+ const fee=Number(cfg.price||0);
+ if(!Number.isSafeInteger(fee)||fee<1||fee>10000)throw new Error("У получателя некорректно настроена цена сообщения");
+ let debited=false;
+ const debit=await runTransaction(ref(db,`users/${currentUser.login}/balance`),v=>{v=Number(v||0);return v>=fee?v-fee:null;});
+ if(!debit.committed)throw new Error("Недостаточно средств для отправки сообщения (нужно "+fee+" ₽)");
+ debited=true;
+ try{
+   const credit=await runTransaction(ref(db,`users/${chatPeer}/balance`),v=>Number(v||0)+fee);
+   if(!credit.committed)throw new Error("Не удалось зачислить плату получателю");
+   const txid=push(ref(db,`transfers`)).key;
+   await set(ref(db,`transfers/${txid}`),{from:currentUser.login,to:chatPeer,amount:fee,comment:"Плата за сообщение",ts:Date.now(),type:"chat_message_fee"});
+   const bal=await get(ref(db,`users/${currentUser.login}/balance`));currentUser.balance=Number(bal.val()||0);refreshBalance().catch(()=>{});
+   return fee;
+ }catch(e){if(debited)await runTransaction(ref(db,`users/${currentUser.login}/balance`),v=>Number(v||0)+fee).catch(()=>{});throw e;}
 }
 
 /* ===== Voice messages ===== */
@@ -2634,6 +2833,7 @@ function compressChatImage(file){
 }
 async function postChatMessage(payload){
   if(!currentUser||!chatPeer)throw new Error("Сначала открой диалог");
+  await authorizeIncomingChatMessage();
   const key=chatKey(currentUser.login,chatPeer),mid=push(ref(db,`chats/${currentUser.login}/${key}/messages`)).key;
   const msg={from:currentUser.login,to:chatPeer,ts:Date.now(),read:false,...payload};
   const preview=payload.text|| (payload.kind==="image"?"📷 Фото":payload.kind==="file"?"📎 "+(payload.fileName||"Файл"):payload.kind==="transfer"?"₽ Перевод "+Number(payload.amount||0).toLocaleString("ru-RU")+" ₽":"Вложение");
@@ -3598,27 +3798,12 @@ let publicSiteModeInitialResolved = false;
 let publicSiteModeBootFinished = false;
 let publicSiteIsMaintenance = false;
 function applyPublicSiteMode(value){
-  const data = value && typeof value === "object" ? value : {};
-  publicSiteIsMaintenance = data.mode === "maintenance";
+  // Public bank always opens normally; legacy maintenance flag is ignored.
+  publicSiteIsMaintenance = false;
   const banner = $("nb-maintenance-banner");
-  if(banner) banner.style.display = publicSiteIsMaintenance ? "block" : "none";
+  if(banner) banner.style.display = "none";
   const screen = $("splash");
-  if(!screen) return;
-  const title = data.title || "NeoBank обновляется";
-  const message = data.message || "Мы проводим технические работы, чтобы сделать банк ещё быстрее, удобнее и надёжнее.";
-  const titleNode = $("siteModeTitle");
-  const messageNode = $("siteModeMessage");
-  if(titleNode) titleNode.textContent = title;
-  if(messageNode) messageNode.textContent = message;
-  const eyebrow = screen.querySelector(".ms-eyebrow");
-  if(eyebrow) eyebrow.textContent = publicSiteIsMaintenance ? "ТЕХНИЧЕСКОЕ ОБСЛУЖИВАНИЕ" : "NEOBANK DIGITAL";
-  const status = screen.querySelector(".ms-status");
-  if(status) status.innerHTML = publicSiteIsMaintenance ? "<i></i> SYSTEM UPDATE" : "<i></i> ONLINE";
-  if(publicSiteIsMaintenance){
-    screen.setAttribute("aria-hidden","false");
-    screen.classList.remove("out");
-    screen.classList.add("show","always");
-  }else{
+  if(screen){
     screen.classList.remove("always","show");
     screen.classList.add("out");
     screen.setAttribute("aria-hidden","true");
@@ -3814,7 +3999,90 @@ async function claimDay(d,btn){
   try{ advFx(power); navigator.vibrate?.(amt>=100000?[80,40,80,40,250]:60); }catch{}
 }
 /* ===== ОПЛАТА ЗАКАЗА МАГАЗИНА ПО ЛОГИНУ + КОД В УВЕДОМЛЕНИЯХ ===== */
-let kpOrderId=null, kpOrder=null, kpLogin=null;
+let kpOrder
+/* ===== NEOBANK REWARDS ===== */
+const rwAchievements = [
+ {id:"welcome",icon:"✦",title:"Первый шаг",desc:"Твой аккаунт NeoBank уже создан.",reward:25,level:"START"},
+ {id:"transfer1",icon:"↗",title:"Первый перевод",desc:"Отправь первый перевод другому пользователю.",reward:50,level:"BRONZE"},
+ {id:"transfer3",icon:"⚡",title:"На связи",desc:"Соверши 3 перевода.",reward:75,level:"SILVER"},
+ {id:"savings1",icon:"◎",title:"Копилка мечты",desc:"Создай свою первую копилку.",reward:50,level:"BRONZE"},
+ {id:"savingDeposit",icon:"◇",title:"Начало накоплений",desc:"Пополнить любую копилку хотя бы один раз.",reward:75,level:"GOLD"},
+ {id:"transfer1000",icon:"♛",title:"Большой оборот",desc:"Отправь переводов суммарно на 1 000 ₽ или больше.",reward:150,level:"ELITE"}
+];
+let rwFilter="all", rwState={ready:[],claimed:{},available:0};
+async function getRewardsState(){
+ if(!currentUser) return null;
+ const [uSnap,tSnap,sSnap]=await Promise.all([
+  get(ref(db,`users/${currentUser.login}`)),
+  get(ref(db,"transfers")),
+  get(ref(db,`savings/${currentUser.login}`))
+ ]);
+ const user=uSnap.val()||currentUser, allT=tSnap.val()||{}, allS=sSnap.val()||{};
+ const ownT=Object.values(allT).filter(t=>t&&t.from===currentUser.login);
+ const savings=Object.values(allS);
+ const total=ownT.reduce((n,t)=>n+(Number(t.amount)||0),0);
+ const claimed=user.rewardsClaimed||{};
+ const ready=[];
+ const checks={
+  welcome:!!user.createdAt,
+  transfer1:ownT.length>=1,
+  transfer3:ownT.length>=3,
+  savings1:savings.length>=1,
+  savingDeposit:savings.some(x=>(Number(x.saved)||0)>0),
+  transfer1000:total>=1000
+ };
+ for(const a of rwAchievements) if(checks[a.id]&&!claimed[a.id]) ready.push(a.id);
+ rwState={ready,claimed,available:rwAchievements.filter(a=>ready.includes(a.id)).reduce((n,a)=>n+a.reward,0)};
+ return rwState;
+}
+function renderRewards(){
+ const list=$("rwList"); if(!list)return;
+ const items=rwAchievements.filter(a=>rwFilter==="all"||(rwFilter==="ready"&&rwState.ready.includes(a.id))||(rwFilter==="claimed"&&rwState.claimed[a.id]));
+ const done=rwAchievements.filter(a=>rwState.claimed[a.id]).length;
+ $("rwAvailable").textContent=rwState.available.toLocaleString("ru-RU")+" ₽";
+ $("rwClaimedCount").textContent=done+"/"+rwAchievements.length;
+ $("rwProgressText").textContent=done+" из "+rwAchievements.length;
+ const pct=Math.round(done/rwAchievements.length*100);
+ $("rwProgressPercent").textContent=pct+"%";
+ $("rwProgressBar").style.width=pct+"%";
+ if(!items.length){list.innerHTML='<div class="rw-empty">'+(rwFilter==="ready"?"Пока нет доступных наград. Выполняй задания!":"Здесь пока пусто.")+'</div>';return;}
+ list.innerHTML=items.map(a=>{
+  const claimed=!!rwState.claimed[a.id],ready=rwState.ready.includes(a.id);
+  return `<article class="rw-item ${ready||claimed?"":"locked"}"><div class="rw-icon">${a.icon}</div><div class="rw-item-body"><div class="rw-item-title">${a.title}</div><div class="rw-item-desc">${a.desc}</div><div class="rw-item-meta"><span class="rw-reward">+${a.reward} ₽</span><span class="rw-status ${claimed?"done":ready?"ready":""}">${claimed?"✓ Получено":ready?"● Доступно":"🔒 Не выполнено"}</span></div></div>${ready?`<button class="rw-claim" data-rwclaim="${a.id}">Забрать</button>`:claimed?'<span class="rw-status done">✓</span>':''}</article>`;
+ }).join("");
+}
+async function loadRewards(){
+ if(!currentUser)return;
+ $("rwList").innerHTML='<div class="rw-loading">Обновляем достижения…</div>';
+ try{await getRewardsState();renderRewards();}
+ catch(e){$("rwList").innerHTML='<div class="rw-empty">Не удалось загрузить награды. Проверь подключение.</div>';console.error("Rewards:",e);}
+}
+async function claimReward(id){
+ const a=rwAchievements.find(x=>x.id===id); if(!a||!currentUser)return;
+ const btn=document.querySelector(`[data-rwclaim="${id}"]`);if(btn){btn.disabled=true;btn.textContent="…";}
+ try{
+  const result=await runTransaction(ref(db,`users/${currentUser.login}`),u=>{
+   if(!u||!u.login)return;
+   u.rewardsClaimed=u.rewardsClaimed||{};
+   if(u.rewardsClaimed[id])return;
+   const now=Date.now();
+   u.balance=(Number(u.balance)||0)+a.reward;
+   u.rewardsClaimed[id]={amount:a.reward,claimedAt:now};
+   return u;
+  });
+  if(!result.committed){toast("Эта награда уже получена","info");}
+  else{
+   currentUser={...currentUser,...result.snapshot.val()};
+   animateBalance(Number(currentUser.balance)||0);
+   toast(`+${a.reward} ₽ зачислено на баланс`);
+  }
+  await loadRewards();
+ }catch(e){toast("Не удалось получить награду","bad");if(btn){btn.disabled=false;btn.textContent="Забрать";}console.error(e);}
+}
+$("rwList")?.addEventListener("click",e=>{const b=e.target.closest("[data-rwclaim]");if(b)claimReward(b.dataset.rwclaim);});
+$("rwFilters")?.addEventListener("click",e=>{const b=e.target.closest("[data-rwf]");if(!b)return;rwFilter=b.dataset.rwf;$("rwFilters").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderRewards();});
+
+Id=null, kpOrder=null, kpLogin=null;
 const kpMsg=(t,ok)=>{ $("kpMsg").textContent=t||""; $("kpMsg").className=ok?"okmsg":"error"; };
 const kpHash=(oid,login,code)=>sha256(`kpay:${oid}:${login}:${code}`);
 async function openKpay(oid){
@@ -4027,6 +4295,10 @@ input:focus,textarea:focus,select:focus{transition:box-shadow .22s var(--nb-moti
 .pin-nick{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;max-width:90%;margin-top:16px}
 .pin-nick .neo-elite-badge{font-size:8px}
 @media(max-height:650px){.pin-avatar-wrap{width:72px;height:72px}.pin-avatar-wrap .pin-av{width:64px;height:64px}.pin-title{margin-top:11px}.pin-dots{margin:17px 0}}
+</style>
+
+<style id="neobank-chat-settings-polish">
+.chat-settings-modal{max-width:440px;margin:0 auto;padding:2px}.chat-settings-hero{display:flex;align-items:center;gap:13px;padding:16px;margin:0 0 14px;border-radius:19px;background:radial-gradient(circle at 90% 0,#34d39955,transparent 42%),linear-gradient(135deg,#052e25,#08785b);color:#fff}.chat-settings-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #ffffff3b;border-radius:16px;background:#ffffff19;font-size:23px}.chat-settings-kicker{font-size:8px;letter-spacing:1.8px;font-weight:900;color:#a7f3d0}.chat-settings-hero h2{margin:3px 0;font-size:19px;color:#fff}.chat-settings-hero p{margin:0;font-size:11px;color:#d1fae5}.chat-setting-option{display:flex;align-items:center;gap:11px;padding:13px 12px;margin:8px 0;border:1px solid var(--border);border-radius:15px;background:var(--card);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}.chat-setting-option:has(input:checked){border-color:#10b981;box-shadow:0 0 0 3px #10b98118;background:linear-gradient(110deg,#10b9810c,transparent)}.chat-setting-option input{width:17px;height:17px;accent-color:#059669;flex:0 0 17px}.chat-setting-option span{flex:1;min-width:0}.chat-setting-option b,.chat-setting-option small{display:block}.chat-setting-option b{font-size:12px;color:var(--text)}.chat-setting-option small{font-size:10px;color:var(--muted);margin-top:3px}.chat-setting-option i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#10b98118;color:#059669;font-style:normal;font-weight:900}.chat-paid-price{padding:12px;margin:8px 0;border:1px dashed #10b98188;border-radius:14px;background:#10b9810b}.chat-paid-price label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.chat-paid-price input{width:100%;margin:0}.chat-paid-price small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.chat-settings-note{font-size:10px;line-height:1.5;color:var(--muted);padding:8px 2px}.chat-settings-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}.chat-settings-actions button{margin:0!important}.chat-header #chatSettingsBtn{font-size:18px;width:36px;height:36px;border-radius:12px;color:var(--accent);background:var(--card2)}.neo-verified-badge{transition:transform .25s,filter .25s;filter:drop-shadow(0 2px 3px #2563eb55)}.neo-verified-badge:hover{transform:scale(1.13) rotate(-7deg);filter:drop-shadow(0 3px 6px #2563eb88)}.neo-verified-badge svg{filter:drop-shadow(0 1px 1px #123b9a)}.dialog-row,.chat-user-card{transition:transform .22s var(--nb-motion),box-shadow .22s var(--nb-motion),border-color .22s}.dialog-row:hover,.chat-user-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #064e3b12}.msg-bubble{animation:nbBubblePop .24s var(--nb-motion) both}@keyframes nbBubblePop{from{opacity:0;transform:translateY(5px) scale(.985)}to{opacity:1;transform:none}}
 </style>
 
 </body>
